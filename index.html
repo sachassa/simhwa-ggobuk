@@ -890,7 +890,7 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 <h1><span class="site">심화꼬북</span><span class="sep">·</span>유튜브 소재 트렌드 <em id="h1date">통합 보고</em></h1>
 </div>
 </div>
-<div class="dateline"><label for="dateSel">날짜</label><select id="dateSel"></select><span class="calbtn" title="달력에서 날짜 선택">📅<input type="date" id="dateCal" aria-label="달력에서 날짜 선택"></span><button class="gbtn" id="guideBtn" type="button" title="심화꼬북 사용 가이드 영상 보기"><span class="gbico">🎬</span> 사용 가이드</button><span class="mini" id="dcount"></span><div class="date-msg" id="dmsg"></div></div>
+<div class="dateline"><select id="dateSel"></select><span class="calbtn" title="달력에서 날짜 선택">📅<input type="date" id="dateCal" aria-label="달력에서 날짜 선택"></span><button class="gbtn icon-btn" id="guideBtn" type="button" title="심화꼬북 사용 가이드 영상" aria-label="사용 가이드 영상"><span class="gbico">🎬</span></button><button class="stogbtn" id="stogBtn" type="button" title="통합 검색 열기" aria-label="통합 검색 열기">🔎</button><span class="mini" id="dcount"></span><div class="date-msg" id="dmsg"></div></div>
 <div class="chips" id="chips"></div>
 </div>
 <div class="searchrow"><div class="search"><span class="ico">🔎</span><input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="채널·소재·수치·검색어로 5개 탭 통합 검색" aria-label="통합 검색"><span class="hint">/</span><button id="clear" type="button">초기화</button></div></div>
@@ -1301,7 +1301,13 @@ document.getElementById('q').addEventListener('input', function(){ stopAllVideos
 document.getElementById('clear').addEventListener('click', function(){ stopAllVideos(); document.getElementById('q').value=''; applyAll(); });
 document.addEventListener('keydown', function(e){
   if(e.key==='Escape'){ closeGrade(); stopAllVideos(); }
-  if(e.key==='/' && document.activeElement!==document.getElementById('q')){ e.preventDefault(); document.getElementById('q').focus(); }
+  if(e.key==='/' && document.activeElement!==document.getElementById('q')){
+    e.preventDefault();
+    var sr = document.querySelector('.searchrow');
+    var sb = document.getElementById('stogBtn');
+    if(sr){ sr.classList.add('open'); if(sb) sb.classList.add('on'); }
+    document.getElementById('q').focus();
+  }
 });
 
 function loadDate(date){
