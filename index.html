@@ -1657,10 +1657,16 @@ fetch('data/dates.json', {cache:'no-store'}).then(function(r){ return r.json(); 
       if(!activePane) return;
       var bar = activePane.querySelector(".fbar2");
       if(bar){
-        bar.classList.remove("collapsed");
+        var isCol = bar.classList.contains("collapsed");
         var tog = bar.querySelector(".fbar-tog");
-        if(tog) tog.textContent = "접기 ▲";
-        bar.scrollIntoView({ behavior: "smooth", block: "center" });
+        if(isCol){
+          bar.classList.remove("collapsed");
+          if(tog) tog.textContent = "접기 ▲";
+          bar.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          bar.classList.add("collapsed");
+          if(tog) tog.textContent = "펼치기 ▾";
+        }
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
