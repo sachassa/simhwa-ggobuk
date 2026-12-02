@@ -85,7 +85,7 @@ h1 em{font-style:normal;color:var(--mint)}
 .tab .ts{font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .tab[aria-selected="true"]{background:linear-gradient(180deg,#132a20,#0d1a14);border-color:#2f6b4a;color:#eafff3}
 .tab[aria-selected="true"] .n{background:#1d4a33;color:#b6ffd6;border-color:#2f6b4a}
-main{max-width:1240px;margin:0 auto;padding:0 20px 64px;position:relative;z-index:1}
+main{max-width:1240px;margin:0 auto;padding:0 20px 64px;position:relative;}
 .pane{display:none;animation:fade .18s ease}
 .pane.active{display:block}
 @keyframes fade{from{opacity:.4}to{opacity:1}}
@@ -830,8 +830,9 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 .embed-ph .back-here{font-size:11px;font-weight:800;color:#5cf2a8;background:rgba(62,224,139,.12);
   border:1px solid rgba(62,224,139,.4);border-radius:999px;padding:4px 11px;cursor:pointer}
 .embed{position:relative;width:100%;height:100%;aspect-ratio:16/9;background:#000;border-radius:12px 12px 0 0;overflow:hidden;z-index:5}
-.embed.floating{position:fixed!important;top:10px;right:10px;width:min(265px,64vw);height:auto!important;aspect-ratio:16/9;
-  z-index:960;border-radius:12px;border:2px solid #3ee08b;box-shadow:0 14px 40px rgba(0,0,0,.88);animation:popIn .18s ease}
+.embed.floating{position:fixed!important;right:10px;width:min(290px,74vw);height:auto!important;aspect-ratio:16/9;
+  z-index:9999!important;border-radius:12px;border:2px solid #3ee08b;box-shadow:0 16px 48px rgba(0,0,0,.96);
+  background:#000;animation:popIn .2s cubic-bezier(.16,1,.3,1)}
 @keyframes popIn{from{opacity:.7;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 .embed .backv{display:none;position:absolute;top:6px;left:6px;z-index:4;font-size:11px;font-weight:800;
   color:#eafff3;background:rgba(10,18,14,.86);border:1px solid rgba(62,224,139,.55);border-radius:999px;
@@ -1273,12 +1274,24 @@ document.addEventListener('click', function(e){
   slot.querySelector('.back-here').onclick = snapBack;
 
   if('IntersectionObserver' in window){
+    function updatePos(){
+      if(!box.classList.contains('floating')) return;
+      var tb = document.querySelector('.tabbar');
+      var topY = tb ? Math.max(10, tb.getBoundingClientRect().bottom + 10) : 120;
+      box.style.top = topY + 'px';
+    }
     _vidObs = new IntersectionObserver(function(entries){
       entries.forEach(function(ent){
-        if(ent.isIntersecting) box.classList.remove('floating');
-        else box.classList.add('floating');
+        if(ent.isIntersecting){
+          box.classList.remove('floating');
+          box.style.top = '';
+        } else {
+          box.classList.add('floating');
+          updatePos();
+        }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
+    window.addEventListener('resize', updatePos);
     _vidObs.observe(slot);
   }
 }, false);
