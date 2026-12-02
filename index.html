@@ -925,15 +925,261 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
   .brandlogo{width:42px;height:42px}
   .gbtn-top{height:28px;padding:0 9px;font-size:11px}
 }
+
+/* === 🍔 상단 햄버거 메뉴 & 📖 가이드 전용 화면 === */
+.hbtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 auto;
+  background:transparent;border:0;box-shadow:none;outline:none;color:#c8ffdf;opacity:.9;padding:0;margin:0;
+  cursor:pointer;transition:opacity .15s,transform .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.hbtn:hover,.hbtn:focus-visible,.hbtn[aria-expanded="true"]{opacity:1;color:#3ee08b;transform:scale(1.08)}
+@media (max-width:520px){.hbtn{width:32px;height:32px}}
+
+.hmbk{position:fixed;inset:0;z-index:1300;background:rgba(2,6,5,.68);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .22s}
+.hmbk.show{opacity:1;pointer-events:auto}
+.hmenu{position:fixed;top:0;left:0;bottom:0;z-index:1301;width:min(326px,88vw);display:flex;flex-direction:column;
+  background:linear-gradient(170deg,#0d1a14 0%,#090f0b 62%,#070b09 100%);border-right:1px solid rgba(62,224,139,.26);
+  box-shadow:26px 0 70px rgba(0,0,0,.72);transform:translateX(-104%);
+  transition:transform .26s cubic-bezier(.16,1,.3,1);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.hmenu.show{transform:none}
+.hmhd{display:flex;align-items:center;gap:10px;padding:16px 15px 13px;border-bottom:1px solid rgba(255,255,255,.06);flex:0 0 auto}
+.hmhd img{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.28);flex:0 0 auto;object-fit:cover;background:#1a1a1a}
+.hmhd .hmtx{min-width:0;flex:1}
+.hmhd .hmtx b{display:block;font-size:14.5px;font-weight:900;color:#eafff3;letter-spacing:-.2px}
+.hmhd .hmtx span{display:block;font-size:10.5px;color:#7f9a8c;margin-top:1px}
+.hmhd .hmx{flex:0 0 auto;width:30px;height:30px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.05);color:#cfe6da;font-size:13px;font-weight:900;cursor:pointer;line-height:1}
+.hmscroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 10px 10px;overscroll-behavior:contain}
+.hmlab{font-size:10px;font-weight:900;letter-spacing:.16em;color:#5e7a6c;padding:15px 10px 6px}
+.hmi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;
+  border-radius:11px;padding:10px;color:#cfe0d7;font:inherit;cursor:pointer;transition:.14s;-webkit-tap-highlight-color:transparent}
+.hmi:hover,.hmi:focus-visible{background:rgba(62,224,139,.09);border-color:rgba(62,224,139,.24);color:#eafff3}
+.hmi.on{background:linear-gradient(90deg,rgba(62,224,139,.19),rgba(62,224,139,.045));border-color:rgba(62,224,139,.44);color:#eafff3}
+.hmi .ico{flex:0 0 26px;text-align:center;font-size:15.5px;line-height:1}
+.hmi .tx{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.hmi .tx b{font-size:13px;font-weight:800;color:inherit;letter-spacing:-.1px}
+.hmi .tx small{font-size:10.5px;font-weight:600;color:#7f9a8c;line-height:1.32}
+.hmi.on .tx small{color:#9fd6b8}
+.hmi .hchk{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#3ee08b;box-shadow:0 0 0 3px rgba(62,224,139,.16);opacity:0}
+.hmi.on .hchk{opacity:1}
+.hmft{flex:0 0 auto;margin:6px 16px 0;padding-top:11px;border-top:1px solid rgba(255,255,255,.06);font-size:10.5px;color:#5e7a6c;line-height:1.55}
+.hmft b{color:#9fd6b8;font-weight:800}
+
+.gscreen{position:fixed;inset:0;z-index:1250;display:none;flex-direction:column;background:var(--bg);
+  padding-top:env(safe-area-inset-top)}
+.gscreen.show{display:flex;animation:gsIn .2s ease}
+@keyframes gsIn{from{opacity:.5}to{opacity:1}}
+.gshead{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(7,8,10,.97);
+  border-bottom:1px solid var(--line);z-index:3}
+.gshead .gicon{flex:0 0 auto;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;border:0;color:#c8ffdf;cursor:pointer;padding:0;opacity:.9}
+.gshead .gicon:hover{color:#3ee08b;opacity:1}
+.gshead .gstx{min-width:0;flex:1}
+.gshead .gstx b{display:block;font-size:14px;font-weight:900;color:#eafff3;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gshead .gstx span{display:block;font-size:10px;color:#7f9a8c;margin-top:1px}
+.gtrend{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:999px;
+  background:rgba(62,224,139,.12);border:1px solid rgba(62,224,139,.38);color:#c8ffdf;font:inherit;
+  font-size:11.5px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gtrend:hover{background:rgba(62,224,139,.24);border-color:#3ee08b;color:#fff}
+.gsnav{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:9px 12px;border-bottom:1px solid var(--line);
+  background:rgba(7,8,10,.92);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gsnav::-webkit-scrollbar{display:none}
+.gsnav button{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:999px;color:#b7c2ce;
+  font:inherit;font-size:11.5px;font-weight:800;padding:7px 12px;cursor:pointer;white-space:nowrap;transition:.14s;
+  -webkit-tap-highlight-color:transparent}
+.gsnav button:hover{border-color:var(--line2);color:#fff}
+.gsnav button.on{background:linear-gradient(180deg,#132a20,#0d1a14);border-color:#2f6b4a;color:#eafff3}
+.gsbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 16px 48px;overscroll-behavior:contain}
+.gwrap{max-width:1040px;margin:0 auto}
+.gpanel{display:none}
+.gpanel.on{display:block;animation:fade .18s ease}
+.gkicker{margin:0 0 5px;font-size:10px;font-weight:900;letter-spacing:.16em;color:#3ee08b}
+.gtitle{margin:0 0 7px;font-size:20px;font-weight:900;letter-spacing:-.4px;color:#f2f7fc;line-height:1.3}
+.glead{margin:0 0 14px;font-size:12.5px;color:#9fb0a6;line-height:1.65;max-width:760px}
+.gtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 11px}
+.gbtn2{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:10px;
+  background:var(--card2);border:1px solid var(--line2);color:#d8ffe9;font:inherit;font-size:12px;font-weight:800;
+  cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.gbtn2:hover{border-color:rgba(62,224,139,.55);color:#fff}
+.gbtn2.mint{background:linear-gradient(180deg,#1d8f5a,#146b42);border-color:#3ee08b;color:#eafff3;box-shadow:0 6px 18px rgba(42,208,123,.22)}
+.gbtn2.mint:hover{filter:brightness(1.08)}
+.ghint{font-size:10.5px;color:#6c7885}
+.gframe{border:1px solid rgba(62,224,139,.3);border-radius:14px;overflow:hidden;background:#0c1317;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.gframe:fullscreen{display:flex;align-items:center;border-radius:0;border:0}
+.gframe iframe{display:block;width:100%;height:min(74vh,700px);border:0;background:#0c1317}
+.gframe:fullscreen iframe{height:100vh}
+.gnote2{margin:10px 0 0;font-size:11px;color:#79848f;line-height:1.6}
+.gnote2 b{color:#c8e6d5}
+
+.pwa-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.pwa{position:relative;background:linear-gradient(165deg,#10231b 0%,#0b1712 58%,#0a130f 100%);
+  border:1px solid rgba(62,224,139,.3);border-radius:16px;padding:15px 16px 14px;overflow:hidden}
+.pwa::before{content:"";position:absolute;right:-40px;top:-60px;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(62,224,139,.14),transparent);pointer-events:none}
+.pwahd{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.pwahd h3{margin:0;font-size:14.5px;font-weight:900;color:#eafff3;letter-spacing:-.2px}
+.pwaos{font-size:9.5px;font-weight:900;letter-spacing:.1em;color:#8cf5bd;background:rgba(62,224,139,.14);
+  border:1px solid rgba(62,224,139,.36);border-radius:999px;padding:2px 8px}
+.pwaos.ios{color:#a9c9ff;background:rgba(91,157,255,.14);border-color:rgba(91,157,255,.36)}
+.pwa ol{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:7px}
+.pwa li{font-size:12px;color:#c4d6cb;line-height:1.55}
+.pwa li::marker{color:#3ee08b;font-weight:900}
+.pwa li b{color:#eafff3;font-weight:800}
+.key{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:900;color:#eafff3;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-bottom-width:2px;
+  border-radius:6px;padding:1px 6px;white-space:nowrap}
+.pwatip{margin:10px 0 0;font-size:11px;color:#8fae9d;line-height:1.55;border-top:1px dashed rgba(62,224,139,.16);padding-top:8px}
+.pwatip b{color:#d6f5e4}
+.pwanote{margin-top:12px;background:rgba(62,224,139,.06);border:1px solid rgba(62,224,139,.24);border-radius:12px;
+  padding:10px 12px;font-size:11.5px;color:#a9c7b7;line-height:1.6}
+.pwanote b{color:#d6f5e4}
+
+.glist{list-style:none;margin:4px 0 14px;padding:0;display:flex;flex-direction:column;gap:7px;max-width:720px}
+.glist li{position:relative;padding-left:16px;font-size:12.5px;color:#b7c9bf;line-height:1.6}
+.glist li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:2px;background:#3ee08b}
+.glist li b{color:#eafff3;font-weight:800}
+.gfig{margin:0;background:#0b1210;border:1px solid rgba(62,224,139,.26);border-radius:16px;padding:10px;
+  max-width:560px;text-align:center}
+.gfig img{display:block;width:100%;height:auto;border-radius:10px}
+.gfig figcaption{font-size:10.5px;color:#79848f;padding:8px 2px 1px}
+.gvid{background:#000;border:1px solid rgba(62,224,139,.3);border-radius:16px;overflow:hidden;max-width:960px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.gvid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+
+/* 가이드 화면이 열린 동안 기존 탭바·플로팅 버튼 숨김 */
+body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
+
+@media (max-width:760px){
+  .pwa-grid{grid-template-columns:1fr}
+  .gframe iframe{height:66vh}
+  .gtitle{font-size:17.5px}
+  .gsbody{padding:15px 13px 44px}
+  .gshead{padding:8px 10px}
+  .gtrend{height:30px;padding:0 9px;font-size:11px}
+  .gsnav{padding:7px 9px}
+}
 </style>
 </head>
 <body>
 <div class="loadwrap" id="loadwrap"><img class="loadgif" src="assets/curator-dance.gif" alt="심화꼬북 큐레이터"><span>데이터 불러오는 중…</span></div>
-<div class="gmodal" id="guideModal" role="dialog" aria-modal="true" aria-label="심화꼬북 사용 가이드 영상">
-  <div class="gmbox">
-    <div class="gmhd"><h3>🎬 심화꼬북 사용 가이드</h3><button class="gmx" id="guideClose" type="button" aria-label="닫기">✕</button></div>
-    <div class="gmvid"><video id="guideVideo" src="assets/guide.mp4" poster="assets/og-thumb.png" controls playsinline preload="metadata" width="1280" height="720"></video></div>
-    <p class="gmft">수집 조건 → 배지 읽는 법 → 실전 사용법 → 해외 30일 원석까지 2분 34초 · 자막으로 봐도 됩니다.</p>
+<div class="hmbk" id="hMenuBk"></div>
+<aside class="hmenu" id="hMenu" role="dialog" aria-modal="true" aria-label="심화꼬북 메뉴">
+  <div class="hmhd">
+    <img src="assets/channel82-logo.png" alt="심화꼬북">
+    <div class="hmtx"><b>심화꼬북</b><span>메뉴 · 소재 트렌드 &amp; 가이드</span></div>
+    <button class="hmx" id="hMenuClose" type="button" aria-label="메뉴 닫기">✕</button>
+  </div>
+  <div class="hmscroll">
+    <div class="hmlab">화면</div>
+    <button class="hmi on" id="hMenuTrend" type="button">
+      <span class="ico">📊</span><span class="tx"><b>소재 트렌드</b><small>오늘의 수집 보고서 화면</small></span><span class="hchk"></span>
+    </button>
+    <div class="hmlab">가이드</div>
+    <button class="hmi" type="button" data-guide="arch">
+      <span class="ico">🐢</span><span class="tx"><b>자동화 아키텍처 설명서</b><small>PPT 27장 · 화면에서 바로 보기</small></span>
+    </button>
+    <button class="hmi" type="button" data-guide="pwa">
+      <span class="ico">📱</span><span class="tx"><b>폰 바탕화면 설치 방법</b><small>안드로이드 · 아이폰</small></span>
+    </button>
+    <button class="hmi" type="button" data-guide="player">
+      <span class="ico">👆</span><span class="tx"><b>미니 플레이어 조작법</b><small>손가락 제스처 가이드</small></span>
+    </button>
+    <button class="hmi" type="button" data-guide="video">
+      <span class="ico">🎬</span><span class="tx"><b>사용 가이드 영상</b><small>2분 34초</small></span>
+    </button>
+  </div>
+  <div class="hmft">가이드 4개 · 수집 보고서는 <b>매일 아침</b> 업데이트됩니다.</div>
+</aside>
+
+<div class="gscreen" id="guideScreen" role="region" aria-label="심화꼬북 가이드">
+  <div class="gshead">
+    <button class="gicon" id="gsMenu" type="button" aria-label="메뉴 열기">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    <div class="gstx"><b id="gsTitle">📖 가이드</b><span>심화꼬북 사용 설명</span></div>
+    <button class="gtrend" id="gsTrend" type="button">📊 소재 트렌드</button>
+  </div>
+  <div class="gsnav" role="tablist" aria-label="가이드 항목">
+    <button type="button" data-g="arch" class="on" role="tab" aria-selected="true">🐢 아키텍처 설명서</button>
+    <button type="button" data-g="pwa" role="tab" aria-selected="false">📱 폰 설치</button>
+    <button type="button" data-g="player" role="tab" aria-selected="false">👆 미니 플레이어</button>
+    <button type="button" data-g="video" role="tab" aria-selected="false">🎬 가이드 영상</button>
+  </div>
+  <div class="gsbody" id="gsBody">
+    <section class="gpanel on" id="gp-arch" data-g="arch">
+      <div class="gwrap">
+        <p class="gkicker">GUIDE 01</p>
+        <h2 class="gtitle">🐢 자동화 아키텍처 설명서</h2>
+        <p class="glead">돈 안 들고 24시간 알아서 돌아가는 수집·보고 구조를 27장 슬라이드로 정리했습니다. 화면 안에서 바로 넘겨 보거나, 새 창·전체화면으로 크게 볼 수 있습니다.</p>
+        <div class="gtools">
+          <a class="gbtn2 mint" href="assets/architecture-guide.html" target="_blank" rel="noopener">↗ 새 창에서 크게 보기</a>
+          <button class="gbtn2" id="archFull" type="button">⛶ 전체화면</button>
+          <span class="ghint">슬라이드 27장 · 좌우 화살표 / 스와이프로 넘김</span>
+        </div>
+        <div class="gframe" id="archWrap">
+          <iframe id="archFrame" src="assets/architecture-guide.html" title="자동화 아키텍처 설명서 (PPT)" loading="lazy" allow="fullscreen"></iframe>
+        </div>
+        <p class="gnote2">모바일에서는 설명서 안에서 위아래로 넘겨 보세요. 글씨가 작으면 <b>새 창에서 크게 보기</b>를 누르면 전체화면으로 열립니다.</p>
+      </div>
+    </section>
+
+    <section class="gpanel" id="gp-pwa" data-g="pwa">
+      <div class="gwrap">
+        <p class="gkicker">GUIDE 02</p>
+        <h2 class="gtitle">📱 폰 바탕화면 설치 방법</h2>
+        <p class="glead">홈 화면에 추가하면 주소창 없는 전체화면 앱처럼 열립니다. 안드로이드는 크롬, 아이폰은 기본 Safari에서 설치하세요.</p>
+        <div class="pwa-grid">
+          <article class="pwa">
+            <div class="pwahd"><span class="pwaos">ANDROID</span><h3>안드로이드 · 크롬</h3></div>
+            <ol>
+              <li>크롬에서 <b>sachassa.github.io/simhwa-ggobuk</b>을 엽니다.</li>
+              <li>우측 상단 <span class="key">⋮</span> 를 누릅니다.</li>
+              <li><span class="key">홈 화면에 추가</span> 또는 <span class="key">앱 설치</span>를 선택합니다.</li>
+              <li><span class="key">설치</span>를 누르면 주소창 없는 전체화면 앱으로 실행됩니다.</li>
+            </ol>
+            <p class="pwatip">💡 목록에 <b>앱 설치</b>가 없으면 <b>홈 화면에 추가</b>를 쓰세요. 결과는 같습니다.</p>
+          </article>
+          <article class="pwa">
+            <div class="pwahd"><span class="pwaos ios">iOS</span><h3>아이폰 · Safari</h3></div>
+            <ol>
+              <li><b>기본 Safari</b>로 이 페이지를 엽니다. 카톡·인스타 인앱 브라우저에서는 설치 메뉴가 안 보입니다.</li>
+              <li>하단 가운데 <span class="key">□↑</span> 공유 버튼을 누릅니다.</li>
+              <li>목록에서 <span class="key">홈 화면에 추가</span>를 선택합니다.</li>
+              <li>오른쪽 위 <span class="key">추가</span>를 누르면 끝.</li>
+            </ol>
+            <p class="pwatip">💡 아이폰은 <b>Safari에서만</b> 설치 메뉴가 나타납니다.</p>
+          </article>
+        </div>
+        <div class="pwanote">설치 후에는 홈 화면의 <b>심화꼬북</b> 아이콘으로 바로 열 수 있고, 앱처럼 전체화면으로 뜹니다. 새 보고서는 열 때마다 자동으로 갱신됩니다.</div>
+      </div>
+    </section>
+
+    <section class="gpanel" id="gp-player" data-g="player">
+      <div class="gwrap">
+        <p class="gkicker">GUIDE 03</p>
+        <h2 class="gtitle">👆 미니 플레이어 조작법</h2>
+        <p class="glead">카드 썸네일을 누르면 영상이 그 자리에서 재생되고, 스크롤하면 화면 구석의 미니 플레이어로 따라옵니다.</p>
+        <ul class="glist">
+          <li><b>한 손가락으로 끌기</b> — 미니 플레이어를 원하는 위치로 옮깁니다.</li>
+          <li><b>두 손가락으로 벌리기</b> — 크기를 조절합니다. (핀치 줌)</li>
+          <li><b>두 번 탭</b> — 확대 / 원래 크기로 전환.</li>
+          <li>카드의 <b>📌 원래 자리로 복귀</b>를 누르면 처음 카드 자리로 돌아갑니다.</li>
+        </ul>
+        <figure class="gfig">
+          <a href="assets/mini-player-guide.png" target="_blank" rel="noopener"><img src="assets/mini-player-guide.png" alt="미니 플레이어 손가락 제스처 가이드"></a>
+          <figcaption>손가락 제스처 가이드 · 이미지를 누르면 원본 크기로 열립니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="gpanel" id="gp-video" data-g="video">
+      <div class="gwrap">
+        <p class="gkicker">GUIDE 04</p>
+        <h2 class="gtitle">🎬 사용 가이드 영상</h2>
+        <p class="glead">수집 조건 → 배지 읽는 법 → 실전 사용법 → 해외 30일 원석까지, 2분 34초로 정리했습니다. 자막으로 봐도 됩니다.</p>
+        <div class="gvid"><video id="guideVideo" src="assets/guide.mp4" poster="assets/og-thumb.png" controls playsinline preload="metadata" width="1280" height="720"></video></div>
+        <p class="gnote2">영상은 이 화면에서만 재생됩니다. 다른 메뉴로 넘어가면 자동으로 멈춥니다.</p>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -969,12 +1215,12 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 </div>
 
 <header class="top"><div class="hin"><div class="brand"><div class="brandtop">
+<button class="hbtn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="hMenu" title="메뉴"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
 <img class="brandlogo" src="assets/channel82-logo.png" alt="심화꼬북 로고" width="52" height="52">
 <div class="brandmeta">
 <div class="eyebrow"><span class="dot"></span><b id="ebrow">—</b></div>
 <h1><span class="site">심화꼬북</span><span class="sep">·</span>유튜브 소재 트렌드 <em id="h1date">통합 보고</em></h1>
 </div>
-<button class="gbtn-top" id="guideBtn" type="button" title="심화꼬북 사용 가이드 영상 보기"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg><span>가이드</span></button>
 </div>
 <div class="dateline">
 <select id="dateSel" aria-label="날짜 선택"></select>
@@ -1334,6 +1580,10 @@ function stopAllVideos(){
   document.querySelectorAll('.embed').forEach(function(box){
     if(box._restore && box.parentNode) box.parentNode.replaceChild(box._restore, box);
     else if(box.parentNode) box.parentNode.removeChild(box);
+  });
+  /* 가이드 화면의 자체 영상도 함께 정지 (메뉴 전환 시 백그라운드 재생 방지) */
+  document.querySelectorAll('.gscreen video').forEach(function(v){
+    try{ v.pause(); }catch(e){}
   });
 }
 document.addEventListener('click', function(e){
@@ -1772,20 +2022,111 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
 });
 </script>
 <script>
-/* 사용 가이드 영상 모달 */
+/* 🍔 햄버거 메뉴 & 📖 가이드 전용 화면 */
 (function(){
-  var b=document.getElementById('guideBtn'), m=document.getElementById('guideModal'),
-      x=document.getElementById('guideClose'), v=document.getElementById('guideVideo');
-  if(!b||!m) return;
-  function openM(){ m.classList.add('show'); document.body.style.overflow='hidden'; }
-  function closeM(){
-    m.classList.remove('show'); document.body.style.overflow='';
-    if(v){ try{ v.pause(); v.currentTime=0; }catch(e){} }
+  var mBtn = document.getElementById('menuBtn');
+  var menu = document.getElementById('hMenu');
+  var bk = document.getElementById('hMenuBk');
+  var gs = document.getElementById('guideScreen');
+  if(!mBtn || !menu || !bk || !gs) return;
+  var mClose = document.getElementById('hMenuClose');
+  var gsBody = document.getElementById('gsBody');
+  var gsTitle = document.getElementById('gsTitle');
+  var trendItem = document.getElementById('hMenuTrend');
+  var gsTrend = document.getElementById('gsTrend');
+  var gsMenu = document.getElementById('gsMenu');
+  var guideItems = Array.prototype.slice.call(menu.querySelectorAll('[data-guide]'));
+  var navBtns = Array.prototype.slice.call(gs.querySelectorAll('.gsnav button'));
+  var panels = Array.prototype.slice.call(gs.querySelectorAll('.gpanel'));
+  var TITLES = {arch:'🐢 자동화 아키텍처 설명서', pwa:'📱 폰 바탕화면 설치 방법', player:'👆 미니 플레이어 조작법', video:'🎬 사용 가이드 영상'};
+  var guideOpen = false, trendScroll = 0;
+
+  function openMenu(){
+    menu.classList.add('show'); bk.classList.add('show');
+    mBtn.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
   }
-  b.addEventListener('click', openM);
-  if(x) x.addEventListener('click', closeM);
-  m.addEventListener('click', function(e){ if(e.target===m) closeM(); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && m.classList.contains('show')) closeM(); });
+  function closeMenu(){
+    menu.classList.remove('show'); bk.classList.remove('show');
+    mBtn.setAttribute('aria-expanded','false');
+    if(!guideOpen) document.body.style.overflow = '';
+  }
+
+  function setActive(key){
+    guideItems.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-guide') === key); });
+    navBtns.forEach(function(b){
+      var on = b.getAttribute('data-g') === key;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-g') === key); });
+    if(trendItem) trendItem.classList.toggle('on', !key);
+    if(key && TITLES[key]) gsTitle.textContent = TITLES[key];
+  }
+
+  function selectGuide(key, skipHash){
+    if(!guideOpen){ trendScroll = window.scrollY || 0; guideOpen = true; }
+    if(typeof stopAllVideos === 'function') stopAllVideos();
+    closeMenu();
+    gs.classList.add('show');
+    document.body.classList.add('guide-open');
+    document.body.style.overflow = 'hidden';
+    setActive(key);
+    if(gsBody) gsBody.scrollTop = 0;
+    if(!skipHash){ try{ history.replaceState(null, '', '#guide-' + key); }catch(e){} }
+  }
+
+  function showTrend(keepHash){
+    if(typeof stopAllVideos === 'function') stopAllVideos();
+    var y = trendScroll;
+    closeMenu();
+    guideOpen = false;
+    gs.classList.remove('show');
+    document.body.classList.remove('guide-open');
+    document.body.style.overflow = '';
+    setActive('');
+    if(!keepHash){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+    requestAnimationFrame(function(){ window.scrollTo(0, y); });
+  }
+
+  mBtn.addEventListener('click', function(){
+    if(menu.classList.contains('show')) closeMenu(); else openMenu();
+  });
+  if(mClose) mClose.addEventListener('click', closeMenu);
+  bk.addEventListener('click', closeMenu);
+  if(gsMenu) gsMenu.addEventListener('click', openMenu);
+  if(trendItem) trendItem.addEventListener('click', function(){ showTrend(); });
+  if(gsTrend) gsTrend.addEventListener('click', function(){ showTrend(); });
+  guideItems.forEach(function(b){
+    b.addEventListener('click', function(){ selectGuide(b.getAttribute('data-guide')); });
+  });
+  navBtns.forEach(function(b){
+    b.addEventListener('click', function(){ selectGuide(b.getAttribute('data-g')); });
+  });
+
+  /* 아키텍처 설명서 전체화면 */
+  var archFull = document.getElementById('archFull'), archWrap = document.getElementById('archWrap');
+  if(archFull && archWrap){
+    archFull.addEventListener('click', function(){
+      if(archWrap.requestFullscreen){
+        archWrap.requestFullscreen().catch(function(){ window.open('assets/architecture-guide.html', '_blank', 'noopener'); });
+      } else if(archWrap.webkitRequestFullscreen){
+        archWrap.webkitRequestFullscreen();
+      } else {
+        window.open('assets/architecture-guide.html', '_blank', 'noopener');
+      }
+    });
+  }
+
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape') return;
+    if(menu.classList.contains('show')){ closeMenu(); return; }
+    if(guideOpen) showTrend();
+  });
+
+  /* #guide-arch 같은 주소로 바로 열기 */
+  var m = (location.hash || '').match(/^#guide-(arch|pwa|player|video)$/);
+  if(m) setTimeout(function(){ selectGuide(m[1], true); }, 60);
 })();
 </script>
 
