@@ -1,0 +1,36 @@
+name: 24h YouTube Crawler (Zero Quota)
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run 72h view tracker & pool crawler
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          python3 scripts/track_72h.py
+          python3 scripts/crawl_pool.py
+      - name: Commit and push updated crawl data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/crawl_tracking_history.json data/crawled_pool.json
+          if git diff --staged --quiet; then
+            echo "No crawl changes to commit."
+          else
+            git commit -m "Auto-crawl: update 72h tracking & candidate pool [skip ci]"
+            git push
+          fi
