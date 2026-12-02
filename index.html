@@ -604,6 +604,10 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
   border-radius:10px;padding:8px 34px 8px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
   background-image:linear-gradient(45deg,transparent 50%,#7fd6a4 50%),linear-gradient(135deg,#7fd6a4 50%,transparent 50%);
   background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+#dateCal{color-scheme:dark;background:var(--card2,#141a21);color:var(--tx,#e9eef5);border:1px solid var(--line2,#2a3644);
+  border-radius:10px;padding:7px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.date-msg{font-size:11.5px;color:#ffb4b4;width:100%;margin-top:-4px;display:none}
+.date-msg.show{display:block}
 .loadwrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(7,8,10,.92);z-index:1200;
   color:#cfe9d9;font-size:13px;font-weight:700;letter-spacing:.02em;flex-direction:column;gap:12px}
 .loadwrap img{width:56px;height:56px;border-radius:50%;animation:pulse 1.1s ease-in-out infinite}
@@ -628,7 +632,7 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 <h1><span class="site">심화꼬북</span><span class="sep">·</span>유튜브 소재 트렌드 <em id="h1date">통합 보고</em></h1>
 </div>
 </div>
-<div class="dateline"><label for="dateSel">날짜</label><select id="dateSel"></select><span class="mini" id="dcount"></span></div>
+<div class="dateline"><label for="dateSel">날짜</label><select id="dateSel"></select><input type="date" id="dateCal" aria-label="달력에서 날짜 선택"><span class="mini" id="dcount"></span><div class="date-msg" id="dmsg"></div></div>
 <div class="chips" id="chips"></div>
 </div>
 <div class="searchrow"><div class="search"><span class="ico">🔎</span><input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="채널·소재·수치·검색어로 4개 탭 통합 검색" aria-label="통합 검색"><span class="hint">/</span><button id="clear" type="button">초기화</button></div></div>
@@ -888,12 +892,33 @@ function loadDate(date){
 fetch('data/dates.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(list){
   DATES = list;
   var sel = document.getElementById('dateSel');
+  var cal = document.getElementById('dateCal');
+  var dmsg = document.getElementById('dmsg');
   sel.innerHTML = list.map(function(x){ return '<option value="'+x.date+'">'+x.label+' · '+x.count+'편</option>'; }).join('');
   var want = new URLSearchParams(location.search).get('d');
   var pick = list.some(function(x){return x.date===want;}) ? want : list[0].date;
   sel.value = pick;
+  var ds = list.map(function(x){return x.date;}).sort();
+  if(ds.length){ cal.min = ds[0]; cal.max = ds[ds.length-1]; }
+  cal.value = pick;
   document.getElementById('dcount').textContent = '총 '+list.length+'회차';
-  sel.onchange = function(){ loadDate(sel.value); };
+  sel.onchange = function(){
+    dmsg.classList.remove('show');
+    cal.value = sel.value;
+    loadDate(sel.value);
+  };
+  cal.onchange = function(){
+    var v = cal.value;
+    if(!v) return;
+    if(list.some(function(x){return x.date===v;})){
+      dmsg.classList.remove('show');
+      sel.value = v;
+      loadDate(v);
+    } else {
+      dmsg.textContent = v + ' 날짜의 보고서가 아직 없어요.';
+      dmsg.classList.add('show');
+    }
+  };
   loadDate(pick);
 }).catch(function(e){
   document.getElementById('loadwrap').innerHTML = '<div class="errbox">회차 목록(data/dates.json)을 읽지 못했습니다.<br>'+String(e.message||e)+'</div>';
