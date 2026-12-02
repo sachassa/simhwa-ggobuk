@@ -723,8 +723,7 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 .embed{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px 12px 0 0;overflow:hidden}
 .td-thumb .embed{border-radius:10px;min-width:160px}
 .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.embed .closev{position:absolute;top:8px;right:8px;z-index:2;background:rgba(0,0,0,.66);color:#fff;border:1px solid rgba(255,255,255,.3);
-  border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800;cursor:pointer}
+/* closev handled in embed-bar */
 </style>
 
 <style>/* v6 vph tab 2026-12-02 — ⚡ 급상승 VPH */
@@ -877,33 +876,47 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 }
 
 
-/* === 🎬 유튜브 미니 플레이어 (상단 바 드래그·크기 전환 + 영상 100% 원본 조작 보장) === */
+/* === 🎬 유튜브 미니 플레이어 (영상 위쪽 독립 레이아웃 헤더 · 영상 무가림 · 크기 조절) === */
 .gcard.has-playing,.card.has-playing{overflow:visible!important;transform:none!important}
 .embed-slot{position:relative;width:100%;aspect-ratio:16/9;background:#0a0f12;border-radius:12px 12px 0 0;overflow:visible}
 .embed-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
   background:#0a110e;border:1px dashed rgba(62,224,139,.35);border-radius:12px 12px 0 0;color:#8ebaa2;font-size:12px;font-weight:700;text-align:center;padding:12px}
 .embed-ph .back-here{font-size:11px;font-weight:800;color:#5cf2a8;background:rgba(62,224,139,.12);
   border:1px solid rgba(62,224,139,.4);border-radius:999px;padding:4px 11px;cursor:pointer}
-.embed{position:relative;width:100%;height:100%;background:#000;border-radius:12px 12px 0 0;overflow:hidden;z-index:5;display:flex;flex-direction:column}
+
+.embed{position:relative;width:100%;background:#000;border-radius:12px 12px 0 0;overflow:hidden;z-index:5;display:flex;flex-direction:column}
 .embed-bar{display:none}
-.embed-vid{position:relative;width:100%;flex:1;aspect-ratio:16/9;background:#000}
+.embed-vid{position:relative;width:100%;aspect-ratio:16/9;background:#000}
 .embed-vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;pointer-events:auto!important}
-.embed .closev-inline{position:absolute;top:8px;right:8px;z-index:15;background:rgba(0,0,0,.75);color:#fff;
+.close-inline{position:absolute;top:8px;right:8px;z-index:15;background:rgba(0,0,0,.75);color:#fff;
   border:1px solid rgba(255,255,255,.35);border-radius:50%;width:30px;height:30px;font-size:13px;font-weight:900;
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:1}
 
-.embed.floating{position:fixed!important;right:10px;width:min(285px,76vw);height:auto!important;
-  z-index:9999!important;border-radius:12px;border:1.5px solid #3ee08b;box-shadow:0 18px 50px rgba(0,0,0,.96);
-  background:#0a120e;animation:popIn .2s cubic-bezier(.16,1,.3,1);overflow:hidden}
-.embed.floating .closev-inline{display:none}
-.embed.floating .embed-bar{display:flex;align-items:center;justify-content:space-between;height:28px;padding:0 6px;
-  background:#0d1812;border-bottom:1px solid rgba(62,224,139,.22);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+/* 플로팅 미니 플레이어: 영상 위에 아무것도 얹지 않고 상단 바에 원위치·크기조절·닫기 배치 */
+.embed.floating{position:fixed!important;right:10px;width:min(290px,76vw);height:auto!important;
+  z-index:9999!important;border-radius:12px;border:2px solid #3ee08b;box-shadow:0 18px 50px rgba(0,0,0,.96);
+  background:#0c1510;animation:popIn .2s cubic-bezier(.16,1,.3,1);overflow:hidden}
+.embed.floating .close-inline{display:none}
+.embed.floating .embed-bar{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  height:32px!important;padding:0 6px!important;background:#0c1711!important;border-bottom:1px solid rgba(62,224,139,.28)!important;
+  user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;position:relative!important;z-index:20;
+}
 .embed.floating .embed-bar:active{cursor:grabbing}
-.embed-bar .drag-grip{flex:1;height:100%;display:flex;align-items:center;justify-content:center}
-.embed-bar .drag-grip span{width:34px;height:4px;border-radius:999px;background:rgba(200,255,223,.35)}
-.embed-bar button{background:transparent;border:0;color:#c8ffdf;font-size:11.5px;font-weight:800;
-  height:24px;min-width:24px;padding:0 5px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
-.embed-bar button:hover{background:rgba(62,224,139,.18);color:#fff}
+.bar-left,.bar-right{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.bar-drag{flex:1;height:100%;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.bar-drag .drag-pill{width:36px;height:4px;border-radius:999px;background:rgba(200,255,223,.4)}
+.bar-btn{
+  position:static!important;margin:0!important;padding:0 7px!important;height:24px!important;
+  background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:6px!important;
+  color:#c8ffdf!important;font-size:11px!important;font-weight:800!important;font-family:inherit!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;
+  cursor:pointer;transition:.15s;-webkit-tap-highlight-color:transparent;
+}
+.bar-btn:hover{background:rgba(62,224,139,.22)!important;border-color:#3ee08b!important;color:#fff!important}
+.bar-btn.bar-close{width:24px!important;padding:0!important;font-size:12px!important;font-weight:900!important}
+.bar-btn.bar-snap{color:#7ff0b4!important;border-color:rgba(62,224,139,.35)!important;background:rgba(62,224,139,.1)!important}
+
 @keyframes popIn{from{opacity:.7;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 @keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 
@@ -1337,7 +1350,19 @@ document.addEventListener('click', function(e){
 
   var box = document.createElement('div');
   box.className = 'embed';
-  box.innerHTML = '<div class="embed-bar" title="여기를 잡고 드래그해서 이동"><button type="button" class="snap-btn" title="원래 위치로 복귀">📌</button><div class="drag-grip"><span></span></div><button type="button" class="size-btn" title="크기 조절">⤢</button><button type="button" class="closev" title="닫기">✕</button></div><div class="embed-vid"><button class="closev-inline" type="button" title="닫기" aria-label="닫기">✕</button><iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&rel=0" title="YouTube 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
+  // 영상 위쪽에 별도 상단 헤더 바(원위치·드래그바·크기조절·닫기)를 배치하여 영상 화면을 1도 가리지 않음
+  box.innerHTML = '<div class="embed-bar" title="잡고 드래그하면 이동">' +
+    '<div class="bar-left"><button type="button" class="bar-btn bar-snap" title="원래 자리로 복귀">📌 원위치</button></div>' +
+    '<div class="bar-drag"><span class="drag-pill"></span></div>' +
+    '<div class="bar-right">' +
+      '<button type="button" class="bar-btn bar-size" title="크기 변경 (소형 ↔ 와이드)">⤢ 확대</button>' +
+      '<button type="button" class="bar-btn bar-close" title="닫기">✕</button>' +
+    '</div>' +
+  '</div>' +
+  '<div class="embed-vid">' +
+    '<button class="close-inline" type="button" title="닫기" aria-label="닫기">✕</button>' +
+    '<iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&rel=0" title="YouTube 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>' +
+  '</div>';
   slot.appendChild(box);
 
   var restore = a.cloneNode(true);
@@ -1346,38 +1371,54 @@ document.addEventListener('click', function(e){
   if(parentCard) parentCard.classList.add('has-playing');
   a.parentNode.replaceChild(slot, a);
 
-  box.querySelector('.closev').onclick = function(ev){ ev.stopPropagation(); stopAllVideos(); };
-  box.querySelector('.closev-inline').onclick = function(ev){ ev.stopPropagation(); stopAllVideos(); };
   var _customPos = null;
-  var _customW = null;
+  var _isExpanded = false;
+
+  function doClose(ev){
+    if(ev) ev.stopPropagation();
+    stopAllVideos();
+  }
+  box.querySelector('.bar-close').onclick = doClose;
+  box.querySelector('.close-inline').onclick = doClose;
+
   function snapBack(ev){
     if(ev) ev.stopPropagation();
-    _customPos = null; _customW = null;
+    _customPos = null;
+    _isExpanded = false;
     box.classList.remove('floating');
     box.style.top = ''; box.style.left = ''; box.style.right = ''; box.style.width = '';
     slot.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   slot.querySelector('.back-here').onclick = snapBack;
-  box.querySelector('.snap-btn').onclick = snapBack;
+  box.querySelector('.bar-snap').onclick = snapBack;
 
-  box.querySelector('.size-btn').onclick = function(ev){
+  // ⤢ 크기 조절 버튼 (소형 ↔ 대형 원터치 전환)
+  var sizeBtn = box.querySelector('.bar-size');
+  sizeBtn.onclick = function(ev){
     ev.stopPropagation();
-    var curW = box.offsetWidth;
-    var bigW = Math.min(440, window.innerWidth - 16);
-    var smallW = Math.min(240, Math.round(window.innerWidth * 0.65));
-    var nextW = (curW > (smallW + bigW) / 2) ? smallW : bigW;
-    _customW = nextW;
-    box.style.width = nextW + 'px';
-    var r = box.getBoundingClientRect();
-    if(r.right > window.innerWidth - 6){
-      var nl = Math.max(6, window.innerWidth - nextW - 6);
-      box.style.left = nl + 'px';
-      box.style.right = 'auto';
-      if(_customPos) _customPos.left = nl;
+    _isExpanded = !_isExpanded;
+    if(_isExpanded){
+      var bigW = Math.min(480, Math.round(window.innerWidth * 0.94));
+      box.style.width = bigW + 'px';
+      sizeBtn.textContent = '⤡ 축소';
+      var r = box.getBoundingClientRect();
+      if(r.right > window.innerWidth - 6 || r.left < 6){
+        var nl = Math.max(6, Math.round((window.innerWidth - bigW) / 2));
+        box.style.left = nl + 'px';
+        box.style.right = 'auto';
+        if(_customPos) _customPos.left = nl;
+      }
+    } else {
+      var smallW = Math.min(290, Math.round(window.innerWidth * 0.76));
+      box.style.width = smallW + 'px';
+      sizeBtn.textContent = '⤢ 확대';
+      box.style.right = '10px';
+      box.style.left = 'auto';
+      if(_customPos) _customPos = null;
     }
   };
 
-  // 상단 핸들 바(.embed-bar) 드래그 이동 — 유튜브 영상 영역은 건드리지 않아 건너뛰기 등 100% 동작!
+  // 상단 바 드래그 이동 (모바일 터치 완벽 지원, 영상 영역은 순수 유튜브 동작)
   var bar = box.querySelector('.embed-bar');
   if(bar){
     var sx=0, sy=0, ol=0, ot=0, drag=false;
@@ -1410,6 +1451,7 @@ document.addEventListener('click', function(e){
       }
     }, { passive: false });
     window.addEventListener('touchend', function(){ drag = false; });
+
     bar.addEventListener('mousedown', function(ev){
       if(ev.target.closest && ev.target.closest('button')) return;
       ev.preventDefault();
@@ -1430,10 +1472,13 @@ document.addEventListener('click', function(e){
         return;
       }
       var tb = document.querySelector('.tabbar');
-      var topY = tb ? Math.max(10, tb.getBoundingClientRect().bottom + 10) : 120;
+      var topY = tb ? (tb.getBoundingClientRect().bottom + 8) : 125;
       box.style.top = topY + 'px';
       box.style.right = '10px';
       box.style.left = 'auto';
+      if(!_isExpanded){
+        box.style.width = 'min(290px, 76vw)';
+      }
     }
     _vidObs = new IntersectionObserver(function(entries){
       entries.forEach(function(ent){
