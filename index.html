@@ -1293,7 +1293,7 @@ fetch('data/dates.json', {cache:'no-store'}).then(function(r){ return r.json(); 
     var m = document.getElementById('auditModal');
     if(!m) return;
     
-    var titleEl = cardEl.querySelector('.title, h3, a[target="_blank"]');
+    var titleEl = cardEl.querySelector('.gbody h3, h3, .title');
     var title = titleEl ? titleEl.textContent.trim() : '영상 제목';
     var ch = cardEl.getAttribute('data-ch') || (cardEl.querySelector('.chn') ? cardEl.querySelector('.chn').textContent.trim() : '');
     var cat = cardEl.getAttribute('data-cat') || '';
