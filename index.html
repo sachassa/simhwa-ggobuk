@@ -1046,9 +1046,17 @@ function applyAll(){
 }
 
 function bindAll(){
-  // 탭
+  // 탭 (전환 시 춤추는 큐레이터 잠깐 등장)
+  var _tabTimer = null;
   document.querySelectorAll('.tab').forEach(function(b){
     b.onclick = function(){
+      var lw = document.getElementById('loadwrap');
+      if(lw){
+        var sp = lw.querySelector('span'); if(sp) sp.textContent = '화면 전환 중…';
+        lw.classList.remove('hide');
+        if(_tabTimer) clearTimeout(_tabTimer);
+        _tabTimer = setTimeout(function(){ lw.classList.add('hide'); if(sp) sp.textContent = '데이터 불러오는 중…'; }, 450);
+      }
       document.querySelectorAll('.tab').forEach(function(x){ x.setAttribute('aria-selected','false'); });
       document.querySelectorAll('.pane').forEach(function(x){ x.classList.remove('active'); });
       b.setAttribute('aria-selected','true');
@@ -1185,11 +1193,14 @@ document.addEventListener('keydown', function(e){
 
 function loadDate(date){
   var lw = document.getElementById('loadwrap'); lw.classList.remove('hide');
+  var _tStart = Date.now();
   fetch('data/'+date+'.json', {cache:'no-store'}).then(function(r){
     if(!r.ok) throw new Error('HTTP '+r.status);
     return r.json();
   }).then(function(d){
-    render(d); CUR=date; lw.classList.add('hide');
+    render(d); CUR=date;
+    var wait = Math.max(0, 600 - (Date.now() - _tStart));
+    setTimeout(function(){ lw.classList.add('hide'); }, wait);
     try{ history.replaceState(null,'','?d='+date); }catch(e){}
   }).catch(function(err){
     lw.classList.add('hide');
