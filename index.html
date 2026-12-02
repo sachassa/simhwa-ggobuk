@@ -860,8 +860,15 @@ function bindAll(){
   window.addEventListener('resize', hide);
 })();
 
-// 썸네일 클릭 → 인라인 재생 (https 환경)
+// 썸네일 클릭 → 인라인 재생 (https 환경 · 1개만 재생 · 탭/필터/검색 전환 시 자동 정지)
+function stopAllVideos(){
+  document.querySelectorAll('.embed').forEach(function(box){
+    if(box._restore && box.parentNode) box.parentNode.replaceChild(box._restore, box);
+    else if(box.parentNode) box.parentNode.removeChild(box);
+  });
+}
 document.addEventListener('click', function(e){
+  if(e.target.closest && e.target.closest('.tab, .fchip')){ stopAllVideos(); }
   var a = e.target.closest ? e.target.closest('a.thumb, .td-thumb a') : null;
   if(!a) return;
   if(!/^https?:$/.test(location.protocol)) return;
@@ -869,21 +876,24 @@ document.addEventListener('click', function(e){
   var vid = m ? (m[1]||m[2]) : '';
   if(!vid) return;
   e.preventDefault();
+  stopAllVideos();
   var box = document.createElement('div');
   box.className = 'embed';
   box.innerHTML = '<button class="closev" type="button">닫기 ✕</button><iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&rel=0" title="YouTube 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
   var restore = a.cloneNode(true);
+  box._restore = restore;
   a.parentNode.replaceChild(box, a);
   box.querySelector('.closev').onclick = function(ev){
     ev.stopPropagation();
-    box.parentNode.replaceChild(restore, box);
+    stopAllVideos();
   };
 }, false);
 
 // 검색
-document.getElementById('q').addEventListener('input', applyAll);
-document.getElementById('clear').addEventListener('click', function(){ document.getElementById('q').value=''; applyAll(); });
+document.getElementById('q').addEventListener('input', function(){ stopAllVideos(); applyAll(); });
+document.getElementById('clear').addEventListener('click', function(){ stopAllVideos(); document.getElementById('q').value=''; applyAll(); });
 document.addEventListener('keydown', function(e){
+  if(e.key==='Escape') stopAllVideos();
   if(e.key==='/' && document.activeElement!==document.getElementById('q')){ e.preventDefault(); document.getElementById('q').focus(); }
 });
 
