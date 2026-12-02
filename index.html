@@ -60,8 +60,8 @@ h1 em{font-style:normal;color:var(--mint)}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--tx2);
   background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 .chip b{color:#fff;font-weight:800}
-.searchrow{display:none;margin-top:10px}
-.searchrow.open{display:block;animation:slideDown .18s ease}
+.searchrow{display:none!important;margin-top:8px}
+.searchrow.open{display:block!important;animation:slideDown .18s ease}
 .search{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line2);
   border-radius:12px;padding:0 12px;transition:border-color .15s,box-shadow .15s}
 .search:focus-within{border-color:#2f6b4a;box-shadow:0 0 0 3px rgba(62,224,139,.12)}
@@ -482,6 +482,33 @@ table.rkt td.td-round{width:74px;color:var(--dim);font-size:11px}
   .m-only{display:block}
   .d-only{display:none}
 }
+
+/* === ✨ 아이콘 배경 완전 제거·사이즈 통일 및 헤더/카드 간격 컴팩트화 === */
+.hin{padding:12px 16px 6px!important}
+.dateline{margin-top:6px!important;gap:6px!important}
+.chips:empty{display:none!important;margin:0!important}
+.hitline:empty{display:none!important;margin:0!important;min-height:0!important}
+.tabbar .tabs{padding:7px 14px!important}
+
+.gbtn-top,.calbtn,.stogbtn{
+  -webkit-appearance:none!important;appearance:none!important;
+  background:transparent!important;background-color:transparent!important;
+  border:0!important;box-shadow:none!important;outline:none!important;
+  color:#c8ffdf!important;padding:0!important;margin:0!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  cursor:pointer;transition:opacity .15s,transform .15s,color .15s;-webkit-tap-highlight-color:transparent;
+}
+.gbtn-top{gap:4px!important;height:28px!important;padding:0 4px!important;font-size:12px!important;font-weight:800!important;color:#7ff0b4!important}
+.calbtn,.stogbtn{width:28px!important;height:28px!important;opacity:.85}
+.calbtn:hover,.stogbtn:hover,.stogbtn.on,.gbtn-top:hover{opacity:1!important;color:#3ee08b!important;transform:scale(1.08)}
+
+/* 카드 내 간격 좁히기 & 빈 같은소재 박스 제거 */
+.gbody{gap:6px!important;padding:12px 14px 14px!important}
+.same{background:transparent!important;border:0!important;padding:1px 0!important;margin:0!important;border-radius:0!important;font-size:11px!important;color:var(--dim)!important}
+.same .sn{display:inline!important;margin-bottom:0!important;font-size:11px!important;color:var(--tx2)!important}
+.tog{margin:4px 0 0!important;padding:7px 10px!important;font-size:12px!important;border-radius:9px!important}
+.tog i{width:16px!important;height:16px!important;font-size:11px!important}
+
 </style>
 <style>/* v4-na-badge */
 .bg.na{background:rgba(150,165,185,.14);color:#c2cfdd;border-color:rgba(150,165,185,.38)}
@@ -911,12 +938,12 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 <div class="eyebrow"><span class="dot"></span><b id="ebrow">—</b></div>
 <h1><span class="site">심화꼬북</span><span class="sep">·</span>유튜브 소재 트렌드 <em id="h1date">통합 보고</em></h1>
 </div>
-<button class="gbtn-top" id="guideBtn" type="button" title="심화꼬북 사용 가이드 영상 보기"><span class="gbico">🎬</span> 가이드</button>
+<button class="gbtn-top" id="guideBtn" type="button" title="심화꼬북 사용 가이드 영상 보기"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg><span>가이드</span></button>
 </div>
 <div class="dateline">
 <select id="dateSel" aria-label="날짜 선택"></select>
-<span class="calbtn flat" title="달력에서 날짜 선택">📅<input type="date" id="dateCal" aria-label="달력에서 날짜 선택"></span>
-<button class="stogbtn flat" id="stogBtn" type="button" title="통합 검색 열기/닫기" aria-label="통합 검색">🔎</button>
+<span class="calbtn flat" title="달력에서 날짜 선택"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><input type="date" id="dateCal" aria-label="달력에서 날짜 선택"></span>
+<button class="stogbtn flat" id="stogBtn" type="button" title="통합 검색 열기/닫기" aria-label="통합 검색"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
 <span class="mini" id="dcount"></span>
 <div class="date-msg" id="dmsg"></div>
 </div>
