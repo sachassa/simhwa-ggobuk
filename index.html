@@ -1094,6 +1094,104 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
   .gmenubtn,.gclosebtn{height:34px;padding:0 9px;font-size:11px}
   .gsnav{padding:7px 9px}
 }
+
+/* === ❤️ 찜(하트) & 내 보관함 · 🔑 로그인 (2026-12-03) === */
+.ytbar{gap:6px;flex-wrap:wrap;row-gap:6px}
+.ytbar .bm-btn{order:0;margin-right:auto}
+.ytbar .audit-btn{order:1}
+.ytbar .yt-btn{order:2}
+.bm-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:800;
+  letter-spacing:-.1px;color:#ffc2d4;background:rgba(255,84,140,.10);border:1px solid rgba(255,104,150,.34);
+  border-radius:999px;padding:6px 11px;min-height:30px;cursor:pointer;font-family:inherit;
+  transition:.13s;-webkit-tap-highlight-color:transparent}
+.bm-btn:hover,.bm-btn:focus-visible{color:#fff;background:rgba(255,84,140,.24);border-color:#ff7fa8}
+.bm-btn.on{color:#fff;background:linear-gradient(180deg,rgba(255,84,140,.34),rgba(255,60,120,.22));border-color:#ff7fa8}
+.bm-btn:active{transform:scale(.96)}
+.hbadge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 6px;margin-left:5px;
+  border-radius:999px;font-style:normal;font-size:10.5px;font-weight:900;line-height:1;vertical-align:middle;
+  color:#ffd0de;background:rgba(255,84,140,.16);border:1px solid rgba(255,110,150,.5)}
+.hbadge.ok{color:#c8ffdf;background:rgba(62,224,139,.14);border-color:rgba(62,224,139,.45)}
+
+.bmscreen{position:fixed;inset:0;z-index:1255;display:none;flex-direction:column;background:var(--bg);
+  padding-top:env(safe-area-inset-top)}
+.bmscreen.show{display:flex;animation:gsIn .2s ease}
+.bmtrend{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:10px;
+  background:rgba(62,224,139,.12);border:1px solid rgba(62,224,139,.38);color:#c8ffdf;font:inherit;
+  font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.bmtrend:hover,.bmtrend:focus-visible{background:rgba(62,224,139,.24);border-color:#3ee08b;color:#fff}
+.bmcount{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:19px;padding:0 6px;margin-left:4px;
+  border-radius:999px;font-size:11px;font-weight:900;color:#ffd0de;background:rgba(255,84,140,.18);
+  border:1px solid rgba(255,110,150,.5);vertical-align:middle}
+.bmbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 14px 48px;overscroll-behavior:contain}
+.bmwrap{max-width:1040px;margin:0 auto}
+.bmwarn{display:block;margin:0 0 11px;padding:12px 14px;border-radius:13px;
+  background:linear-gradient(165deg,rgba(255,176,46,.15),rgba(255,120,60,.06));border:1px solid rgba(255,176,46,.55);
+  color:#ffe2ad;font-size:12px;line-height:1.62;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.bmwarn .wi{font-size:17px;line-height:1.15;flex:0 0 auto}
+.bmwarn p{margin:0}
+.bmwarn b{color:#fff;font-weight:900}
+.bmsync{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 13px;padding:9px 12px;border-radius:11px;
+  background:rgba(62,224,139,.06);border:1px solid rgba(62,224,139,.26);font-size:11.5px;color:#a9c7b7;line-height:1.5}
+.bmsync b{color:#d6f5e4}
+.bmsync .bsbtn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 11px;
+  border-radius:999px;background:rgba(62,224,139,.16);border:1px solid rgba(62,224,139,.45);color:#d8ffe9;
+  font:inherit;font-size:11px;font-weight:900;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.bmsync .bsbtn:hover{background:rgba(62,224,139,.3);color:#fff}
+.bmgrid{display:grid;grid-template-columns:1fr;gap:16px;max-width:760px;margin:0 auto}
+.bmitem{min-width:0;transition:opacity .18s,transform .18s}
+.bmitem.bmout{opacity:0;transform:translateY(-5px)}
+.bmsaved{margin:0 0 6px 2px;font-size:10.5px;font-weight:800;color:#7f8d84;letter-spacing:-.1px}
+.bmsaved b{color:#ffb1c8;font-weight:900}
+.bmempty{margin:8px auto 0;max-width:520px;text-align:center;padding:34px 18px 30px;border-radius:16px;
+  background:linear-gradient(165deg,#0e1a15,#0a1310);border:1px dashed rgba(62,224,139,.32)}
+.bmempty .bei{font-size:34px;line-height:1;margin-bottom:10px}
+.bmempty b{display:block;font-size:14.5px;font-weight:900;color:#eafff3;margin-bottom:6px}
+.bmempty p{margin:0 0 14px;font-size:12px;color:#93a89c;line-height:1.6}
+.bmempty p b{display:inline;font-size:inherit;color:#d6f5e4}
+.bmempty button{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;
+  background:rgba(62,224,139,.15);border:1px solid rgba(62,224,139,.45);color:#d8ffe9;
+  font:inherit;font-size:12px;font-weight:900;cursor:pointer}
+@media (max-width:760px){
+  .bmhead .gstx span{display:none}
+  .bmtrend{height:34px;padding:0 9px;font-size:11px}
+  .bmtrend .lbl{display:none}
+  .bmbody{padding:13px 11px 44px}
+  .bmwarn{padding:11px 12px;font-size:11.5px}
+}
+body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
+
+/* === 🔑 로그인 / 회원가입 모달 === */
+#authModal{z-index:1420}
+.authbox{width:min(420px,100%)}
+.atabs{display:flex;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;padding:4px}
+.atab{flex:1;height:34px;border-radius:8px;border:1px solid transparent;background:transparent;color:#9fb0a6;
+  font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:.14s}
+.atab.on{background:linear-gradient(180deg,#173d2a,#10291e);border-color:rgba(62,224,139,.5);color:#eafff3}
+.afield{display:flex;flex-direction:column;gap:5px}
+.afield>span{font-size:11px;font-weight:900;color:#9fb0a6;letter-spacing:.02em}
+.afield input{height:42px;padding:0 12px;border-radius:10px;background:#0a120e;border:1px solid var(--line2);
+  color:#eef3f8;font:inherit;font-size:14px;font-weight:700;outline:none;-webkit-appearance:none}
+.afield input:focus{border-color:rgba(62,224,139,.62);box-shadow:0 0 0 3px rgba(62,224,139,.12)}
+.afield input::placeholder{color:#5d6b63;font-weight:600}
+.ahint{font-size:10.5px;color:#7f9a8c;line-height:1.5;font-weight:600}
+.anote{margin:0;font-size:11px;color:#7f9a8c;line-height:1.6}
+.anote b{color:#c8e6d5}
+.amsg{display:none;padding:9px 11px;border-radius:9px;font-size:11.5px;line-height:1.55;font-weight:700}
+.amsg.show{display:block}
+.amsg.err{color:#ffc7c7;background:rgba(255,96,96,.1);border:1px solid rgba(255,96,96,.4)}
+.amsg.ok{color:#c8ffdf;background:rgba(62,224,139,.1);border:1px solid rgba(62,224,139,.4)}
+.asubmit{display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:11px;
+  background:linear-gradient(180deg,#1d8f5a,#146b42);border:1px solid #3ee08b;color:#eafff3;
+  font:inherit;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px rgba(42,208,123,.2)}
+.asubmit:hover{filter:brightness(1.07)}
+.asubmit:disabled{opacity:.55;cursor:default;filter:none}
+.asubmit.danger{background:rgba(255,96,96,.12);border-color:rgba(255,96,96,.5);color:#ffd2d2;box-shadow:none}
+.aacct{display:none;flex-direction:column;gap:10px}
+.aacct.show{display:flex}
+.aacct-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:9px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:11.5px;color:#93a89c}
+.aacct-row b{color:#eafff3;font-size:12.5px;font-weight:900}
+.aacct .asubmit{height:40px;font-size:13px}
 </style>
 </head>
 <body>
@@ -1109,6 +1207,13 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
     <div class="hmlab">화면</div>
     <button class="hmi on" id="hMenuTrend" type="button">
       <span class="ico">📊</span><span class="tx"><b>소재 트렌드</b><small>오늘의 수집 보고서 화면</small></span><span class="hchk"></span>
+    </button>
+    <button class="hmi" id="hMenuBm" type="button">
+      <span class="ico">❤️</span><span class="tx"><b>내 보관함 <span class="hbadge" id="bmMenuCount">0</span></b><small id="bmMenuSub">찜한 영상 모아 보기 · 이 브라우저 저장</small></span><span class="hchk"></span>
+    </button>
+    <div class="hmlab">계정</div>
+    <button class="hmi" id="hMenuAuth" type="button">
+      <span class="ico">🔑</span><span class="tx"><b>로그인 / 회원가입</b><small>이메일·전화번호 없이 · 아이디/비밀번호</small></span>
     </button>
     <div class="hmlab">가이드</div>
     <button class="hmi" type="button" data-guide="arch">
@@ -1323,6 +1428,56 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
         </div>
       </div>
     </section>
+  </div>
+</div>
+
+<div class="bmscreen" id="bmScreen" role="region" aria-label="내 보관함">
+  <div class="gshead bmhead">
+    <button class="gmenubtn" id="bmMenu" type="button" aria-label="메뉴 열기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      <span>메뉴</span>
+    </button>
+    <div class="gstx"><b>❤️ 내 보관함 <span class="bmcount" id="bmHeadCount">0</span></b><span>찜한 영상 · 최신 찜 순</span></div>
+    <button class="bmtrend" id="bmTrend" type="button">📊<span class="lbl">소재 트렌드</span></button>
+    <button class="gclosebtn" id="bmClose" type="button" aria-label="보관함 닫고 소재 트렌드로 돌아가기">✕ 닫기</button>
+  </div>
+  <div class="bmbody">
+    <div class="bmwrap">
+      <div class="bmwarn" role="alert">
+        <p><b>⚠️ 이 보관함은 현재 사용 중인 브라우저 저장소(캐시)에 저장됩니다. 브라우저 캐시·사이트 데이터를 삭제하거나 다른 기기/앱으로 접속하면 저장된 목록이 사라집니다.</b></p>
+      </div>
+      <div class="bmsync" id="bmSync"></div>
+      <div class="bmgrid" id="bmList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="amodal" id="authModal" role="dialog" aria-modal="true" aria-label="로그인 / 회원가입">
+  <div class="ambox authbox">
+    <div class="amhd">
+      <div class="amhd-l"><h3>🔑 로그인 / 회원가입</h3><span class="ambdg safe" id="authState">비로그인</span></div>
+      <button class="amx" id="authClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="ambdy" id="authBody">
+      <div class="atabs" id="authTabs">
+        <button type="button" class="atab on" data-am="login">로그인</button>
+        <button type="button" class="atab" data-am="signup">회원가입</button>
+      </div>
+      <label class="afield" id="authNickField"><span>톡방 닉네임</span>
+        <input id="authNick" type="text" inputmode="text" autocomplete="off" maxlength="30" placeholder="톡방에서 쓰는 닉네임" spellcheck="false">
+        <small class="ahint">톡방 회원 명단과 1회 대조합니다. 같은 닉네임으로는 중복 가입할 수 없습니다.</small>
+      </label>
+      <label class="afield"><span>아이디</span>
+        <input id="authUser" type="text" inputmode="text" autocomplete="username" maxlength="20" placeholder="영문·숫자 3자 이상" spellcheck="false">
+      </label>
+      <label class="afield"><span>비밀번호</span>
+        <input id="authPass" type="password" autocomplete="current-password" maxlength="72" placeholder="6자 이상">
+      </label>
+      <p class="anote">이메일·전화번호·이름은 받지 않습니다. <b>아이디·비밀번호</b>와 가입 확인용 <b>톡방 닉네임(1회)</b>만 사용합니다. 비밀번호를 잊으면 찾을 수 없으니 따로 적어 두세요.</p>
+      <div class="amsg" id="authMsg"></div>
+      <button class="asubmit" id="authSubmit" type="button">로그인</button>
+      <div class="aacct" id="authAcct"></div>
+    </div>
   </div>
 </div>
 
@@ -2266,6 +2421,748 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
   /* #guide-arch 같은 주소로 바로 열기 */
   var m = (location.hash || '').match(/^#guide-(arch|pwa|player|video|criteria)$/);
   if(m) setTimeout(function(){ selectGuide(m[1], true); }, 60);
+})();
+</script>
+
+<script>
+/* ❤️ 찜(하트) · ❤️ 내 보관함 (localStorage) + 🔑 선택 로그인 (Supabase) */
+(function(){
+  'use strict';
+  var KEY = 'simhwa_bookmarks_v1';
+  var AUTH_KEY = 'simhwa_auth_v1';
+  var SHAPE_KEY = 'simhwa_remote_shape_v1';
+  var NICK_KEY = 'simhwa_pending_nick_v1';
+  var store = [], auth = null, cardMap = {}, rshape = '';
+  var bmOpen = false, bmScroll = 0, authMode = 'login';
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#x27;'}[c]; }); }
+  function nowSec(){ return Math.floor(Date.now()/1000); }
+  function toast(msg){
+    var t = $('toast'); if(!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._bmTm); t._bmTm = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+  }
+  function parseKo(t){
+    t = String(t||'').replace(/[,\s]/g,'');
+    var m = t.match(/([\d.]+)\s*(억|만|천)?/);
+    if(!m) return 0;
+    var n = parseFloat(m[1]); if(!isFinite(n)) return 0;
+    if(m[2]==='억') n *= 100000000; else if(m[2]==='만') n *= 10000; else if(m[2]==='천') n *= 1000;
+    return Math.round(n);
+  }
+  function fmtSaved(iso){
+    var d = new Date(iso||''); if(isNaN(d.getTime())) return '';
+    var p = function(n){ return (n<10?'0':'')+n; };
+    return p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+
+  /* ---------- 저장소 ---------- */
+  function readStore(){
+    try{
+      var arr = JSON.parse(localStorage.getItem(KEY)||'[]');
+      if(!Array.isArray(arr)) return [];
+      return arr.filter(function(x){ return x && x.vid; }).map(normalizeEntry);
+    }catch(e){ return []; }
+  }
+  function writeStore(){
+    try{ localStorage.setItem(KEY, JSON.stringify(store)); return true; }
+    catch(e){ toast('브라우저 저장 공간이 가득 찼습니다. 오래된 찜을 정리해 주세요.'); return false; }
+  }
+  function find(vid){
+    for(var i=0;i<store.length;i++){ if(store[i].vid===vid) return i; }
+    return -1;
+  }
+  function normalizeEntry(x){
+    x = x || {};
+    return {
+      vid: x.vid || '',
+      title: x.title || '',
+      ch: x.ch || '',
+      subs: Number(x.subs||0),
+      views: Number(x.views||0),
+      mult: (x.mult==null || x.mult==='') ? null : Number(x.mult),
+      cat: x.cat || '',
+      track: x.track || '',
+      short: !!x.short,
+      pub: x.pub || '',
+      html: x.html || '',
+      savedAt: x.savedAt || ''
+    };
+  }
+
+  /* ---------- 카드에서 정보 읽기 ---------- */
+  function rebuildCardMap(){
+    cardMap = {};
+    var d = window.DATA;
+    if(d && d.cards && d.cards.length){
+      d.cards.forEach(function(c){ if(c && c.vid) cardMap[c.vid] = c; });
+    }
+  }
+  function vidOf(card){
+    var a = card.querySelector('a.thumb') || card.querySelector('a.yt-btn');
+    var href = a ? (a.getAttribute('href')||'') : '';
+    var m = href.match(/watch\?v=([\w-]{11})|shorts\/([\w-]{11})|youtu\.be\/([\w-]{11})/);
+    if(m) return m[1]||m[2]||m[3];
+    var mono = card.querySelector('.facts .mono');
+    return mono ? mono.textContent.trim() : '';
+  }
+  function snapshotOf(card){
+    if(card.querySelector('.embed, .embed-slot') && typeof stopAllVideos === 'function') stopAllVideos();
+    var c = card.cloneNode(true);
+    c.querySelectorAll('.bm-btn, .audit-btn, .embed, .embed-slot, .embed-ph').forEach(function(x){ x.remove(); });
+    c.classList.remove('has-playing');
+    return c.outerHTML;
+  }
+  function metaOf(card){
+    var vid = card.getAttribute('data-vid') || vidOf(card);
+    var base = cardMap[vid] || null;
+    var stats = card.querySelectorAll('.stats3 > div');
+    var viewsTxt = stats.length && stats[0].querySelector('b') ? stats[0].querySelector('b').textContent : '';
+    var mb = card.querySelector('.thumb .mult');
+    var multTxt = mb ? mb.textContent.replace(/^평소의\s*/,'').replace(/배$/,'').trim() : '';
+    var pub = '';
+    card.querySelectorAll('.facts .fact').forEach(function(f){
+      var k = f.querySelector('span'), b = f.querySelector('b');
+      if(k && /업로드/.test(k.textContent) && b) pub = b.textContent.trim();
+    });
+    if(!pub){
+      var vd = card.querySelector('.vphd');
+      if(vd){ var vm = vd.textContent.match(/업로드 후\s*([\d.]+\s*시간)/); if(vm) pub = vm[1]; }
+    }
+    var titleEl = card.querySelector('.ctitle');
+    var chEl = card.querySelector('.chline b');
+    var subsAttr = card.getAttribute('data-subs');
+    return {
+      vid: vid,
+      title: base ? base.title : (titleEl ? titleEl.textContent.trim() : ''),
+      ch: base ? base.ch : (chEl ? chEl.textContent.trim() : ''),
+      subs: base ? Number(base.subs||0) : (subsAttr ? Number(subsAttr) : 0),
+      views: base ? Number(base.views||0) : parseKo(viewsTxt),
+      mult: base && base.mult != null ? Number(base.mult) : (multTxt ? (parseFloat(multTxt)||null) : null),
+      cat: base ? base.cat : (card.getAttribute('data-cat')||''),
+      track: base ? base.track : (card.getAttribute('data-track')||''),
+      short: base && base.form ? base.form === 'short' : card.getAttribute('data-form') === 'short',
+      pub: base ? (base.date||pub) : pub,
+      html: base && base.html ? base.html : snapshotOf(card),
+      savedAt: new Date().toISOString()
+    };
+  }
+
+  /* ---------- 하트 버튼 ---------- */
+  function decorateCards(root){
+    rebuildCardMap();
+    (root||document).querySelectorAll('.gcard').forEach(function(card){
+      var bar = card.querySelector('.ytbar');
+      if(!bar || bar.querySelector('.bm-btn')) return;
+      var vid = vidOf(card);
+      if(!vid) return;
+      card.setAttribute('data-vid', vid);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bm-btn';
+      b.setAttribute('data-vid', vid);
+      b.title = '내 보관함에 저장 / 해제 (이 브라우저에 저장)';
+      b.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        toggleCard(card, b);
+      });
+      bar.appendChild(b);
+      paintHeart(b, find(vid)>=0);
+    });
+  }
+  function paintHeart(b, on){
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on?'true':'false');
+    b.textContent = on ? '❤️ 찜됨' : '🤍 찜';
+  }
+  function syncHearts(){
+    document.querySelectorAll('.bm-btn').forEach(function(b){
+      paintHeart(b, find(b.getAttribute('data-vid'))>=0);
+    });
+    updateCounts();
+  }
+  function toggleCard(card){
+    var vid = card.getAttribute('data-vid') || vidOf(card);
+    if(!vid){ toast('영상 ID를 찾지 못했습니다.'); return; }
+    var i = find(vid);
+    if(i >= 0){
+      var removed = store.splice(i,1)[0];
+      if(!writeStore()){ store.splice(i,0,removed); return; }
+      toast('찜을 해제했습니다.');
+      if(auth) deleteRemote(vid);
+      syncHearts();
+      var wrap = card.closest('.bmitem');
+      if(wrap){
+        wrap.classList.add('bmout');
+        setTimeout(function(){
+          if(wrap.parentNode) wrap.parentNode.removeChild(wrap);
+          updateCounts();
+          if(!store.length) renderBookmarks();
+        }, 190);
+      }
+    } else {
+      var entry = metaOf(card);
+      if(!entry.vid) return;
+      store.push(entry);
+      if(!writeStore()){ store.pop(); return; }
+      toast('❤️ 내 보관함에 저장했습니다.');
+      if(auth) saveRemote(entry).then(function(ok){ if(!ok) toast('로컬에는 저장됨 · 서버 동기화는 설정 확인 필요'); });
+      syncHearts();
+    }
+  }
+
+  /* ---------- 내 보관함 화면 ---------- */
+  function updateCounts(){
+    var n = store.length;
+    var a = $('bmMenuCount'); if(a) a.textContent = n;
+    var b = $('bmHeadCount'); if(b) b.textContent = n;
+    var s = $('bmMenuSub');
+    if(s) s.textContent = n ? ('찜한 영상 '+n+'편 · '+(auth?'서버 동기화':'이 브라우저 저장')) : '찜한 영상 모아 보기 · 이 브라우저 저장';
+  }
+  function renderSyncBar(){
+    var el = $('bmSync'); if(!el) return;
+    if(auth && auth.access_token){
+      el.innerHTML = '<span>☁️ <b>@'+esc(auth.username)+'</b> 로그인됨 · 찜 목록을 서버와 동기화합니다.</span>'+
+        '<button class="bsbtn" type="button" id="bmAcctBtn">계정</button>';
+      var ab = $('bmAcctBtn'); if(ab) ab.onclick = function(){ openAuth('account'); };
+    } else {
+      el.innerHTML = '<span><b>⚠️ 현재 비로그인 상태(브라우저 저장)</b>라 캐시 삭제·기기 변경 시 목록이 사라집니다. 원하시면 개인정보 없이 아이디·비밀번호만으로 로그인해 안전하게 보관하세요.</span>'+
+        '<button class="bsbtn" type="button" id="bmLoginBtn">🔑 로그인 / 회원가입</button>';
+      var lb = $('bmLoginBtn'); if(lb) lb.onclick = function(){ openAuth('login'); };
+    }
+  }
+  function fallbackCard(x){
+    var vid = esc(x.vid);
+    return '<article class="gcard js-item" data-cat="'+esc(x.cat)+'"><a class="thumb" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">'+
+      '<img src="https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg" alt="" loading="lazy"><span class="playbtn">▶</span></a>'+
+      '<div class="ytbar"><a class="yt-btn" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">▶ 유튜브에서 보기 ↗</a></div>'+
+      '<div class="gbody"><div class="chline"><b>'+esc(x.ch||'')+'</b></div><h3 class="ctitle">'+esc(x.title||x.vid)+'</h3></div></article>';
+  }
+  function bindToggles(root){
+    (root||document).querySelectorAll('.tog').forEach(function(b){
+      b.onclick = function(){
+        var open = b.getAttribute('aria-expanded')==='true';
+        b.setAttribute('aria-expanded', open?'false':'true');
+        var i = b.querySelector('i'); if(i) i.textContent = open?'+':'−';
+        var p = b.nextElementSibling;
+        if(p && p.classList.contains('togpane')) p.classList.toggle('open', !open);
+      };
+    });
+  }
+  function renderBookmarks(){
+    var list = $('bmList'); if(!list) return;
+    updateCounts(); renderSyncBar();
+    if(!store.length){
+      list.innerHTML = '<div class="bmempty"><div class="bei">🤍</div><b>아직 찜한 영상이 없습니다</b>'+
+        '<p>카드의 <b>🤍 찜</b> 버튼을 누르면 이곳에 모입니다. 로그인 없이도 바로 저장됩니다.</p>'+
+        '<button type="button" id="bmEmptyTrend">📊 소재 트렌드에서 찜하기</button></div>';
+      var t = $('bmEmptyTrend'); if(t) t.onclick = function(){ hideBm(false); };
+      return;
+    }
+    var arr = store.slice().sort(function(a,b){ return String(b.savedAt||'').localeCompare(String(a.savedAt||'')); });
+    list.innerHTML = arr.map(function(x){
+      return '<div class="bmitem" data-vid="'+esc(x.vid)+'">'+
+        '<div class="bmsaved">❤️ <b>'+fmtSaved(x.savedAt)+'</b> 저장 · 저장 당시 카드 스냅샷'+(x.ch?' · '+esc(x.ch):'')+'</div>'+
+        (x.html || fallbackCard(x))+'</div>';
+    }).join('');
+    decorateCards(list);
+    bindToggles(list);
+    if(typeof window.attachAuditButtons === 'function') window.attachAuditButtons();
+  }
+  function showBm(){
+    if(typeof stopAllVideos === 'function') stopAllVideos();
+    var menu = $('hMenu'), bk = $('hMenuBk'), mb = $('menuBtn'), gs = $('guideScreen');
+    if(menu) menu.classList.remove('show');
+    if(bk) bk.classList.remove('show');
+    if(mb) mb.setAttribute('aria-expanded','false');
+    if(gs) gs.classList.remove('show');
+    document.body.classList.remove('guide-open');
+    bmOpen = true;
+    bmScroll = window.scrollY || 0;
+    renderBookmarks();
+    var s = $('bmScreen'); if(s) s.classList.add('show');
+    document.body.classList.add('bm-open');
+    document.body.style.overflow = 'hidden';
+    var t = $('hMenuTrend'); if(t) t.classList.remove('on');
+    var b = $('hMenuBm'); if(b) b.classList.add('on');
+    try{ history.replaceState(null, '', '#bookmarks'); }catch(e){}
+  }
+  function closeBmSilently(){
+    if(!bmOpen) return;
+    if(typeof stopAllVideos === 'function') stopAllVideos();
+    bmOpen = false;
+    var s = $('bmScreen'); if(s) s.classList.remove('show');
+    document.body.classList.remove('bm-open');
+    var b = $('hMenuBm'); if(b) b.classList.remove('on');
+    var t = $('hMenuTrend'); if(t) t.classList.add('on');
+  }
+  function hideBm(keepHash){
+    stopVideosIfAny();
+    bmOpen = false;
+    var s = $('bmScreen'); if(s) s.classList.remove('show');
+    document.body.classList.remove('bm-open');
+    var b = $('hMenuBm'); if(b) b.classList.remove('on');
+    var t = $('hMenuTrend'); if(t) t.classList.add('on');
+    document.body.style.overflow = '';
+    if(!keepHash){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} }
+    requestAnimationFrame(function(){ window.scrollTo(0, bmScroll); });
+  }
+  function stopVideosIfAny(){ if(typeof stopAllVideos === 'function') stopAllVideos(); }
+
+  /* ---------- 인증 (Supabase Auth · 아이디/비밀번호만) ---------- */
+  function apiHeaders(extra){
+    var h = extra || {};
+    h.apikey = SB_KEY;
+    h.Authorization = 'Bearer ' + ((auth && auth.access_token) || SB_KEY);
+    return h;
+  }
+  function apiFetch(path, opts){
+    opts = opts || {};
+    opts.headers = apiHeaders(opts.headers);
+    if(opts.body && !opts.headers['Content-Type']) opts.headers['Content-Type'] = 'application/json';
+    return fetch(SB_URL + '/rest/v1/' + path, opts);
+  }
+  function readJson(r){
+    return r.text().then(function(t){
+      var j = null;
+      try{ j = t ? JSON.parse(t) : null; }catch(e){ j = {message: t}; }
+      if(!r.ok){
+        var msg = (j && (j.msg || j.message || j.error_description)) || ('HTTP '+r.status);
+        var err = new Error(msg);
+        err.status = r.status;
+        err.code = (j && (j.error_code || j.code)) || '';
+        throw err;
+      }
+      return j;
+    });
+  }
+  function errText(e){
+    if(e && e.display) return e.message;
+    var c = (e && e.code) || '', m = (e && e.message) || '';
+    if(c==='invalid_credentials' || /Invalid login credentials/i.test(m)) return '아이디 또는 비밀번호가 맞지 않습니다.';
+    if(/already registered|already been registered/i.test(m)) return '이미 사용 중인 아이디입니다. [로그인] 탭에서 로그인해 주세요.';
+    if(/Email not confirmed/i.test(m) || c==='confirm') return '가입은 됐지만 이메일 인증 설정 때문에 바로 로그인되지 않습니다. 관리자 설정(Confirm email 끄기) 후 다시 시도해 주세요.';
+    if(/Password should be at least/i.test(m)) return '비밀번호는 6자 이상이어야 합니다.';
+    if(/Signups not allowed/i.test(m)) return '이 프로젝트에서 회원가입이 막혀 있습니다.';
+    if(/rate limit|too many/i.test(m) || (e && e.status===429)) return '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.';
+    if(/Failed to fetch|NetworkError/i.test(m)) return '서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.';
+    return '처리하지 못했습니다. ' + (m ? ('(' + m + ')') : ('HTTP ' + ((e&&e.status)||'?')));
+  }
+
+  /* --- 톡방 회원 닉네임 검증 (Supabase RPC · 1회 사용) --- */
+  function rpc(name, args){
+    return apiFetch('rpc/' + name, {method:'POST', body: JSON.stringify(args||{})}).then(readJson);
+  }
+  function rpcResult(j){
+    if(Array.isArray(j)) j = j[0];
+    if(typeof j === 'string'){ try{ j = JSON.parse(j); }catch(e){} }
+    if(j && typeof j === 'object') return j;
+    if(typeof j === 'boolean') return {ok: j};
+    return {};
+  }
+  function displayErr(msg){ var e = new Error(msg); e.display = true; return e; }
+  function checkNick(nick){
+    nick = String(nick||'').trim();
+    if(!nick) return Promise.reject(displayErr('톡방 닉네임을 입력해 주세요.'));
+    if(nick.length > 30) return Promise.reject(displayErr('톡방 닉네임은 30자 이하로 입력해 주세요.'));
+    return rpc('check_member_nickname', {p_nick: nick}).then(function(j){
+      var r = rpcResult(j);
+      if(r.ok === true || r.ok === 'true') return true;
+      if(r.reason === 'not_member') throw displayErr('톡방 회원 명단에 없는 닉네임이에요.');
+      if(r.reason === 'already_claimed') throw displayErr('이미 가입이 완료된 톡방 닉네임이에요 (중복 가입 불가).');
+      throw displayErr('톡방 닉네임을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }, function(e){
+      var m = (e && e.message) || '';
+      if(/Could not find|does not exist|PGRST202|404/i.test(m)) throw displayErr('톡방 닉네임 확인 기능이 서버에 아직 준비되지 않았습니다. (check_member_nickname RPC 필요)');
+      throw displayErr('톡방 닉네임 확인에 실패했습니다. ' + (m ? ('(' + m + ')') : '서버 오류'));
+    });
+  }
+  function claimNick(nick){
+    return rpc('claim_member_nickname', {p_nick: nick}).then(function(j){
+      var r = rpcResult(j);
+      if(r.ok === false){
+        if(r.reason === 'already_claimed') throw displayErr('이미 가입이 완료된 톡방 닉네임이에요 (중복 가입 불가).');
+        throw displayErr('톡방 닉네임 사용 처리에 실패했습니다.');
+      }
+      return true;
+    }, function(e){
+      var m = (e && e.message) || '';
+      throw displayErr('톡방 닉네임 사용 처리에 실패했습니다. ' + (m ? ('(' + m + ')') : '서버 오류'));
+    });
+  }
+  function claimPendingNick(){
+    var raw = '';
+    try{ raw = localStorage.getItem(NICK_KEY) || ''; }catch(e){ raw = ''; }
+    if(!raw || !auth) return Promise.resolve(true);
+    var nick = raw, forUser = '';
+    if(raw.charAt(0) === '{'){
+      try{ var o = JSON.parse(raw); nick = o.nick || ''; forUser = o.u || ''; }catch(e){ nick = ''; }
+    }
+    if(!nick) return Promise.resolve(true);
+    if(forUser && auth.username && forUser !== auth.username) return Promise.resolve(true);
+    return claimNick(nick).then(function(){
+      auth.nick = nick; saveAuthLocal();
+      try{ localStorage.removeItem(NICK_KEY); }catch(e){}
+      return true;
+    }, function(){ return false; });
+  }
+  function saveAuthLocal(){
+    try{
+      if(auth) localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+      else localStorage.removeItem(AUTH_KEY);
+    }catch(e){}
+  }
+  function saveSessionFrom(j, username){
+    var prev = auth || {};
+    auth = {
+      username: username || prev.username || '',
+      nick: prev.nick || '',
+      user_id: (j.user && j.user.id) || prev.user_id || '',
+      access_token: j.access_token,
+      refresh_token: j.refresh_token || prev.refresh_token || '',
+      expires_at: nowSec() + (j.expires_in || 3600) - 60
+    };
+    saveAuthLocal();
+  }
+  function refreshAuth(){
+    if(!auth || !auth.refresh_token) return Promise.resolve(false);
+    return fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: {apikey: SB_KEY, 'Content-Type': 'application/json'},
+      body: JSON.stringify({refresh_token: auth.refresh_token})
+    }).then(readJson).then(function(j){
+      if(!j || !j.access_token) return false;
+      saveSessionFrom(j, auth.username);
+      return true;
+    }).catch(function(){ return false; });
+  }
+  function ensureToken(){
+    if(!auth || !auth.access_token) return Promise.resolve(false);
+    if(auth.expires_at && auth.expires_at > nowSec()) return Promise.resolve(true);
+    return refreshAuth();
+  }
+  function login(u, p, silent){
+    return fetch(SB_URL + '/auth/v1/token?grant_type=password', {
+      method: 'POST', headers: {apikey: SB_KEY, 'Content-Type': 'application/json'},
+      body: JSON.stringify({email: u + '@simhwa.local', password: p})
+    }).then(readJson).then(function(j){
+      saveSessionFrom(j, u);
+      return claimPendingNick();
+    }).then(function(){
+      if(!silent) onLoggedIn();
+    });
+  }
+  function signup(u, p, nick){
+    return checkNick(nick).then(function(){
+      return fetch(SB_URL + '/auth/v1/signup', {
+        method: 'POST', headers: {apikey: SB_KEY, 'Content-Type': 'application/json'},
+        body: JSON.stringify({email: u + '@simhwa.local', password: p})
+      });
+    }).then(readJson).then(function(j){
+      if(j && j.access_token){
+        saveSessionFrom(j, u);
+        try{ localStorage.setItem(NICK_KEY, JSON.stringify({u:u, nick:nick})); }catch(e){}
+        return claimNick(nick).then(function(){
+          auth.nick = nick; saveAuthLocal();
+          try{ localStorage.removeItem(NICK_KEY); }catch(e){}
+          onLoggedIn();
+        }, function(err){
+          if(err && err.message && /이미 가입이 완료된/.test(err.message)){
+            /* 경쟁 상태로 닉네임이 먼저 사용된 경우: 만든 계정으로 로그인하지 않고 중단 */
+            auth = null; saveAuthLocal();
+            try{ localStorage.removeItem(NICK_KEY); }catch(e){}
+            updateAuthUI();
+            throw err;
+          }
+          onLoggedIn(err && err.message ? err.message : '톡방 닉네임 사용 처리에 실패했습니다. 잠시 후 다시 로그인하면 다시 시도합니다.');
+        });
+      }
+      /* 이메일 인증이 켜져 있으면 세션이 없다. 바로 로그인 시도해서 성공 여부를 본다. */
+      try{ localStorage.setItem(NICK_KEY, JSON.stringify({u:u, nick:nick})); }catch(e){}
+      return login(u, p, true).then(function(){ onLoggedIn(); });
+    });
+  }
+  function onLoggedIn(warnMsg){
+    updateAuthUI();
+    closeAuth();
+    toast('🔑 @' + auth.username + ' 로그인됨');
+    mergeAndPush().then(function(res){
+      syncHearts(); updateAuthUI();
+      if(bmOpen) renderBookmarks();
+      toast(res.ok ? ('☁️ 보관함 동기화 완료 · ' + store.length + '편') : '로컬 저장은 정상입니다. 서버 동기화는 bookmarks 테이블 설정을 확인해 주세요.');
+      if(warnMsg) setTimeout(function(){ toast(warnMsg); }, 2300);
+    }).catch(function(){
+      updateAuthUI();
+      toast('로컬 저장은 정상입니다. 서버 동기화는 나중에 다시 시도합니다.');
+      if(warnMsg) setTimeout(function(){ toast(warnMsg); }, 2300);
+    });
+  }
+  function logout(){
+    auth = null; saveAuthLocal();
+    updateAuthUI(); setAuthMode('login');
+    setAuthMsg('로그아웃했습니다. 이 브라우저의 찜 목록은 그대로 남아 있습니다.', 'ok');
+    toast('로그아웃했습니다.');
+  }
+
+  /* ---------- Supabase bookmarks 동기화 ---------- */
+  var SHAPES = {
+    uid_payload: {uid:true, col:'payload'},
+    uid_memo:    {uid:true, col:'memo'},
+    vid_payload: {uid:false, col:'payload'},
+    vid_memo:    {uid:false, col:'memo'}
+  };
+  function shapeOrder(){
+    var keys = Object.keys(SHAPES);
+    if(rshape && SHAPES[rshape]) keys = [rshape].concat(keys.filter(function(k){ return k!==rshape; }));
+    return keys;
+  }
+  function normalizeRow(row){
+    if(!row) return null;
+    var p = row.payload != null ? row.payload : row.memo;
+    if(typeof p === 'string'){ try{ p = JSON.parse(p); }catch(e){ p = null; } }
+    if(p && typeof p === 'object' && p.vid) return normalizeEntry(p);
+    return normalizeEntry({vid: row.vid, title: row.title||'', savedAt: row.created_at||row.saved_at||''});
+  }
+  function loadRemote(retried){
+    if(!auth || !auth.access_token) return Promise.resolve({ok:true, rows:[]});
+    var uidf = auth.user_id ? ('&user_id=eq.'+encodeURIComponent(auth.user_id)) : '';
+    return apiFetch('bookmarks?select=*'+uidf).then(function(r){
+      if(r.ok) return r.json().then(function(rows){ return {ok:true, rows:(rows||[]).map(normalizeRow).filter(function(x){ return x && x.vid; })}; });
+      if(r.status===400 && uidf){
+        return apiFetch('bookmarks?select=*').then(function(r2){
+          if(!r2.ok) return {ok:false, rows:[]};
+          return r2.json().then(function(rows){ return {ok:true, rows:(rows||[]).map(normalizeRow).filter(function(x){ return x && x.vid; })}; });
+        });
+      }
+      if(r.status===401 && !retried) return refreshAuth().then(function(ok){ return ok ? loadRemote(true) : {ok:false, rows:[]}; });
+      return {ok:false, rows:[]};
+    }, function(){ return {ok:false, rows:[]}; });
+  }
+  function saveRemote(entry, retried){
+    if(!auth || !auth.access_token) return Promise.resolve(false);
+    if(auth.expires_at && auth.expires_at <= nowSec()){
+      return refreshAuth().then(function(ok){ return ok ? saveRemote(entry, true) : false; });
+    }
+    var order = shapeOrder();
+    function attempt(i){
+      if(i >= order.length) return Promise.resolve(false);
+      var key = order[i], sh = SHAPES[key];
+      var body = {vid: entry.vid};
+      body[sh.col] = JSON.stringify(entry);
+      if(sh.uid) body.user_id = auth.user_id;
+      return apiFetch('bookmarks', {method:'POST', headers:{'Prefer':'return=minimal'}, body: JSON.stringify(body)}).then(function(r){
+        if(r.ok || r.status===201){ rshape = key; try{ localStorage.setItem(SHAPE_KEY, key); }catch(e){} return true; }
+        return r.text().then(function(t){
+          var j = {}; try{ j = JSON.parse(t); }catch(e){}
+          var code = j.code || '', msg = j.message || '';
+          var unknownCol = code==='PGRST204' || code==='42703' || /column .* does not exist/i.test(msg) || /Could not find the .* column/i.test(msg);
+          if(unknownCol) return attempt(i+1);
+          if(r.status===401 && !retried) return refreshAuth().then(function(ok){ return ok ? saveRemote(entry, true) : false; });
+          console.warn('[simhwa bookmarks] save failed', r.status, j);
+          return false;
+        });
+      }, function(){ return false; });
+    }
+    return attempt(0);
+  }
+  function deleteRemote(vid, retried){
+    if(!auth || !auth.access_token) return Promise.resolve(true);
+    var uidf = auth.user_id ? ('&user_id=eq.'+encodeURIComponent(auth.user_id)) : '';
+    return apiFetch('bookmarks?vid=eq.'+encodeURIComponent(vid)+uidf, {method:'DELETE'}).then(function(r){
+      if(r.ok || r.status===204) return true;
+      if(r.status===400 && uidf) return apiFetch('bookmarks?vid=eq.'+encodeURIComponent(vid), {method:'DELETE'}).then(function(r2){ return r2.ok; });
+      if(r.status===401 && !retried) return refreshAuth().then(function(ok){ return ok ? deleteRemote(vid, true) : false; });
+      return false;
+    }, function(){ return false; });
+  }
+  function mergeAndPush(){
+    if(!auth) return Promise.resolve({ok:false});
+    return loadRemote().then(function(res){
+      var rows = res.rows || [], rmap = {}, changed = false;
+      rows.forEach(function(r){ rmap[r.vid] = r; });
+      rows.forEach(function(r){
+        var i = find(r.vid);
+        if(i < 0){ store.push(r); changed = true; return; }
+        var a = store[i];
+        if(String(r.savedAt||'') > String(a.savedAt||'')){
+          if(!r.html && a.html) r.html = a.html;
+          store[i] = r; changed = true;
+        } else if(!a.html && r.html){ a.html = r.html; changed = true; }
+      });
+      if(changed) writeStore();
+      var ups = store.filter(function(s){
+        var rm = rmap[s.vid];
+        return !rm || String(s.savedAt||'') > String(rm.savedAt||'');
+      });
+      var allOk = res.ok;
+      return ups.reduce(function(pr, s){
+        return pr.then(function(){ return saveRemote(s).then(function(ok){ if(!ok) allOk = false; }); });
+      }, Promise.resolve()).then(function(){ return {ok: allOk}; });
+    });
+  }
+
+  /* ---------- 로그인 UI ---------- */
+  function setAuthMsg(msg, kind){
+    var el = $('authMsg'); if(!el) return;
+    el.className = 'amsg' + (msg ? (' show ' + (kind||'')) : '');
+    el.textContent = msg || '';
+  }
+  function setAuthMode(mode){
+    authMode = mode;
+    var tabs = $('authTabs'), user = $('authUser'), pass = $('authPass'), note = document.querySelector('#authBody .anote'),
+        submit = $('authSubmit'), acct = $('authAcct'), nickField = $('authNickField');
+    var fields = [user, pass].map(function(x){ return x ? x.closest('.afield') : null; });
+    var account = mode === 'account' && auth && auth.access_token;
+    if(tabs) tabs.style.display = account ? 'none' : 'flex';
+    fields.forEach(function(f){ if(f) f.style.display = account ? 'none' : 'flex'; });
+    if(nickField) nickField.style.display = (account || mode !== 'signup') ? 'none' : 'flex';
+    if(note) note.style.display = account ? 'none' : 'block';
+    if(submit) submit.style.display = account ? 'none' : 'inline-flex';
+    if(acct) acct.classList.toggle('show', !!account);
+    if(account){
+      acct.innerHTML = '<div class="aacct-row"><span>아이디</span><b>@'+esc(auth.username)+'</b></div>'+
+        '<div class="aacct-row"><span>톡방 닉네임</span><b>'+esc(auth.nick || '—')+'</b></div>'+
+        '<div class="aacct-row"><span>보관함</span><b>'+store.length+'편 · 서버 동기화</b></div>'+
+        '<div class="aacct-row"><span>저장 위치</span><b>이 브라우저 + 내 계정</b></div>'+
+        '<button class="asubmit danger" type="button" id="authLogout">로그아웃</button>'+
+        '<p class="anote">로그아웃해도 이 브라우저의 찜 목록은 그대로 남습니다. 로그인 없이도 찜·보관함은 계속 쓸 수 있습니다.</p>';
+      var lo = $('authLogout'); if(lo) lo.onclick = logout;
+    } else {
+      if(tabs) tabs.querySelectorAll('.atab').forEach(function(b){
+        var on = b.getAttribute('data-am') === (mode==='signup'?'signup':'login');
+        b.classList.toggle('on', on);
+      });
+      if(submit) submit.textContent = (mode==='signup' ? '회원가입' : '로그인');
+      if(pass) pass.setAttribute('autocomplete', mode==='signup' ? 'new-password' : 'current-password');
+    }
+    setAuthMsg('', '');
+  }
+  function openAuth(mode){
+    var m = $('authModal'); if(!m) return;
+    if(auth && auth.access_token) mode = 'account';
+    setAuthMode(mode || 'login');
+    m.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    if(mode !== 'account'){
+      setTimeout(function(){ var u = $('authUser'); if(u) u.focus(); }, 60);
+    }
+  }
+  function closeAuth(){
+    var m = $('authModal'); if(!m) return;
+    m.classList.remove('show');
+    setAuthMsg('', '');
+    restoreOverflow();
+  }
+  function restoreOverflow(){
+    var gs = $('guideScreen'), menu = $('hMenu');
+    var lock = bmOpen || (gs && gs.classList.contains('show')) || (menu && menu.classList.contains('show'));
+    document.body.style.overflow = lock ? 'hidden' : '';
+  }
+  function submitAuth(){
+    var u = ($('authUser').value || '').trim().toLowerCase();
+    var p = $('authPass').value || '';
+    var nick = ($('authNick') && $('authNick').value || '').trim();
+    if(authMode === 'signup' && !nick){ setAuthMsg('톡방 닉네임을 입력해 주세요.', 'err'); $('authNick').focus(); return; }
+    if(!/^[a-z0-9]{3,20}$/.test(u)){ setAuthMsg('아이디는 영문·숫자 3자 이상 20자 이하로 입력해 주세요.', 'err'); $('authUser').focus(); return; }
+    if(p.length < 6){ setAuthMsg('비밀번호는 6자 이상으로 입력해 주세요.', 'err'); $('authPass').focus(); return; }
+    var btn = $('authSubmit'); btn.disabled = true;
+    var label = (authMode === 'signup' ? '회원가입' : '로그인');
+    btn.textContent = authMode === 'signup' ? '확인 중…' : '로그인 중…';
+    setAuthMsg(authMode === 'signup' ? '톡방 회원 명단과 대조하는 중…' : '', authMode === 'signup' ? 'ok' : '');
+    var job = authMode === 'signup' ? signup(u, p, nick) : login(u, p, false);
+    job.then(function(){ btn.disabled = false; btn.textContent = label; })
+       .catch(function(e){ btn.disabled = false; btn.textContent = label; setAuthMsg(errText(e), 'err'); });
+  }
+  function updateAuthUI(){
+    var item = $('hMenuAuth');
+    if(item){
+      var b = item.querySelector('.tx b'), s = item.querySelector('.tx small');
+      if(auth && auth.access_token){
+        b.innerHTML = '🔑 @' + esc(auth.username) + ' <span class="hbadge ok">로그인됨</span>';
+        s.textContent = '보관함 서버 동기화 중 · 눌러서 계정 관리';
+      } else {
+        b.textContent = '🔑 로그인 / 회원가입';
+        s.textContent = '이메일·전화번호 없이 · 아이디/비밀번호';
+      }
+    }
+    var st = $('authState');
+    if(st){
+      st.textContent = (auth && auth.access_token) ? '로그인됨' : '비로그인';
+      st.className = 'ambdg' + ((auth && auth.access_token) ? ' safe' : '');
+    }
+    renderSyncBar();
+    updateCounts();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function wire(){
+    var bmItem = $('hMenuBm');
+    if(bmItem) bmItem.addEventListener('click', function(){ showBm(); });
+    var authItem = $('hMenuAuth');
+    if(authItem) authItem.addEventListener('click', function(){ openAuth(auth ? 'account' : 'login'); });
+    var bmMenu = $('bmMenu');
+    if(bmMenu) bmMenu.addEventListener('click', function(){ var m=$('hMenu'), bk=$('hMenuBk'), mb=$('menuBtn'); if(m) m.classList.add('show'); if(bk) bk.classList.add('show'); if(mb) mb.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; });
+    var bmClose = $('bmClose'); if(bmClose) bmClose.addEventListener('click', function(){ hideBm(false); });
+    var bmTrend = $('bmTrend'); if(bmTrend) bmTrend.addEventListener('click', function(){ hideBm(false); });
+    var aClose = $('authClose'); if(aClose) aClose.addEventListener('click', closeAuth);
+    var aModal = $('authModal');
+    if(aModal) aModal.addEventListener('click', function(e){ if(e.target === aModal) closeAuth(); });
+    var tabs = $('authTabs');
+    if(tabs) tabs.querySelectorAll('.atab').forEach(function(b){
+      b.addEventListener('click', function(){ setAuthMode(b.getAttribute('data-am') === 'signup' ? 'signup' : 'login'); });
+    });
+    var submit = $('authSubmit'); if(submit) submit.addEventListener('click', submitAuth);
+    var pass = $('authPass');
+    if(pass) pass.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); submitAuth(); } });
+    var user = $('authUser');
+    if(user) user.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); var p = $('authPass'); if(p) p.focus(); } });
+
+    /* 가이드/트렌드로 이동할 때 보관함 화면을 먼저 닫는다 */
+    document.addEventListener('click', function(e){
+      if(!bmOpen || !e.target.closest) return;
+      if(e.target.closest('[data-guide], #hMenuTrend, #gsTrend')) closeBmSilently();
+    }, true);
+    document.addEventListener('keydown', function(e){
+      if(e.key !== 'Escape') return;
+      var am = $('authModal');
+      if(am && am.classList.contains('show')){ closeAuth(); return; }
+      if(bmOpen) hideBm(false);
+    });
+    /* 보관함 화면 위에서 메뉴를 닫았을 때 배경 스크롤이 풀리지 않게 */
+    var menuEl = $('hMenu');
+    if(menuEl && window.MutationObserver){
+      new MutationObserver(function(){
+        if(bmOpen && !menuEl.classList.contains('show')) document.body.style.overflow = 'hidden';
+      }).observe(menuEl, {attributes:true, attributeFilter:['class']});
+    }
+  }
+
+  /* ---------- 시작 ---------- */
+  function boot(){
+    store = readStore();
+    try{ rshape = localStorage.getItem(SHAPE_KEY) || ''; }catch(e){ rshape = ''; }
+    try{ auth = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); }catch(e){ auth = null; }
+    if(auth && !auth.access_token) auth = null;
+    updateCounts(); updateAuthUI();
+    decorateCards(document);
+    bindToggles(document);
+    if(auth){
+      ensureToken().then(function(ok){
+        if(!ok){ auth = null; saveAuthLocal(); updateAuthUI(); return; }
+        updateAuthUI();
+        mergeAndPush().then(function(){ syncHearts(); if(bmOpen) renderBookmarks(); updateAuthUI(); });
+      });
+    }
+    if(/^#bookmarks/.test(location.hash || '')) setTimeout(showBm, 120);
+  }
+
+  var obs = new MutationObserver(function(){ decorateCards(document); });
+  ['tab1','new5','vph','bmList'].forEach(function(id){
+    var el = $(id); if(el) obs.observe(el, {childList:true, subtree:true});
+  });
+  window.addEventListener('load', function(){ decorateCards(document); });
+  window.SimhwaBookmarks = { count: function(){ return store.length; }, refresh: renderBookmarks, open: showBm };
+  boot();
 })();
 </script>
 
