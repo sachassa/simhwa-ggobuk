@@ -1647,13 +1647,29 @@ document.addEventListener('keydown', function(e){
   }
 });
 
+var SB_URL = 'https://agczesagavcymeojfbtg.supabase.co';
+var SB_KEY = 'sb_publishable_wlz21HvCOFEIaL7BdxVJmg_mkoOQ51N';
+
 function loadDate(date){
   var lw = document.getElementById('loadwrap'); lw.classList.remove('hide');
   var _tStart = Date.now();
-  fetch('data/'+date+'.json', {cache:'no-store'}).then(function(r){
-    if(!r.ok) throw new Error('HTTP '+r.status);
+  var sbFetch = fetch(SB_URL+'/rest/v1/daily_reports?report_date=eq.'+encodeURIComponent(date)+'&select=payload', {
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer '+SB_KEY },
+    cache: 'no-store'
+  }).then(function(r){
+    if(!r.ok) throw new Error('SB '+r.status);
     return r.json();
-  }).then(function(d){
+  }).then(function(rows){
+    if(!rows || !rows.length || !rows[0].payload) throw new Error('SB empty');
+    return rows[0].payload;
+  }).catch(function(){
+    return fetch('data/'+date+'.json', {cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    });
+  });
+
+  sbFetch.then(function(d){
     render(d); CUR=date;
     var wait = Math.max(0, 600 - (Date.now() - _tStart));
     setTimeout(function(){ lw.classList.add('hide'); }, wait);
@@ -1664,7 +1680,18 @@ function loadDate(date){
   });
 }
 
-fetch('data/dates.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(list){
+fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=report_date.desc', {
+  headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer '+SB_KEY },
+  cache: 'no-store'
+}).then(function(r){
+  if(!r.ok) throw new Error('SB '+r.status);
+  return r.json();
+}).then(function(rows){
+  if(!rows || !rows.length) throw new Error('SB empty');
+  return rows.map(function(x){ return {date: x.report_date, label: x.label || x.report_date, count: x.total_count || 0}; });
+}).catch(function(){
+  return fetch('data/dates.json', {cache:'no-store'}).then(function(r){ return r.json(); });
+}).then(function(list){
   DATES = list;
   var sel = document.getElementById('dateSel');
   var calBtn = document.getElementById('calBtn');
