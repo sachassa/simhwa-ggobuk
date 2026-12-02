@@ -1077,6 +1077,7 @@ function groupsHtml(gs){
 }
 
 function render(d){
+  if(typeof stopAllVideos==='function') stopAllVideos();
   DATA = d; var m = d.meta;
   document.getElementById('ebrow').innerHTML = '<span class="dot"></span>'+m.label+' · 추천 '+m.total+'편('+m.cats.length+'개 분야) · 🤖 AI '+m.ai+'편 · 롱폼 1만·숏폼 2만 기준 · 방송사·공인 채널 제외';
   document.getElementById('h1date').textContent = m.label.replace('2026-','').replace(' (오늘)','');
@@ -1193,6 +1194,14 @@ function applyAll(){
   });
   document.querySelectorAll('#tab2 .js-row').forEach(function(el){ el.style.display = matchQ(el) ? '' : 'none'; });
   var active = document.querySelector('.pane.active');
+  document.querySelectorAll('.embed-slot').forEach(function(slot){
+    var item = slot.closest('.js-item');
+    var grp = slot.closest('.grp');
+    var pane = slot.closest('.pane');
+    if((item && item.style.display === 'none') || (grp && grp.style.display === 'none') || (pane && !pane.classList.contains('active'))){
+      if(typeof stopAllVideos === 'function') stopAllVideos();
+    }
+  });
   var hl = document.getElementById('hitline'), q = document.getElementById('q').value.trim();
   if(hl){
     if(!q){ hl.textContent=''; }
@@ -1328,7 +1337,7 @@ function stopAllVideos(){
   });
 }
 document.addEventListener('click', function(e){
-  if(e.target.closest && e.target.closest('.tab, .fchip')){ stopAllVideos(); }
+  if(e.target.closest && e.target.closest('.tab, .chip2, .fchip, #calPop button')){ stopAllVideos(); }
   var a = e.target.closest ? e.target.closest('a.thumb, .td-thumb a') : null;
   if(!a) return;
   if(!/^https?:$/.test(location.protocol)) return;
