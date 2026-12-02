@@ -840,6 +840,20 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 .embed.floating .backv{display:inline-flex;align-items:center;gap:4px}
 .embed.floating .closev{top:6px;right:6px;padding:4px 9px;font-size:11px}
 
+
+.embed .dragbar{display:none}
+.embed.floating{display:flex;flex-direction:column;height:auto!important;aspect-ratio:auto!important}
+.embed.floating .dragbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;
+  background:#0a1410;border-bottom:1px solid rgba(62,224,139,.3);color:#9fe9c2;font-size:11px;font-weight:800;
+  cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.embed.floating .dragbar:active{cursor:grabbing;background:#10221b}
+.embed.floating .drag-grip{display:inline-flex;align-items:center;gap:4px;letter-spacing:-.2px}
+.embed.floating .drag-acts{display:inline-flex;align-items:center;gap:5px}
+.embed.floating .backv,.embed.floating .closev{position:static!important;display:inline-flex!important;align-items:center;gap:3px;
+  padding:3px 8px;font-size:10.5px;border-radius:999px;line-height:1.2}
+.embed.floating .vidbox{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.embed:not(.floating) .vidbox{position:absolute;inset:0;width:100%;height:100%}
+
 </style>
 </head>
 <body>
@@ -1252,7 +1266,7 @@ document.addEventListener('click', function(e){
 
   var box = document.createElement('div');
   box.className = 'embed';
-  box.innerHTML = '<button class="backv" type="button" title="원래 위치로 돌아가기">📌 제자리로</button><button class="closev" type="button">닫기 ✕</button><iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&rel=0" title="YouTube 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  box.innerHTML = '<div class="dragbar" title="끌어서 위치 이동"><span class="drag-grip">⠿ 이동</span><div class="drag-acts"><button class="backv" type="button" title="원래 위치로 돌아가기">📌 제자리로</button><button class="closev" type="button">닫기 ✕</button></div></div><div class="vidbox"><button class="closev inline-close" type="button">닫기 ✕</button><iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&rel=0" title="YouTube 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>';
   slot.appendChild(box);
 
   var restore = a.cloneNode(true);
@@ -1261,30 +1275,81 @@ document.addEventListener('click', function(e){
   if(parentCard) parentCard.classList.add('has-playing');
   a.parentNode.replaceChild(slot, a);
 
-  box.querySelector('.closev').onclick = function(ev){
-    ev.stopPropagation();
-    stopAllVideos();
-  };
+  box.querySelectorAll('.closev').forEach(function(btn){
+    btn.onclick = function(ev){ ev.stopPropagation(); stopAllVideos(); };
+  });
+  var _customPos = null;
   function snapBack(ev){
     if(ev) ev.stopPropagation();
+    _customPos = null;
     box.classList.remove('floating');
+    box.style.top = ''; box.style.left = ''; box.style.right = '';
     slot.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   box.querySelector('.backv').onclick = snapBack;
   slot.querySelector('.back-here').onclick = snapBack;
 
+  // 드래그로 위치 이동 (터치 + 마우스 지원)
+  var dragBar = box.querySelector('.dragbar');
+  if(dragBar){
+    var startX=0, startY=0, origL=0, origT=0, dragging=false;
+    function onStart(cx, cy){
+      if(!box.classList.contains('floating')) return;
+      dragging = true;
+      var r = box.getBoundingClientRect();
+      startX = cx; startY = cy; origL = r.left; origT = r.top;
+      box.style.right = 'auto';
+      box.style.left = origL + 'px';
+      box.style.top = origT + 'px';
+    }
+    function onMove(cx, cy){
+      if(!dragging) return;
+      var w = box.offsetWidth, h = box.offsetHeight;
+      var nx = Math.min(Math.max(6, origL + (cx - startX)), window.innerWidth - w - 6);
+      var ny = Math.min(Math.max(6, origT + (cy - startY)), window.innerHeight - h - 6);
+      box.style.left = nx + 'px';
+      box.style.top = ny + 'px';
+      _customPos = { left: nx, top: ny };
+    }
+    function onEnd(){ dragging = false; }
+    dragBar.addEventListener('touchstart', function(ev){
+      if(ev.target.closest('button')) return;
+      if(ev.touches && ev.touches[0]) onStart(ev.touches[0].clientX, ev.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener('touchmove', function(ev){
+      if(!dragging) return;
+      if(ev.touches && ev.touches[0]){ ev.preventDefault(); onMove(ev.touches[0].clientX, ev.touches[0].clientY); }
+    }, { passive: false });
+    window.addEventListener('touchend', onEnd);
+    dragBar.addEventListener('mousedown', function(ev){
+      if(ev.target.closest('button')) return;
+      ev.preventDefault(); onStart(ev.clientX, ev.clientY);
+    });
+    window.addEventListener('mousemove', function(ev){ if(dragging) onMove(ev.clientX, ev.clientY); });
+    window.addEventListener('mouseup', onEnd);
+  }
+
   if('IntersectionObserver' in window){
     function updatePos(){
       if(!box.classList.contains('floating')) return;
+      if(_customPos){
+        var w = box.offsetWidth, h = box.offsetHeight;
+        box.style.right = 'auto';
+        box.style.left = Math.min(Math.max(6, _customPos.left), window.innerWidth - w - 6) + 'px';
+        box.style.top = Math.min(Math.max(6, _customPos.top), window.innerHeight - h - 6) + 'px';
+        return;
+      }
       var tb = document.querySelector('.tabbar');
       var topY = tb ? Math.max(10, tb.getBoundingClientRect().bottom + 10) : 120;
       box.style.top = topY + 'px';
+      box.style.right = '10px';
+      box.style.left = 'auto';
     }
     _vidObs = new IntersectionObserver(function(entries){
       entries.forEach(function(ent){
         if(ent.isIntersecting){
           box.classList.remove('floating');
-          box.style.top = '';
+          box.style.top = ''; box.style.left = ''; box.style.right = '';
         } else {
           box.classList.add('floating');
           updatePos();
