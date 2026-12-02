@@ -795,6 +795,32 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 .fab-btn.top-btn{opacity:0;transform:translateY(10px);pointer-events:none;background:rgba(14,22,18,.9)}
 .fab-btn.top-btn.show{opacity:1;transform:translateY(0);pointer-events:auto}
 
+
+/* === 📊 분야별 분포 & 몰림 비율 반응형 바 차트 (모바일 가독성 극대화) === */
+.cat-bar-list{display:flex;flex-direction:column;gap:14px;padding:6px 2px}
+.cbr-row{display:flex;flex-direction:column;gap:6px}
+.cbr-info{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cbr-name{font-size:14.5px;font-weight:900;color:#f0f6f3;letter-spacing:-.2px}
+.cbr-meta{display:flex;align-items:center;gap:8px}
+.cbr-total{font-size:14px;font-weight:900;color:#5cf2a8}
+.cbr-badges{display:flex;gap:5px;flex-wrap:wrap}
+.c-bdg{font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.c-bdg.warn{color:#ff9e79;background:rgba(255,138,91,.18);border:1px solid rgba(255,138,91,.4)}
+.c-bdg.ok{color:#5cf2a8;background:rgba(62,224,139,.18);border:1px solid rgba(62,224,139,.4)}
+.c-bdg.na{color:#90baff;background:rgba(91,157,255,.18);border:1px solid rgba(91,157,255,.4)}
+.cbr-track{width:100%;height:13px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden;display:flex;gap:2px}
+.cbr-seg{height:100%;transition:width .3s ease}
+.cbr-seg.warn{background:#ff8a5b}
+.cbr-seg.ok{background:#3ee08b}
+.cbr-seg.na{background:#5b9dff}
+@media (max-width:520px){
+  .cat-bar-list{gap:12px}
+  .cbr-name{font-size:14px}
+  .cbr-total{font-size:13.5px}
+  .c-bdg{font-size:11px;padding:2px 6px}
+  .cbr-track{height:11px}
+}
+
 </style>
 </head>
 <body>
