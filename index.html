@@ -771,7 +771,7 @@ function render(d){
   addCond(n5, 'new5');
   var vp = document.getElementById('vph');
   var mv = m.vph || {count:0};
-  vp.innerHTML = '<div class="sec"><h2 class="sech">⚡ 급상승 VPH — 신생채널 시간당 조회수 <span class="cnt">'+mv.count+'편</span></h2>'+
+  vp.innerHTML = '<div class="sec"><h2 class="sech">⚡ 급상승 VPH — 24시간 이내 신생채널 시간당 조회수 <span class="cnt">'+mv.count+'편</span><span class="gsub" style="margin-left:8px">🔥 1시간 이내 '+(mv.fresh||0)+'편</span></h2>'+
     '<p class="tbl-hint">업로드 <b>24시간 이내</b> 신생채널 영상만 모아 VPH(시간당 조회수) 실측 내림차순으로 배치했습니다. 기준 시각 '+(mv.measured_at||'').replace('T',' ').slice(0,16)+' · 롱폼 '+(mv.long||0)+'편 · 숏폼 '+(mv.short||0)+'편.<br>🔥 <b>1시간 이내</b>는 올린 지 60분이 안 된 초신상으로, 최소 조회수 하한(롱폼 1만·숏폼 2만)을 적용하지 않습니다('+(mv.fresh||0)+'편). 위 필터의 <b>🔥 1시간 이내</b> 칩으로 이 영상만 골라 볼 수 있습니다.</p>'+
     filterBar('vph', m.cats, true)+(d.vph_groups && d.vph_groups.length? groupsHtml(d.vph_groups) : '<div class="empty show">집계된 VPH 영상이 없습니다.</div>')+'</div>';
   addCond(vp, 'vph');
