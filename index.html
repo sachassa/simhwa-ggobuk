@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07080a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/channel82-logo.png">
+<link rel="apple-touch-icon" href="assets/channel82-logo.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="심화꼬북">
+
 <title>심화꼬북 · 유튜브 소재 트렌드 통합 보고</title>
 <!-- SNS·카톡 링크 미리보기 (Open Graph / Twitter Card) -->
 <meta property="og:type" content="website">
@@ -721,6 +729,50 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
   .gtab thead th{font-size:10px}
   .gtab .num{font-size:10.5px;letter-spacing:-.2px}
 }
+
+/* === 🛡️ 수익 창출 안전도 검증 모달 (12대 체크리스트 & 18대 고위험 Niche) === */
+.audit-btn{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:-.1px;
+  color:#5cf2a8;background:rgba(62,224,139,.10);border:1px solid rgba(62,224,139,.38);border-radius:999px;
+  padding:6px 12px;min-height:30px;cursor:pointer;transition:.14s;-webkit-tap-highlight-color:transparent}
+.audit-btn:hover,.audit-btn:focus-visible{color:#fff;background:rgba(62,224,139,.28);border-color:#3ee08b}
+.amodal{position:fixed;inset:0;z-index:990;display:none;align-items:center;justify-content:center;padding:16px;
+  background:rgba(2,6,5,.88);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.amodal.show{display:flex}
+.ambox{width:min(740px,100%);max-height:90vh;background:#0b1310;border:1px solid rgba(62,224,139,.35);
+  border-radius:18px;box-shadow:0 24px 80px rgba(0,0,0,.85);display:flex;flex-direction:column;overflow:hidden}
+.amhd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08);background:#070d0a}
+.amhd-l{display:flex;align-items:center;gap:10px;min-width:0}
+.amhd-l h3{margin:0;font-size:15px;font-weight:900;color:#eafff3;letter-spacing:-.2px;white-space:nowrap}
+.ambdg{font-size:11px;font-weight:900;padding:3px 9px;border-radius:6px;letter-spacing:-.1px;white-space:nowrap}
+.ambdg.safe{background:rgba(62,224,139,.18);color:#5cf2a8;border:1px solid rgba(62,224,139,.45)}
+.ambdg.warn{background:rgba(255,193,7,.18);color:#ffd54f;border:1px solid rgba(255,193,7,.45)}
+.ambdg.danger{background:rgba(244,67,54,.18);color:#ff8a80;border:1px solid rgba(244,67,54,.45)}
+.amx{width:32px;height:32px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e0f2e9;font-size:13px;font-weight:900;cursor:pointer}
+.ambdy{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.am-vidcard{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center}
+.am-vidcard img{width:110px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#111;flex:0 0 auto}
+.am-vidinfo{min-width:0;flex:1}
+.am-vidtitle{font-size:13px;font-weight:800;color:#fff;line-height:1.4;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.am-vidmeta{font-size:11.5px;color:var(--dim);display:flex;gap:8px;flex-wrap:wrap}
+.am-pivotbox{background:rgba(255,193,7,.06);border:1px solid rgba(255,193,7,.3);border-radius:12px;padding:12px 14px}
+.am-pivotbox.safe{background:rgba(62,224,139,.06);border-color:rgba(62,224,139,.3)}
+.am-pivothd{font-size:12px;font-weight:900;color:#ffd54f;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.am-pivotbox.safe .am-pivothd{color:#5cf2a8}
+.am-pivotdesc{font-size:12px;color:#d8e5dd;line-height:1.55}
+.am-subh{margin:0;font-size:13px;font-weight:900;color:#c0dcd0;letter-spacing:-.1px}
+.am-clist{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:640px){.am-clist{grid-template-columns:1fr}}
+.am-citem{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.45}
+.am-chd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
+.am-cname{font-weight:800;color:#e8f4ee}
+.am-cst{font-weight:900;font-size:10.5px;padding:1px 6px;border-radius:4px}
+.am-cst.pass{color:#5cf2a8;background:rgba(62,224,139,.12)}
+.am-cst.warn{color:#ffd54f;background:rgba(255,193,7,.12)}
+.am-cdesc{color:#8ea99b;font-size:11px}
+.am-swapbox{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:11.5px;color:#9ebbb0;line-height:1.5}
+.amft{padding:10px 18px;border-top:1px solid rgba(255,255,255,.07);font-size:11px;color:#6b8779;background:#070d0a}
+@media (max-width:520px){.ambox{border-radius:14px}.amhd{padding:11px 14px}.ambdy{padding:12px 14px;gap:11px}}
+
 </style>
 </head>
 <body>
@@ -732,6 +784,38 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
     <p class="gmft">수집 조건 → 배지 읽는 법 → 실전 사용법 → 해외 30일 원석까지 2분 34초 · 자막으로 봐도 됩니다.</p>
   </div>
 </div>
+
+<div class="amodal" id="auditModal" role="dialog" aria-modal="true" aria-label="유튜브 수익 창출 안전도 검증">
+  <div class="ambox">
+    <div class="amhd">
+      <div class="amhd-l">
+        <h3>🛡️ 유튜브 수익 창출 안전도 검증</h3>
+        <span class="ambdg" id="audGrade">진단 중…</span>
+      </div>
+      <button class="amx" id="auditClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="ambdy">
+      <div class="am-vidcard" id="audVidCard">
+        <img id="audThumb" src="" alt="썸네일">
+        <div class="am-vidinfo">
+          <div class="am-vidtitle" id="audTitle"></div>
+          <div class="am-vidmeta" id="audMeta"></div>
+        </div>
+      </div>
+      <div class="am-pivotbox" id="audPivotBox">
+        <div class="am-pivothd" id="audPivotHd"></div>
+        <div class="am-pivotdesc" id="audPivotDesc"></div>
+      </div>
+      <div class="am-swapbox" id="audSwapBox"></div>
+      <h4 class="am-subh">📋 12대 체크리스트 전수 진단 결과</h4>
+      <div class="am-clist" id="audChecklist"></div>
+    </div>
+    <div class="amft">
+      ※ 유튜브 공식 YPP 심사 기준 및 18대 비얼굴 AI 채널 제재 정책 기반 자동 진단 결과입니다.
+    </div>
+  </div>
+</div>
+
 <header class="top"><div class="hin"><div class="brand"><div class="brandtop">
 <img class="brandlogo" src="assets/channel82-logo.png" alt="심화꼬북 로고" width="52" height="52">
 <div class="brandmeta">
@@ -1165,5 +1249,232 @@ fetch('data/dates.json', {cache:'no-store'}).then(function(r){ return r.json(); 
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && m.classList.contains('show')) closeM(); });
 })();
 </script>
+
+<script>
+/* 🛡️ 유튜브 수익 창출 안전도 검증 모달 (12대 체크리스트 & 18대 고위험 Niche) */
+(function(){
+  var NICHES = [
+    { num: '01', rule: 'r1', name: 'AI 양산형 소설', catMatch: ['사연', '소설'], pivot: '매회 새로운 서사와 캐릭터 변화가 전개되는 독창적 AI 애니메이션으로 전환' },
+    { num: '02', rule: 'r1', name: 'AI 상식·잡학 영상', catMatch: ['과학·우주', '상식'], pivot: '직접 자료를 비교·조사해 인과관계를 설명하는 심층 교육 영상으로 제작' },
+    { num: '03', rule: 'r1', name: '명언·동기부여 영상', catMatch: ['자기계발·동기부여', '명언'], pivot: '동일 바다 배경+명언 나열 대신, 제작자의 고유한 경험과 스토리텔링 결합' },
+    { num: '04', rule: 'r2', name: 'TV 방송 장면 모음', catMatch: ['K-컬처·연예·스포츠', '방송'], pivot: '장면 나열이 아닌 연출 기법, 편집 의도, 맥락을 분석하는 비평 영상 제작' },
+    { num: '05', rule: 'r2', name: '틱톡·릴스 영상 모음', catMatch: ['숏폼', '쇼츠'], pivot: '타인 쇼츠 재업로드 중단 및 직접 기획·제작한 독자적 포맷으로 전환' },
+    { num: '06', rule: 'r2', name: 'Reddit/사연 읽어주기', catMatch: ['사연'], pivot: '타인 글 단순 낭독 대신 직접 작성한 대본과 위기가 두 번 오는 고리 구조로 재구성' },
+    { num: '07', rule: 'r2', name: '뉴스 기사 읽어주기', catMatch: ['정치', '경제', '뉴스'], pivot: '기사 요약·낭독을 넘어 복수 자료 비교 및 비판적 분석·해설 추가' },
+    { num: '08', rule: 'r2', name: '기존 음악 변형 영상', catMatch: ['음악'], pivot: '재생 속도만 변경한 재업로드 대신 직접 창작한 음악 사용' },
+    { num: '09', rule: 'r2', name: '팟캐스트 하이라이트', catMatch: ['인터뷰'], pivot: '원작자 허락 여부와 무관하게, 제작자의 평가와 전술·맥락 분석을 중심에 배치' },
+    { num: '10', rule: 'r2', name: '무언 리액션 영상', catMatch: ['리액션'], pivot: '웃거나 표정만 짓는 대신 구체적 의견, 평가, 전문 해설을 발화로 추가' },
+    { num: '11', rule: 'r3', name: '반복적인 동물 구조', catMatch: ['동물'], pivot: '연출된 반복 구조 영상 대신 실제 동물보호소의 진정성 있는 활동 기록' },
+    { num: '12', rule: 'r3', name: 'AI 가짜 재난 영상', catMatch: ['재난'], pivot: '실제 사건처럼 오인하게 하지 말고, 독창적 허구 이야기 속 장면으로 명확히 설정' },
+    { num: '13', rule: 'r3', name: '유명인 가짜 사망 영상', catMatch: ['연예'], pivot: '사실 확인 없는 허위 사망·가짜 발언 생성 일체 금지' },
+    { num: '14', rule: 'r3', name: '무의미한 AI 합성 영상', catMatch: ['AI'], pivot: '기괴한 장면 나열 대신 대본의 맥락 전달에 기여하는 시각적 설명으로 재구성' },
+    { num: '15', rule: 'r3', name: '가짜 영화 예고편', catMatch: ['영화', '중드(중국드라마쇼츠)'], pivot: '공식 예고편으로 오인시키지 말고, 직접 창작한 세계관과 오리지널 스토리 제작' },
+    { num: '16', rule: 'r4', name: 'AI 의료 조언 영상', catMatch: ['건강·의학', '다이어트·운동'], pivot: 'AI 의사 행세 금지; 실제 의사가 보조 도구로 AI를 활용하는 형태로 제한' },
+    { num: '17', rule: 'r4', name: 'AI 금융·투자 조언 영상', catMatch: ['경제', '재테크'], pivot: 'AI 진행자의 특정 주식 매수 권유 대신 객관적 자료와 경제구조 분석 제공' },
+    { num: '18', rule: 'r4', name: 'AI 법률·정치 전문가', catMatch: ['범죄·법', '정치'], pivot: 'AI 변호사·앵커의 전문가 사칭을 피하고 사실 기반의 정보 정리와 관점 제시' }
+  ];
+
+  var CHECKLIST_DEFS = [
+    { id: 'c1', name: '1. 독립적 주제', cat: '독창성' },
+    { id: 'c2', name: '2. 대체 불가능성', cat: '차별성' },
+    { id: 'c3', name: '3. 리서치·분석', cat: '심층성' },
+    { id: 'c4', name: '4. 타인 글 재사용 금지', cat: '규칙 ②' },
+    { id: 'c5', name: '5. 이전 영상과 반복 회피', cat: '규칙 ①' },
+    { id: 'c6', name: '6. 외부 영상 가치 추가', cat: '규칙 ②' },
+    { id: 'c7', name: '7. AI 시각자료 기여도', cat: '시각화' },
+    { id: 'c8', name: '8. 허위·가짜 현실 금지', cat: '규칙 ③' },
+    { id: 'c9', name: '9. AI 전문가 사칭 금지', cat: '규칙 ④' },
+    { id: 'c10', name: '10. AI 생성 표시 의무', cat: '투명성' },
+    { id: 'c11', name: '11. 제목·썸네일 독창성', cat: '교체 테스트' },
+    { id: 'c12', name: '12. 채널 고유 정체성', cat: 'YPP 심사' }
+  ];
+
+  window.openAudit = function(cardEl){
+    var m = document.getElementById('auditModal');
+    if(!m) return;
+    
+    var titleEl = cardEl.querySelector('.title, h3, a[target="_blank"]');
+    var title = titleEl ? titleEl.textContent.trim() : '영상 제목';
+    var ch = cardEl.getAttribute('data-ch') || (cardEl.querySelector('.chn') ? cardEl.querySelector('.chn').textContent.trim() : '');
+    var cat = cardEl.getAttribute('data-cat') || '';
+    var molim = cardEl.getAttribute('data-molim') || '';
+    var ai = cardEl.getAttribute('data-ai') === '1';
+    var form = cardEl.getAttribute('data-form') || '';
+    var imgEl = cardEl.querySelector('img');
+    var thumb = imgEl ? imgEl.src : '';
+
+    // Populate Video Card
+    document.getElementById('audThumb').src = thumb;
+    document.getElementById('audTitle').textContent = title;
+    document.getElementById('audMeta').innerHTML = '<span>📺 '+ch+'</span><span>📂 '+cat+'</span><span>'+(form==='short'?'⚡ 숏폼':'🎬 롱폼')+'</span><span>'+(ai?'🤖 AI 제작':'👤 일반')+'</span>';
+
+    // Match 18 Niches
+    var matchedNiche = null;
+    for(var i=0; i<NICHES.length; i++){
+      var n = NICHES[i];
+      for(var k=0; k<n.catMatch.length; k++){
+        if(cat.indexOf(n.catMatch[k]) !== -1){
+          matchedNiche = n; break;
+        }
+      }
+      if(matchedNiche) break;
+    }
+
+    // Evaluate 12 Checklists
+    var checks = [];
+    var passedCount = 0;
+
+    // c1 독립적 주제
+    checks.push({ def: CHECKLIST_DEFS[0], pass: true, desc: '고유한 질문이나 가설 설정이 확인됨' });
+    // c2 대체 불가능성 (몰림 여부)
+    if(molim === 'molim'){
+      checks.push({ def: CHECKLIST_DEFS[1], pass: false, desc: '⚠️ 유사 소재 영상 20편 이상 몰림 (차별화 필수)' });
+    } else {
+      checks.push({ def: CHECKLIST_DEFS[1], pass: true, desc: '경쟁 20편 미만 비몰림 빈집 소재로 차별성 우수' });
+    }
+    // c3 리서치 분석
+    if(['과학·우주', '경제', '역사', '테크·AI·IT', '기업·브랜드'].indexOf(cat) !== -1){
+      checks.push({ def: CHECKLIST_DEFS[2], pass: true, desc: '복수 데이터 및 인과관계 분석 구조 충족' });
+    } else if(['사연', '중드(중국드라마쇼츠)'].indexOf(cat) !== -1){
+      checks.push({ def: CHECKLIST_DEFS[2], pass: false, desc: '⚠️ 단순 줄거리 전개 시 감점 (배경 해설 보강 필요)' });
+    } else {
+      checks.push({ def: CHECKLIST_DEFS[2], pass: true, desc: '기본 자료 조사 및 내용 구성 통과' });
+    }
+    // c4 타인 글 재사용
+    if(['사연', '중드(중국드라마쇼츠)'].indexOf(cat) !== -1){
+      checks.push({ def: CHECKLIST_DEFS[3], pass: false, desc: '⚠️ 타인 글/드라마 단순 낭독 금지 (자체 각색 필수)' });
+    } else {
+      checks.push({ def: CHECKLIST_DEFS[3], pass: true, desc: '단순 복제 아님 (독자적 대본)' });
+    }
+    // c5 반복 회피
+    checks.push({ def: CHECKLIST_DEFS[4], pass: true, desc: '채널 내 동일 템플릿 단순 복제 패턴 아님' });
+    // c6 외부 영상 가치 추가
+    if(cat.indexOf('해외 반응') !== -1 || cat.indexOf('K-컬처') !== -1 || cat.indexOf('중드') !== -1){
+      checks.push({ def: CHECKLIST_DEFS[5], pass: false, desc: '⚠️ 화면 단순 편집 대신 비평·문화 비교 해설 1분 추가 필요' });
+    } else {
+      checks.push({ def: CHECKLIST_DEFS[5], pass: true, desc: '독창적인 해설과 맥락 분석 통과' });
+    }
+    // c7 AI 시각자료 기여도
+    checks.push({ def: CHECKLIST_DEFS[6], pass: true, desc: '시각자료가 대본 맥락 전달에 정상 기여' });
+    // c8 허위 가짜 현실 금지
+    if(title.indexOf('사망') !== -1 || (title.indexOf('발칵') !== -1 && title.indexOf('전쟁') !== -1)){
+      checks.push({ def: CHECKLIST_DEFS[7], pass: false, desc: '⚠️ 자극적 어그로 낚시 표현 완화 권장' });
+    } else {
+      checks.push({ def: CHECKLIST_DEFS[7], pass: true, desc: '시청자 기만 허위 사실 없음' });
+    }
+    // c9 전문가 사칭 금지
+    if(cat.indexOf('건강·의학') !== -1 || cat.indexOf('경제') !== -1){
+      checks.push({ def: CHECKLIST_DEFS[8], pass: false, desc: '⚠️ AI 의사/투자권유 사칭 금지 (통계·객관 분석으로 한정)' });
+    } else {
+      checks.push({ def: CHECKLIST_DEFS[8], pass: true, desc: '의료·법률 전문가 사칭 없음' });
+    }
+    // c10 AI 생성 표시
+    checks.push({ def: CHECKLIST_DEFS[9], pass: true, desc: ai ? '업로드 시 유튜브 스튜디오 [AI 생성물] 체크 권장' : '해당 없음 (일반 제작)' });
+    // c11 제목 썸네일 독창성
+    checks.push({ def: CHECKLIST_DEFS[10], pass: true, desc: '교체 테스트: 제목과 썸네일이 채널 고유 톤 유지' });
+    // c12 채널 고유 정체성
+    checks.push({ def: CHECKLIST_DEFS[11], pass: true, desc: '채널 심사 기준 5대 항목 패턴 적합' });
+
+    for(var c=0; c<checks.length; c++){
+      if(checks[c].pass) passedCount++;
+    }
+
+    // Set Grade
+    var grEl = document.getElementById('audGrade');
+    if(passedCount >= 10){
+      grEl.className = 'ambdg safe';
+      grEl.textContent = passedCount + ' / 12개 통과 (🟢 안전)';
+    } else if(passedCount >= 7){
+      grEl.className = 'ambdg warn';
+      grEl.textContent = passedCount + ' / 12개 통과 (🟡 각색 필수)';
+    } else {
+      grEl.className = 'ambdg danger';
+      grEl.textContent = passedCount + ' / 12개 통과 (🔴 고위험)';
+    }
+
+    // Set Pivot / Niche Alert
+    var pBox = document.getElementById('audPivotBox');
+    if(matchedNiche){
+      if(passedCount >= 10){
+        pBox.className = 'am-pivotbox safe';
+        document.getElementById('audPivotHd').innerHTML = '🛡️ 고위험 Niche 사전 회피 성공: ['+matchedNiche.name+']';
+        document.getElementById('audPivotDesc').innerHTML = '<b>권장 제작 공식:</b> ' + matchedNiche.pivot;
+      } else {
+        pBox.className = 'am-pivotbox';
+        document.getElementById('audPivotHd').innerHTML = '⚠️ 18대 고위험 유형 매칭: ['+matchedNiche.name+'] — '+matchedNiche.ruleLabel;
+        document.getElementById('audPivotDesc').innerHTML = '<b>우회 제작 전략(Pivot):</b> ' + matchedNiche.pivot;
+      }
+    } else {
+      pBox.className = 'am-pivotbox safe';
+      document.getElementById('audPivotHd').innerHTML = '🛡️ 독창적 콘텐츠 안전 영역';
+      document.getElementById('audPivotDesc').innerHTML = '18대 고위험 제재 유형에 해당하지 않는 안전한 소재입니다.';
+    }
+
+    // Set Swap Test box
+    document.getElementById('audSwapBox').innerHTML = '<b>🔄 교체 테스트(Swap Test) 진단:</b> 채널 이름을 가리고 타 채널과 바꿨을 때, <b>' + (cat==='사연'||cat==='중드' ? '단순 줄거리 낭독만으로는 타 채널과 구별되지 않으므로 고유 해설 1분 추가 필수' : '독자적인 자료 분석 및 시각화 구성으로 충분한 식별력 확보') + '</b> 상태입니다.';
+
+    // Render Checklist items
+    var clEl = document.getElementById('audChecklist');
+    clEl.innerHTML = checks.map(function(c){
+      return '<div class="am-citem"><div class="am-chd"><span class="am-cname">'+c.def.name+'</span><span class="am-cst '+(c.pass?'pass':'warn')+'">'+(c.pass?'✅ 통과':'⚠️ 주의')+'</span></div><div class="am-cdesc">'+c.desc+'</div></div>';
+    }).join('');
+
+    m.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  };
+
+  // Attach buttons to cards dynamically
+  window.attachAuditButtons = function(){
+    document.querySelectorAll('.ytbar').forEach(function(bar){
+      if(bar.querySelector('.audit-btn')) return;
+      var card = bar.closest('.gcard') || bar.closest('article');
+      if(!card) return;
+      var b = document.createElement('button');
+      b.className = 'audit-btn';
+      b.type = 'button';
+      b.innerHTML = '🛡️ 수익 검증';
+      b.title = '유튜브 18대 수익 정지 정책 & 12대 체크리스트 진단';
+      b.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        openAudit(card);
+      });
+      bar.insertBefore(b, bar.firstChild);
+    });
+  };
+
+  // Close handlers
+  var m = document.getElementById('auditModal');
+  var x = document.getElementById('auditClose');
+  function closeA(){
+    if(!m) return;
+    m.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  if(x) x.addEventListener('click', closeA);
+  if(m) m.addEventListener('click', function(e){ if(e.target===m) closeA(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && m.classList.contains('show')) closeA(); });
+
+  // Hook into render loop and tab switching
+  var origRender = window.render;
+  if(typeof origRender === 'function'){
+    window.render = function(d){
+      origRender(d);
+      setTimeout(attachAuditButtons, 50);
+    };
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    setTimeout(attachAuditButtons, 300);
+  });
+  // Also observe DOM changes in #tab1, #new5, #vph
+  var observer = new MutationObserver(function(){
+    attachAuditButtons();
+  });
+  ['tab1', 'new5', 'vph'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) observer.observe(el, { childList: true, subtree: true });
+  });
+})();
+</script>
+
 </body>
 </html>

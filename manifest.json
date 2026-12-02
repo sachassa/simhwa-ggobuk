@@ -1,0 +1,18 @@
+{
+  "name": "심화꼬북 · 유튜브 소재 트렌드 발굴기",
+  "short_name": "심화꼬북",
+  "description": "24시간 얼굴 없는 개인 크리에이터 떡상 소재 발굴기",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07080a",
+  "theme_color": "#07080a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/channel82-logo.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
