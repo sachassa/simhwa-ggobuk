@@ -647,7 +647,7 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 <div class="tabbar"><nav class="tabs" role="tablist" aria-label="보고서 탭">
 <button class="tab" role="tab" id="tb-dash" data-pane="dash" aria-controls="dash" aria-selected="true" title="📊 대시보드"><span class="tl"><b>📊 대시보드</b><span class="n" id="n-dash">—</span></span><span class="ts">누적</span></button>
 <button class="tab" role="tab" id="tb-tab1" data-pane="tab1" aria-controls="tab1" aria-selected="false" title="🎯 추천 영상"><span class="tl"><b>🎯 추천 영상</b><span class="n" id="n-tab1">—</span></span><span class="ts" id="ts-tab1">분야</span></button>
-<button class="tab" role="tab" id="tb-new5" data-pane="new5" aria-controls="new5" aria-selected="false" title="🌱 신생채널"><span class="tl"><b>🌱 신생채널</b><span class="n" id="n-new5">—</span></span><span class="ts">가입 3개월·구독 100~1,000명</span></button>
+<button class="tab" role="tab" id="tb-new5" data-pane="new5" aria-controls="new5" aria-selected="false" title="🌱 신생채널"><span class="tl"><b>🌱 신생채널</b><span class="n" id="n-new5">—</span></span><span class="ts">가입 3개월·구독 100~3,000명</span></button>
 <button class="tab" role="tab" id="tb-tab2" data-pane="tab2" aria-controls="tab2" aria-selected="false" title="🔥 이슈·검색어"><span class="tl"><b>🔥 이슈·검색어</b><span class="n" id="n-tab2">—</span></span><span class="ts">분야 시드</span></button>
 </nav></div>
 <main>
@@ -673,7 +673,8 @@ function filterBar(scope, cats, withAi){
      '<button class="chip2 on" data-dim="subs" data-v="all" type="button">전체</button>'+
      '<button class="chip2" data-dim="subs" data-v="lt300" type="button">100~300명</button>'+
      '<button class="chip2" data-dim="subs" data-v="300to500" type="button">300~500명</button>'+
-     '<button class="chip2" data-dim="subs" data-v="ge500" type="button">500~1,000명+</button></div>') : '';
+     '<button class="chip2" data-dim="subs" data-v="500to1000" type="button">500~1,000명</button>'+
+     '<button class="chip2" data-dim="subs" data-v="ge1000" type="button">1,000~3,000명+</button></div>') : '';
   return '<div class="fbar2" data-scope="'+scope+'">'+
     '<div class="frow" data-dim="cat"><span class="frowl">분야</span><button class="chip2 on" data-dim="cat" data-v="all" type="button">전체</button>'+c+'</div>'+
     '<div class="frow" data-dim="form"><span class="frowl">포맷</span><button class="chip2 on" data-dim="form" data-v="all" type="button">전체</button><button class="chip2" data-dim="form" data-v="long" type="button">롱폼</button><button class="chip2" data-dim="form" data-v="short" type="button">숏폼</button></div>'+
@@ -721,7 +722,7 @@ function render(d){
   var COND = {
     dash: '수집 기준: 11/30~당일 회차별 중복 제거 누적 집계 · 상단 KPI 4칸 + 분야별 분포/몰림 비율 그래프 + 역대 고배수 TOP·반복 흥행·비몰림 빈집 랭킹 3종',
     tab1: '수집 기준: 최근 30일 이내 · 롱폼 1만+ / 숏폼 2만+ 조회수 · 순수 얼굴 없는 개인 크리에이터(방송사·언론사·배급사 제외) · 국내+해외 원본 2트랙 · 21개 분야(분야별 최대 30편) · ⚠ 몰림(30일 20편+)/비몰림(2~19편)/국내 검증 없음(0~1편)',
-    new5: '수집 기준: 추천 영상 전체 조건(최근 30일·롱폼 1만+/숏폼 2만+·얼굴 없음·방송사 제외) + 채널 개설 3개월 이내 & 구독자 100~1,000명(오차 허용 80~1,200명). 구독자 구간 필터로 100~300 / 300~500 / 500~1,000명+를 골라 볼 수 있습니다.',
+    new5: '수집 기준: 추천 영상 전체 조건(최근 30일·롱폼 1만+/숏폼 2만+·얼굴 없음·방송사 제외) + 채널 개설 3개월 이내 & 구독자 100~3,000명(오차 허용 80~3,200명). 구독자 구간 필터로 100~300 / 300~500 / 500~1,000 / 1,000~3,000명+를 골라 볼 수 있습니다.',
     tab2: '수집 기준: 유튜브 자동완성·영상 메타 태그 재검색 시드 + X·레딧·커뮤니티 실시간 선행 이슈를 21개 분야별로 정리 (검색어 클릭 시 복사)'
   };
   function addCond(pane, key){
@@ -739,7 +740,7 @@ function render(d){
     filterBar('tab1', m.cats, true)+GUIDE+groupsHtml(d.groups)+'<div class="empty">조건에 맞는 영상이 없습니다.</div></div>';
   addCond(t1, 'tab1');
   var n5 = document.getElementById('new5');
-  n5.innerHTML = '<div class="sec"><h2 class="sech">🌱 신생채널 — 가입 3개월 · 구독 100~1,000명(오차 허용) <span class="cnt">'+m.new+'편</span></h2>'+
+  n5.innerHTML = '<div class="sec"><h2 class="sech">🌱 신생채널 — 가입 3개월 · 구독 100~3,000명(오차 허용) <span class="cnt">'+m.new+'편</span></h2>'+
     filterBar('new5', m.cats, true)+(d.new_groups.length? groupsHtml(d.new_groups) : '<div class="empty show">조건을 통과한 채널이 없습니다.</div>')+'</div>';
   addCond(n5, 'new5');
   var t2 = document.getElementById('tab2');
@@ -758,7 +759,8 @@ function subsOk(el, v){
   var n = parseInt(el.getAttribute('data-subs')||'0',10);
   if(v==='lt300') return n<300;
   if(v==='300to500') return n>=300 && n<500;
-  if(v==='ge500') return n>=500;
+  if(v==='500to1000') return n>=500 && n<1000;
+  if(v==='ge1000') return n>=1000;
   return true;
 }
 
