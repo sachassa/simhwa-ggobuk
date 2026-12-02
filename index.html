@@ -619,6 +619,7 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 .thumb.playing{cursor:default}
 .fbar2 .frow[data-dim="cat"]{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:6px}
 .embed{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px 12px 0 0;overflow:hidden}
+.td-thumb .embed{border-radius:10px;min-width:160px}
 .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .embed .closev{position:absolute;top:8px;right:8px;z-index:2;background:rgba(0,0,0,.66);color:#fff;border:1px solid rgba(255,255,255,.3);
   border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800;cursor:pointer}
@@ -852,7 +853,7 @@ function bindAll(){
 
 // 썸네일 클릭 → 인라인 재생 (https 환경)
 document.addEventListener('click', function(e){
-  var a = e.target.closest ? e.target.closest('a.thumb') : null;
+  var a = e.target.closest ? e.target.closest('a.thumb, .td-thumb a') : null;
   if(!a) return;
   if(!/^https?:$/.test(location.protocol)) return;
   var m = (a.getAttribute('href')||'').match(/watch\?v=([\w-]{11})|shorts\/([\w-]{11})/);
