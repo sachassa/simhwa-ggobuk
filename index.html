@@ -935,6 +935,8 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
   cursor:pointer;transition:opacity .15s,transform .15s,color .15s;-webkit-tap-highlight-color:transparent}
 .hbtn:hover,.hbtn:focus-visible,.hbtn[aria-expanded="true"]{opacity:1;color:#3ee08b;transform:scale(1.08)}
 @media (max-width:520px){.hbtn{width:32px;height:32px}}
+.brandbanner{display:block;height:40px;width:auto;max-width:calc(100vw - 96px);object-fit:contain;border-radius:4px}
+@media (max-width:520px){.brandbanner{height:36px}}
 
 .hmbk{position:fixed;inset:0;z-index:1300;background:rgba(2,6,5,.68);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
   opacity:0;pointer-events:none;transition:opacity .22s}
@@ -1234,11 +1236,8 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
 
 <header class="top"><div class="hin"><div class="brand"><div class="brandtop">
 <button class="hbtn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="hMenu" title="메뉴"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
-<img class="brandlogo" src="assets/channel82-logo.png" alt="심화꼬북 로고" width="52" height="52">
-<div class="brandmeta">
-<div class="eyebrow"><span class="dot"></span><b id="ebrow">—</b></div>
-<h1><span class="site">심화꼬북</span></h1>
-</div>
+<img class="brandbanner" src="assets/simhwa-header-logo.png" alt="심화꼬북 TREND RADAR" width="90" height="40">
+<div class="brandmeta"><div class="eyebrow"><span class="dot"></span><b id="ebrow">—</b></div></div>
 </div>
 <div class="dateline">
 <select id="dateSel" aria-label="날짜 선택"></select>
