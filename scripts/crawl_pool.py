@@ -173,6 +173,44 @@ def run():
             ensure_ascii=False,
             indent=2,
         )
+
+    sb_url = os.environ.get("SUPABASE_URL", "").rstrip("/")
+    sb_key = os.environ.get("SUPABASE_SECRET_KEY", "")
+    if sb_url and sb_key and sorted_items:
+        rows = [
+            {
+                "vid": it["vid"],
+                "cat": it.get("cat", ""),
+                "query": it.get("query", ""),
+                "title": it.get("title", ""),
+                "channel_name": it.get("channel_name", ""),
+                "channel_id": it.get("channel_id", ""),
+                "views_est": int(it.get("views_est") or 0),
+                "published_text": it.get("published_text", ""),
+                "length_text": it.get("length_text", ""),
+                "crawled_at": it.get("crawled_at", now_iso),
+            }
+            for it in sorted_items[:500]
+            if it.get("vid")
+        ]
+        for i in range(0, len(rows), 200):
+            chunk = rows[i : i + 200]
+            req = urllib.request.Request(
+                f"{sb_url}/rest/v1/crawled_pool?on_conflict=vid",
+                data=json.dumps(chunk, ensure_ascii=False).encode("utf-8"),
+                method="POST",
+                headers={
+                    "apikey": sb_key,
+                    "Authorization": f"Bearer {sb_key}",
+                    "Content-Type": "application/json",
+                    "Prefer": "resolution=merge-duplicates,return=minimal",
+                },
+            )
+            try:
+                urllib.request.urlopen(req, timeout=15).read()
+            except Exception as e:
+                print("Supabase pool push error:", e)
+
     print(f"Pool crawl complete: {len(sorted_items)} total (+{new_count} new) at {now_iso} (Quota used: 0)")
 
 
