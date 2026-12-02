@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07080a">
 <link rel="manifest" href="manifest.json">
@@ -963,6 +966,10 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 .hmi.on .hchk{opacity:1}
 .hmft{flex:0 0 auto;margin:6px 16px 0;padding-top:11px;border-top:1px solid rgba(255,255,255,.06);font-size:10.5px;color:#5e7a6c;line-height:1.55}
 .hmft b{color:#9fd6b8;font-weight:800}
+.hmrefresh{margin-top:9px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;
+  border-radius:9px;background:rgba(62,224,139,.10);border:1px solid rgba(62,224,139,.32);color:#c8ffdf;
+  font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hmrefresh:hover,.hmrefresh:focus-visible{background:rgba(62,224,139,.2);border-color:#3ee08b;color:#fff}
 
 .gscreen{position:fixed;inset:0;z-index:1250;display:none;flex-direction:column;background:var(--bg);
   padding-top:env(safe-area-inset-top)}
@@ -1094,7 +1101,9 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
       <span class="ico">🎬</span><span class="tx"><b>사용 가이드 영상</b><small>2분 34초</small></span>
     </button>
   </div>
-  <div class="hmft">가이드 4개 · 수집 보고서는 <b>매일 아침</b> 업데이트됩니다.</div>
+  <div class="hmft">가이드 4개 · 수집 보고서는 <b>매일 아침</b> 업데이트됩니다.
+    <button class="hmrefresh" id="hMenuRefresh" type="button">🔄 최신 버전으로 새로고침</button>
+  </div>
 </aside>
 
 <div class="gscreen" id="guideScreen" role="region" aria-label="심화꼬북 가이드">
@@ -2108,6 +2117,16 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
   if(trendItem) trendItem.addEventListener('click', function(){ showTrend(); });
   if(gsTrend) gsTrend.addEventListener('click', function(){ showTrend(); });
   if(gsClose) gsClose.addEventListener('click', function(){ showTrend(); });
+  var refreshBtn = document.getElementById('hMenuRefresh');
+  if(refreshBtn) refreshBtn.addEventListener('click', function(){
+    refreshBtn.textContent = '🔄 새 버전 받는 중…';
+    var go = function(){ location.replace(location.pathname + '?v=' + Date.now()); };
+    if(navigator.serviceWorker && navigator.serviceWorker.getRegistration){
+      navigator.serviceWorker.getRegistration().then(function(reg){
+        if(reg && reg.update) reg.update().then(go, go); else go();
+      }).catch(go);
+    } else { go(); }
+  });
   guideItems.forEach(function(b){
     b.addEventListener('click', function(){ selectGuide(b.getAttribute('data-guide')); });
   });
@@ -2476,5 +2495,13 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
 </script>
 
 <div class="cal-pop" id="calPop" role="dialog" aria-label="날짜 선택 달력"></div>
+<script>
+/* PWA 캐시 고정 방지: HTML·JSON은 서비스 워커가 network-first로 받아옴 */
+if('serviceWorker' in navigator && location.protocol === 'https:'){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
 </body>
 </html>
