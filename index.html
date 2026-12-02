@@ -1098,7 +1098,7 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
       <span class="ico">👆</span><span class="tx"><b>미니 플레이어 조작법</b><small>손가락 제스처 가이드</small></span>
     </button>
     <button class="hmi" type="button" data-guide="video">
-      <span class="ico">🎬</span><span class="tx"><b>사용 가이드 영상</b><small>2분 34초</small></span>
+      <span class="ico">🎬</span><span class="tx"><b>사용 가이드 영상</b><small>2분 56초</small></span>
     </button>
   </div>
   <div class="hmft">가이드 4개 · 수집 보고서는 <b>매일 아침</b> 업데이트됩니다.
@@ -1193,7 +1193,7 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
       <div class="gwrap">
         <p class="gkicker">GUIDE 04</p>
         <h2 class="gtitle">🎬 사용 가이드 영상</h2>
-        <p class="glead">수집 조건 → 배지 읽는 법 → 실전 사용법 → 해외 30일 원석까지, 2분 34초로 정리했습니다. 자막으로 봐도 됩니다.</p>
+        <p class="glead">수집 조건 → 배지 읽는 법 → 실전 사용법 → 해외 30일 원석까지, 2분 56초로 정리했습니다. 자막으로 봐도 됩니다.</p>
         <div class="gvid"><video id="guideVideo" src="assets/guide.mp4" poster="assets/og-thumb.png" controls playsinline preload="metadata" width="1280" height="720"></video></div>
         <p class="gnote2">영상은 이 화면에서만 재생됩니다. 다른 메뉴로 넘어가면 자동으로 멈춥니다.</p>
       </div>
@@ -1237,7 +1237,7 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
 <img class="brandlogo" src="assets/channel82-logo.png" alt="심화꼬북 로고" width="52" height="52">
 <div class="brandmeta">
 <div class="eyebrow"><span class="dot"></span><b id="ebrow">—</b></div>
-<h1><span class="site">심화꼬북</span><span class="sep">·</span>유튜브 소재 트렌드 <em id="h1date">통합 보고</em></h1>
+<h1><span class="site">심화꼬북</span></h1>
 </div>
 </div>
 <div class="dateline">
@@ -1344,7 +1344,8 @@ function render(d){
   if(typeof stopAllVideos==='function') stopAllVideos();
   DATA = d; var m = d.meta;
   document.getElementById('ebrow').innerHTML = '<span class="dot"></span>'+m.label+' · 추천 '+m.total+'편('+m.cats.length+'개 분야) · 🤖 AI '+m.ai+'편 · 롱폼 1만·숏폼 2만 기준 · 방송사·공인 채널 제외';
-  document.getElementById('h1date').textContent = m.label.replace('2026-','').replace(' (오늘)','');
+  var h1d = document.getElementById('h1date');
+  if(h1d) h1d.textContent = m.label.replace('2026-','').replace(' (오늘)','');
   document.getElementById('chips').innerHTML =
     '<span class="chip">추천 <b>'+m.total+'편 · '+m.cats.length+'개 분야</b></span>'+
     '<span class="chip">🤖 AI 제작 <b>'+m.ai+'편</b></span>'+
