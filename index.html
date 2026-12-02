@@ -832,10 +832,19 @@ function bindAll(){
 (function(){
   var tip = document.getElementById('tip'), cur = null;
   function hide(){ tip.classList.remove('show'); if(cur) cur.removeAttribute('aria-pressed'); cur=null; }
+  function tipFor(b){
+    var t = b.getAttribute('data-tip'); if(t) return t;
+    var label = (b.textContent||'').trim();
+    if(b.classList.contains('cat')) return '분야 분류 · ' + label + ' (21개 세분화 카테고리)';
+    if(b.classList.contains('topic') || b.classList.contains('tag')) return '소재 키워드 · ' + label + ' (같은 소재 최근 30일 경쟁 편수 집계 기준)';
+    if(label.indexOf('빈집')>=0) return '국내 유튜브 경쟁 영상이 0~1편 수준인 선행 시드 소재';
+    if(b.classList.contains('mult')) return '채널 평소 최근 영상 평균 조회수 대비 배수';
+    return label ? (label + ' 기준 배지') : '';
+  }
   document.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('[data-tip]') : null;
+    var b = e.target.closest ? e.target.closest('[data-tip], .bg, .chline .tag') : null;
     if(!b){ hide(); return; }
-    var txt = b.getAttribute('data-tip'); if(!txt){ hide(); return; }
+    var txt = tipFor(b); if(!txt){ hide(); return; }
     if(cur===b){ hide(); return; }
     if(b.closest('a')) e.preventDefault();
     if(cur) cur.removeAttribute('aria-pressed');
