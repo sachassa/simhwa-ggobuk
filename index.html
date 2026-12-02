@@ -60,7 +60,8 @@ h1 em{font-style:normal;color:var(--mint)}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--tx2);
   background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 .chip b{color:#fff;font-weight:800}
-.searchrow{margin-top:11px}
+.searchrow{display:none;margin-top:10px}
+.searchrow.open{display:block;animation:slideDown .18s ease}
 .search{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line2);
   border-radius:12px;padding:0 12px;transition:border-color .15s,box-shadow .15s}
 .search:focus-within{border-color:#2f6b4a;box-shadow:0 0 0 3px rgba(62,224,139,.12)}
@@ -632,8 +633,13 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
   border-radius:10px;padding:8px 32px 8px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;max-width:calc(100vw - 145px);
   background-image:linear-gradient(45deg,transparent 50%,#7fd6a4 50%),linear-gradient(135deg,#7fd6a4 50%,transparent 50%);
   background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
-.calbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 auto;
-  background:var(--card2,#141a21);border:1px solid var(--line2,#2a3644);border-radius:10px;font-size:16px;cursor:pointer;overflow:hidden}
+.calbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;
+  background:transparent!important;border:none!important;box-shadow:none!important;font-size:18px;cursor:pointer;opacity:.85;transition:.15s}
+.calbtn:hover{opacity:1;transform:scale(1.08)}
+.stogbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 auto;
+  background:transparent!important;border:none!important;box-shadow:none!important;font-size:18px;cursor:pointer;opacity:.85;transition:.15s;color:inherit;-webkit-tap-highlight-color:transparent}
+.stogbtn:hover,.stogbtn.on{opacity:1;transform:scale(1.1);filter:drop-shadow(0 0 6px #3ee08b)}
+.stogbtn.has-query::after{content:"";position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#3ee08b}
 .calbtn:hover{border-color:#7fd6a4}
 #dateCal{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0;color-scheme:dark}
 .date-msg{font-size:11.5px;color:#ffb4b4;width:100%;margin-top:-4px;display:none}
@@ -822,7 +828,7 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 }
 
 
-/* === 🎬 유튜브 앱 스타일 미니 플레이어 (아이콘 없이 터치 제스처) === */
+/* === 🎬 유튜브 미니 플레이어 (유튜브 조작 100% 보장 · 스크롤 튐 완전 방지) === */
 .gcard.has-playing,.card.has-playing{overflow:visible!important;transform:none!important}
 .embed-slot{position:relative;width:100%;aspect-ratio:16/9;background:#0a0f12;border-radius:12px 12px 0 0;overflow:visible}
 .embed-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
@@ -830,19 +836,32 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 .embed-ph .back-here{font-size:11px;font-weight:800;color:#5cf2a8;background:rgba(62,224,139,.12);
   border:1px solid rgba(62,224,139,.4);border-radius:999px;padding:4px 11px;cursor:pointer}
 .embed{position:relative;width:100%;height:100%;aspect-ratio:16/9;background:#000;border-radius:12px 12px 0 0;overflow:hidden;z-index:5}
-.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.embed .touch-layer{display:none}
-.embed .closev{position:absolute;top:8px;right:8px;z-index:10;background:rgba(0,0,0,.7);color:#fff;
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1;pointer-events:auto!important}
+.embed .closev{position:absolute;top:8px;right:8px;z-index:15;background:rgba(0,0,0,.75);color:#fff;
   border:1px solid rgba(255,255,255,.35);border-radius:50%;width:30px;height:30px;font-size:13px;font-weight:900;
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;line-height:1}
 
 .embed.floating{position:fixed!important;right:10px;width:min(285px,74vw);height:auto!important;aspect-ratio:16/9;
   z-index:9999!important;border-radius:14px;border:2px solid #3ee08b;box-shadow:0 18px 50px rgba(0,0,0,.96);
-  background:#000;animation:popIn .2s cubic-bezier(.16,1,.3,1);user-select:none;-webkit-user-select:none}
-.embed.floating .touch-layer{display:block;position:absolute;inset:0;z-index:8;cursor:grab;touch-action:none}
-.embed.floating .touch-layer:active{cursor:grabbing}
-.embed.floating .closev{top:6px;right:6px;width:26px;height:26px;font-size:11.5px;background:rgba(10,18,14,.88);border-color:rgba(62,224,139,.5)}
+  background:#000;animation:popIn .2s cubic-bezier(.16,1,.3,1)}
+.embed.floating .closev{top:6px;right:6px;width:26px;height:26px;font-size:11px;background:rgba(10,18,14,.9);border-color:rgba(62,224,139,.5)}
+.embed.floating .snap-btn{position:absolute;top:6px;left:6px;z-index:15;background:rgba(10,18,14,.9);color:#5cf2a8;
+  border:1px solid rgba(62,224,139,.5);border-radius:999px;height:24px;padding:0 8px;font-size:10px;font-weight:800;
+  display:inline-flex;align-items:center;gap:3px;cursor:pointer}
 @keyframes popIn{from{opacity:.7;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+/* === 🎬 탑 우측 가이드 버튼 === */
+.brandtop{display:flex;align-items:center;gap:12px;width:100%}
+.brandmeta{flex:1;min-width:0}
+.gbtn-top{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:999px;
+  background:rgba(62,224,139,.12);border:1px solid rgba(62,224,139,.32);color:#c8ffdf;font-size:11.5px;font-weight:800;
+  cursor:pointer;flex:0 0 auto;transition:.15s;-webkit-tap-highlight-color:transparent}
+.gbtn-top:hover{background:rgba(62,224,139,.22);border-color:#3ee08b;color:#fff}
+@media (max-width:520px){
+  .brandlogo{width:42px;height:42px}
+  .gbtn-top{height:28px;padding:0 9px;font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -1231,7 +1250,7 @@ function closeGrade(){ var p=document.getElementById('gpanel'); if(p){ p.classLi
   window.addEventListener('resize', hide);
 })();
 
-// 썸네일 클릭 → 인라인 재생 + 스크롤 시 상단 미니 플레이어 플로팅 + 제자리 자동 복귀
+// 썸네일 클릭 → 인라인 재생 + 스크롤 시 상단 미니 플레이어 플로팅 (유튜브 조작 100% 보장 · 스크롤 튐 완전 방지)
 var _vidObs = null;
 function stopAllVideos(){
   if(_vidObs){ _vidObs.disconnect(); _vidObs = null; }
@@ -1258,11 +1277,12 @@ document.addEventListener('click', function(e){
 
   var slot = document.createElement('div');
   slot.className = 'embed-slot';
-  slot.innerHTML = '<div class="embed-ph"><span>🎬 미니 플레이어 재생 중</span><button type="button" class="back-here">📌 이 자리로 불러오기</button></div>';
+  slot.innerHTML = '<div class="embed-ph"><span>🎬 미니 플레이어 재생 중</span><button type="button" class="back-here">📌 원래 자리로 복귀</button></div>';
 
   var box = document.createElement('div');
   box.className = 'embed';
-  box.innerHTML = '<button class="closev" type="button" title="닫기" aria-label="닫기">✕</button><div class="touch-layer" title="드래그: 이동 · 탭: 제자리 복귀 · 더블탭: 크기 전환"></div><iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&rel=0" title="YouTube 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  // 유튜브 iframe 위에 투명 레이어를 절대 얹지 않아 광고 건너뛰기·재생바 등 유튜브 자체 조작이 100% 정상 작동함
+  box.innerHTML = '<button class="snap-btn" type="button" title="원래 위치로 이동">📌 원위치</button><button class="closev" type="button" title="닫기" aria-label="닫기">✕</button><iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&rel=0" title="YouTube 영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
   slot.appendChild(box);
 
   var restore = a.cloneNode(true);
@@ -1275,116 +1295,15 @@ document.addEventListener('click', function(e){
     ev.stopPropagation();
     stopAllVideos();
   };
-  var _customPos = null;
-  var _customW = null;
   function snapBack(ev){
     if(ev) ev.stopPropagation();
-    _customPos = null; _customW = null;
     box.classList.remove('floating');
     box.style.top = ''; box.style.left = ''; box.style.right = ''; box.style.width = '';
     slot.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   slot.querySelector('.back-here').onclick = snapBack;
-
-  // 유튜브 스타일 터치 제스처 (드래그 이동 / 탭 제자리 복귀 / 더블탭 크기 전환 / 핀치 줌)
-  var touchLayer = box.querySelector('.touch-layer');
-  if(touchLayer){
-    var startX=0, startY=0, origL=0, origT=0, dragging=false, moved=false;
-    var lastTapTime=0, initPinchDist=0, initW=0, isPinching=false;
-
-    function getDist(t1, t2){
-      var dx = t1.clientX - t2.clientX, dy = t1.clientY - t2.clientY;
-      return Math.sqrt(dx*dx + dy*dy);
-    }
-
-    function onStart(cx, cy){
-      if(!box.classList.contains('floating')) return;
-      dragging = true; moved = false;
-      var r = box.getBoundingClientRect();
-      startX = cx; startY = cy; origL = r.left; origT = r.top;
-      box.style.right = 'auto';
-      box.style.left = origL + 'px';
-      box.style.top = origT + 'px';
-    }
-
-    function onMove(cx, cy){
-      if(!dragging || isPinching) return;
-      var dx = cx - startX, dy = cy - startY;
-      if(Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
-      var w = box.offsetWidth, h = box.offsetHeight;
-      var nx = Math.min(Math.max(6, origL + dx), window.innerWidth - w - 6);
-      var ny = Math.min(Math.max(6, origT + dy), window.innerHeight - h - 6);
-      box.style.left = nx + 'px';
-      box.style.top = ny + 'px';
-      _customPos = { left: nx, top: ny };
-    }
-
-    function onEnd(){
-      dragging = false; isPinching = false;
-      if(!moved && box.classList.contains('floating')){
-        var now = Date.now();
-        if(now - lastTapTime < 320){
-          // 더블탭: 크기 전환 (소형 <-> 극장형)
-          var curW = box.offsetWidth;
-          var bigW = Math.min(480, window.innerWidth - 16);
-          var smallW = Math.min(240, Math.round(window.innerWidth * 0.62));
-          var nextW = (curW > (smallW + bigW) / 2) ? smallW : bigW;
-          _customW = nextW;
-          box.style.width = nextW + 'px';
-          var r = box.getBoundingClientRect();
-          if(r.right > window.innerWidth - 6){
-            box.style.left = Math.max(6, window.innerWidth - nextW - 6) + 'px';
-          }
-          lastTapTime = 0;
-        } else {
-          lastTapTime = now;
-          // 한 번 탭: 유튜브처럼 원래 자리로 복귀!
-          setTimeout(function(){
-            if(Date.now() - lastTapTime >= 300 && lastTapTime !== 0){
-              snapBack();
-            }
-          }, 310);
-        }
-      }
-    }
-
-    touchLayer.addEventListener('touchstart', function(ev){
-      if(ev.touches.length === 2){
-        isPinching = true; dragging = false;
-        initPinchDist = getDist(ev.touches[0], ev.touches[1]);
-        initW = box.offsetWidth;
-        return;
-      }
-      if(ev.touches.length === 1){
-        onStart(ev.touches[0].clientX, ev.touches[0].clientY);
-      }
-    }, { passive: true });
-
-    window.addEventListener('touchmove', function(ev){
-      if(isPinching && ev.touches.length === 2){
-        ev.preventDefault();
-        var curDist = getDist(ev.touches[0], ev.touches[1]);
-        var scale = curDist / (initPinchDist || 1);
-        var nw = Math.min(Math.max(180, initW * scale), Math.min(540, window.innerWidth - 12));
-        box.style.width = nw + 'px';
-        _customW = nw;
-        return;
-      }
-      if(dragging && ev.touches.length === 1){
-        ev.preventDefault();
-        onMove(ev.touches[0].clientX, ev.touches[0].clientY);
-      }
-    }, { passive: false });
-
-    window.addEventListener('touchend', onEnd);
-
-    touchLayer.addEventListener('mousedown', function(ev){
-      ev.preventDefault();
-      onStart(ev.clientX, ev.clientY);
-    });
-    window.addEventListener('mousemove', function(ev){ if(dragging) onMove(ev.clientX, ev.clientY); });
-    window.addEventListener('mouseup', onEnd);
-  }
+  var snapBtn = box.querySelector('.snap-btn');
+  if(snapBtn) snapBtn.onclick = snapBack;
 
   if('IntersectionObserver' in window){
     function updatePos(){
@@ -1420,6 +1339,20 @@ document.addEventListener('click', function(e){
 
 // 검색
 document.getElementById('q').addEventListener('input', function(){ stopAllVideos(); applyAll(); });
+
+// 돋보기 버튼 클릭 시 검색영역 토글
+var stogBtn = document.getElementById('stogBtn');
+var searchrow = document.querySelector('.searchrow');
+var qInput = document.getElementById('q');
+if(stogBtn && searchrow){
+  stogBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    var isOpen = searchrow.classList.toggle('open');
+    stogBtn.classList.toggle('on', isOpen);
+    if(isOpen && qInput){ qInput.focus(); }
+  });
+}
+
 document.getElementById('clear').addEventListener('click', function(){ stopAllVideos(); document.getElementById('q').value=''; applyAll(); });
 document.addEventListener('keydown', function(e){
   if(e.key==='Escape'){ closeGrade(); stopAllVideos(); }
