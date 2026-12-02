@@ -621,7 +621,8 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 .loadwrap.hide{display:none}
 .errbox{max-width:560px;margin:18vh auto;padding:22px;border:1px solid #4a2b2b;border-radius:16px;background:#1a1010;color:#ffb4b4;font-size:13.5px;line-height:1.6}
 .thumb.playing{cursor:default}
-.fbar2 .frow[data-dim="cat"],.fbar2 .frow[data-dim="subs"]{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:6px}
+.fbar2 .frow[data-dim="cat"],.fbar2 .frow[data-dim="subs"],.fbar2 .frow[data-dim="grade"]{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:6px}
+.fbar2 .frow[data-dim="grade"] .chip2{font-weight:900}
 .embed{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px 12px 0 0;overflow:hidden}
 .td-thumb .embed{border-radius:10px;min-width:160px}
 .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -645,6 +646,47 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 .vphline.fire .vphrk{background:#5a1f10;color:#ffd0bd}
 .vphline.fire b{color:#ffe8de}
 .vphcard[data-fresh="1"]{border-color:rgba(255,124,70,.45);box-shadow:inset 0 0 0 1px rgba(255,124,70,.18)}
+/* v7 VIDIO 등급 2026-12-02 — 쇼츠/롱폼 분리 떡상 등급표 */
+.bg.grade{font-variant-numeric:tabular-nums;font-weight:900}
+.bg.grade-rocket{background:linear-gradient(135deg,rgba(255,84,54,.34),rgba(255,150,54,.22));color:#ffefe3;border-color:rgba(255,124,70,.78)}
+.bg.grade-rise{background:rgba(255,206,84,.2);color:#ffeeb8;border-color:rgba(255,206,84,.6)}
+.bg.grade-seed{background:rgba(120,226,166,.14);color:#cdf6de;border-color:rgba(120,226,166,.42)}
+.bg.grade-norm{background:rgba(150,164,178,.14);color:#c9d3dc;border-color:rgba(150,164,178,.34)}
+.bg.grade-out{background:linear-gradient(135deg,rgba(255,64,129,.3),rgba(255,94,45,.22));color:#ffdce9;border-color:rgba(255,92,150,.7)}
+.vphcard[data-grade="rocket"]{border-color:rgba(255,124,70,.42)}
+.vphcard[data-grade="rise"]{border-color:rgba(255,206,84,.3)}
+.gdist{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 4px}
+.gdist .bg{font-size:10.5px;padding:3px 9px}
+/* ⓘ 수집 기준 · VIDIO 등급표 팝오버 */
+.gpanel{position:fixed;inset:0;z-index:960;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,8,6,.74);backdrop-filter:blur(3px)}
+.gpanel.show{display:flex}
+.gpanel .gin{width:min(680px,100%);max-height:88vh;overflow:auto;background:#0f1a15;border:1px solid rgba(62,224,139,.34);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.72);padding:16px 16px 18px}
+.gpanel .ghd{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px}
+.gpanel .ghd h3{margin:0;font-size:15px;font-weight:900;color:#eafff3;letter-spacing:-.2px;line-height:1.35;flex:1}
+.gpanel .gx{flex:0 0 auto;width:30px;height:30px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#dfeee7;font-size:14px;font-weight:900;cursor:pointer}
+.gpanel .gsub2{font-size:11px;color:#8fa79a;line-height:1.55;margin:2px 0 11px}
+.gpanel .gscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid rgba(62,224,139,.2)}
+.gtab{width:100%;border-collapse:collapse;font-size:12px;min-width:430px}
+.gtab th,.gtab td{padding:8px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}
+.gtab thead th{background:rgba(62,224,139,.1);color:#c9f4dd;font-size:11px;font-weight:900;border-bottom:1px solid rgba(62,224,139,.3)}
+.gtab tbody th{font-weight:900;color:#eafff3;background:rgba(255,255,255,.03)}
+.gtab td{color:#d7e6dd;font-variant-numeric:tabular-nums}
+.gtab tr:last-child th,.gtab tr:last-child td{border-bottom:0}
+.gtab .gsub3{display:block;font-size:10px;font-weight:700;color:#8fa79a;margin-top:2px}
+.gtab .num{font-weight:900;color:#f2fff8}
+.gnote{margin-top:11px;font-size:11px;color:#9fb5a8;line-height:1.6}
+.gnote b{color:#d9f7e6}
+.gnote .gcode{display:inline-block;font-size:10.5px;font-weight:900;color:#ffdce9;background:rgba(255,92,150,.16);border:1px solid rgba(255,92,150,.45);border-radius:999px;padding:1px 7px;margin:0 2px}
+@media (max-width:520px){
+  .gpanel{padding:10px}
+  .gpanel .gin{padding:13px 12px 15px;border-radius:14px;max-height:90vh}
+  .gpanel .ghd h3{font-size:13.5px}
+  .gpanel .gsub2{font-size:10.5px}
+  .gtab{font-size:11px;min-width:100%}
+  .gtab th,.gtab td{padding:7px 6px;white-space:normal}
+  .gtab thead th{font-size:10px}
+  .gtab .num{font-size:10.5px;letter-spacing:-.2px}
+}
 </style>
 </head>
 <body>
@@ -666,7 +708,7 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 <button class="tab" role="tab" id="tb-dash" data-pane="dash" aria-controls="dash" aria-selected="true" title="📊 대시보드"><span class="tl"><b>📊 대시보드</b><span class="n" id="n-dash">—</span></span><span class="ts">누적</span></button>
 <button class="tab" role="tab" id="tb-tab1" data-pane="tab1" aria-controls="tab1" aria-selected="false" title="🎯 추천 영상"><span class="tl"><b>🎯 추천 영상</b><span class="n" id="n-tab1">—</span></span><span class="ts" id="ts-tab1">분야</span></button>
 <button class="tab" role="tab" id="tb-new5" data-pane="new5" aria-controls="new5" aria-selected="false" title="🌱 신생채널"><span class="tl"><b>🌱 신생채널</b><span class="n" id="n-new5">—</span></span><span class="ts">가입 3개월·구독 100~3,000명</span></button>
-<button class="tab" role="tab" id="tb-vph" data-pane="vph" aria-controls="vph" aria-selected="false" title="⚡ 급상승 VPH"><span class="tl"><b>⚡ 급상승 VPH</b><span class="n" id="n-vph">—</span></span><span class="ts">24시간 이내 · 시간당 조회수</span></button>
+<button class="tab" role="tab" id="tb-vph" data-pane="vph" aria-controls="vph" aria-selected="false" title="⚡ 급상승 (VIDIO 등급)"><span class="tl"><b>⚡ 급상승 (VIDIO 등급)</b><span class="n" id="n-vph">—</span></span><span class="ts">24시간 이내 · 롱폼/쇼츠 등급</span></button>
 <button class="tab" role="tab" id="tb-tab2" data-pane="tab2" aria-controls="tab2" aria-selected="false" title="🔥 이슈·검색어"><span class="tl"><b>🔥 이슈·검색어</b><span class="n" id="n-tab2">—</span></span><span class="ts">분야 시드</span></button>
 </nav></div>
 <main>
@@ -678,6 +720,25 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 </main>
 <div class="toast" id="toast"></div>
 <div class="tip" id="tip"></div>
+<div class="gpanel" id="gpanel" role="dialog" aria-modal="true" aria-labelledby="gpanelTitle">
+ <div class="gin">
+  <div class="ghd"><h3 id="gpanelTitle">ⓘ VIDIO 떡상 등급표 — 첫 1시간 기준</h3><button class="gx" type="button" data-close aria-label="닫기">✕</button></div>
+  <p class="gsub2">쇼츠는 <b>피드 유입</b>, 롱폼은 <b>체류시간</b>에 맞춰 판정선을 나눈 기준입니다. 카드의 VPH(시간당 조회수)를 이 표에 그대로 대입해 등급을 매깁니다.</p>
+  <div class="gscroll"><table class="gtab">
+   <thead><tr><th scope="col">등급</th><th scope="col">쇼츠<span class="gsub3">피드 유입</span></th><th scope="col">롱폼<span class="gsub3">체류시간</span></th></tr></thead>
+   <tbody>
+    <tr><th scope="row">💥 폭발</th><td class="num">50,000회 이상</td><td class="num">10,000회 이상</td></tr>
+    <tr><th scope="row">🔥 강력 떡상</th><td class="num">10,000회 이상</td><td class="num">4,000회 이상</td></tr>
+    <tr><th scope="row">🚀 떡상</th><td class="num">5,000회 이상</td><td class="num">2,000회 이상</td></tr>
+    <tr><th scope="row">⚡ 상승세</th><td class="num">2,000 ~ 5,000회</td><td class="num">1,000 ~ 2,000회</td></tr>
+    <tr><th scope="row">🌱 반응 시작</th><td class="num">500 ~ 2,000회</td><td class="num">300 ~ 1,000회</td></tr>
+    <tr><th scope="row">⚪ 보통</th><td class="num">500회 미만</td><td class="num">300회 미만</td></tr>
+   </tbody>
+  </table></div>
+  <p class="gnote"><b>결합 조건</b> — 채널 최근 10개 영상 평균 대비 <b>3배 이상</b>이면 <span class="gcode">🔥 3배+ 이상치</span>를 함께 답니다. 배지는 🚀 떡상 · ⚡ 상승세 · 🌱 반응 시작 · ⚪ 보통 네 단계이고, 💥 폭발 · 🔥 강력 떡상 구간은 🚀 떡상 배지 말풍선에 구간으로 표시합니다.<br>
+  <b>수집 범위</b> — 업로드 24시간 이내 · 신생채널(개설 3개월·구독 100~3,000명) · VPH = 총 조회수 ÷ 업로드 후 경과 시간. 올린 지 1시간이 안 된 영상은 조회수 하한 없이 급등 속도로만 봅니다.</p>
+ </div>
+</div>
 <script>
 var DATA = null, DATES = [], CUR = '';
 
@@ -698,7 +759,12 @@ function filterBar(scope, cats, withAi){
      '<button class="chip2" data-dim="subs" data-v="300to500" type="button">300~500명</button>'+
      '<button class="chip2" data-dim="subs" data-v="500to1000" type="button">500~1,000명</button>'+
      '<button class="chip2" data-dim="subs" data-v="ge1000" type="button">1,000~3,000명+</button></div>') : '';
-  return '<div class="fbar2" data-scope="'+scope+'">'+
+  var grade = (scope==='vph') ? ('<div class="frow" data-dim="grade"><span class="frowl">등급</span>'+
+     '<button class="chip2 on" data-dim="grade" data-v="all" type="button">전체</button>'+
+     '<button class="chip2" data-dim="grade" data-v="rocket" type="button">🚀 떡상</button>'+
+     '<button class="chip2" data-dim="grade" data-v="rise" type="button">⚡ 상승세</button>'+
+     '<button class="chip2" data-dim="grade" data-v="seed" type="button">🌱 반응 시작</button></div>') : '';
+  return '<div class="fbar2" data-scope="'+scope+'">'+grade+
     '<div class="frow" data-dim="cat"><span class="frowl">분야</span><button class="chip2 on" data-dim="cat" data-v="all" type="button">전체</button>'+c+'</div>'+fresh+
     '<div class="frow" data-dim="form"><span class="frowl">포맷</span><button class="chip2 on" data-dim="form" data-v="all" type="button">전체</button><button class="chip2" data-dim="form" data-v="long" type="button">롱폼</button><button class="chip2" data-dim="form" data-v="short" type="button">숏폼</button></div>'+
     '<div class="frow" data-dim="track"><span class="frowl">트랙</span><button class="chip2 on" data-dim="track" data-v="all" type="button">전체</button><button class="chip2" data-dim="track" data-v="kr" type="button">국내</button><button class="chip2" data-dim="track" data-v="en" type="button">해외</button></div>'+
@@ -735,7 +801,7 @@ function render(d){
     '<span class="chip">⚠ 몰림 <b>'+m.molim+'</b> · 비몰림 <b>'+m.non+'</b></span>'+
     '<span class="chip">국내 검증 없음 <b>'+m.na+'</b></span>'+
     '<span class="chip">🌱 신생채널 <b>'+m.new+'편</b></span>'+
-    '<span class="chip">⚡ 급상승 VPH <b>'+((m.vph&&m.vph.count)||0)+'편</b></span>'+
+    '<span class="chip">⚡ 급상승 (VIDIO 등급) <b>'+((m.vph&&m.vph.count)||0)+'편</b></span>'+
     '<span class="chip">롱폼 <b>'+m.long+'</b> · 숏폼 <b>'+m.short+'</b></span>';
   document.getElementById('n-tab1').textContent = m.total;
   document.getElementById('ts-tab1').textContent = m.cats.length+'개 분야 · AI '+m.ai;
@@ -754,7 +820,13 @@ function render(d){
   function addCond(pane, key){
     var h = pane.querySelector('.sech'); if(!h || h.querySelector('.condbtn')) return;
     var b = document.createElement('button'); b.type='button'; b.className='condbtn';
-    b.setAttribute('data-tip', COND[key]); b.textContent='ⓘ 수집 기준';
+    if(key==='vph'){
+      b.setAttribute('data-panel','gradeinfo'); b.setAttribute('aria-haspopup','dialog');
+      b.textContent='ⓘ 수집 기준 · VIDIO 등급표';
+      b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); openGrade(); };
+    } else {
+      b.setAttribute('data-tip', COND[key]); b.textContent='ⓘ 수집 기준';
+    }
     h.appendChild(b);
   }
   var dash = document.getElementById('dash');
@@ -771,8 +843,16 @@ function render(d){
   addCond(n5, 'new5');
   var vp = document.getElementById('vph');
   var mv = m.vph || {count:0};
-  vp.innerHTML = '<div class="sec"><h2 class="sech">⚡ 급상승 VPH — 24시간 이내 신생채널 시간당 조회수 <span class="cnt">'+mv.count+'편</span><span class="gsub" style="margin-left:8px">🔥 1시간 이내 '+(mv.fresh||0)+'편</span></h2>'+
-    '<p class="tbl-hint">업로드 <b>24시간 이내</b> 신생채널 영상만 모아 VPH(시간당 조회수) 실측 내림차순으로 배치했습니다. 기준 시각 '+(mv.measured_at||'').replace('T',' ').slice(0,16)+' · 롱폼 '+(mv.long||0)+'편 · 숏폼 '+(mv.short||0)+'편.<br>🔥 <b>1시간 이내</b>는 올린 지 60분이 안 된 초신상으로, 최소 조회수 하한(롱폼 1만·숏폼 2만)을 적용하지 않습니다('+(mv.fresh||0)+'편). 위 필터의 <b>🔥 1시간 이내</b> 칩으로 이 영상만 골라 볼 수 있습니다.</p>'+
+  var mg = mv.grades || {};
+  var gdist = '<div class="gdist">'+
+    '<span class="bg grade grade-rocket" data-tip="VIDIO 등급 · 쇼츠 5,000회 이상 / 롱폼 2,000회 이상">🚀 떡상 '+(mg.rocket||0)+'</span>'+
+    '<span class="bg grade grade-rise" data-tip="VIDIO 등급 · 쇼츠 2,000~5,000회 / 롱폼 1,000~2,000회">⚡ 상승세 '+(mg.rise||0)+'</span>'+
+    '<span class="bg grade grade-seed" data-tip="VIDIO 등급 · 쇼츠 500~2,000회 / 롱폼 300~1,000회">🌱 반응 시작 '+(mg.seed||0)+'</span>'+
+    '<span class="bg grade grade-norm" data-tip="VIDIO 등급 · 쇼츠 500회 미만 / 롱폼 300회 미만">⚪ 보통 '+(mg.norm||0)+'</span>'+
+    '<span class="bg grade grade-out" data-tip="결합 조건 · 채널 최근 10개 영상 평균 대비 3배 이상">🔥 3배+ 이상치 '+(mg.out||0)+'</span></div>';
+  vp.innerHTML = '<div class="sec"><h2 class="sech">⚡ 급상승 (VIDIO 등급) — 24시간 이내 신생채널 시간당 조회수 <span class="cnt">'+mv.count+'편</span><span class="gsub" style="margin-left:8px">🔥 1시간 이내 '+(mv.fresh||0)+'편</span></h2>'+
+    '<p class="tbl-hint">업로드 <b>24시간 이내</b> 신생채널 영상만 모아 VPH(시간당 조회수) 실측 내림차순으로 배치하고, <b>롱폼·쇼츠 판정선을 나눈 VIDIO 등급</b>을 붙였습니다. 기준 시각 '+(mv.measured_at||'').replace('T',' ').slice(0,16)+' · 롱폼 '+(mv.long||0)+'편 · 숏폼 '+(mv.short||0)+'편.<br>위 필터의 <b>등급</b> 칩으로 🚀 떡상 · ⚡ 상승세 · 🌱 반응 시작만 골라 볼 수 있고, <b>ⓘ 수집 기준 · VIDIO 등급표</b>에서 첫 1시간 기준표 전체를 볼 수 있습니다.</p>'+
+    gdist+
     filterBar('vph', (mv.cats && mv.cats.length? mv.cats : m.cats), true)+(d.vph_groups && d.vph_groups.length? groupsHtml(d.vph_groups) : '<div class="empty show">집계된 VPH 영상이 없습니다.</div>')+'</div>';
   addCond(vp, 'vph');
   var t2 = document.getElementById('tab2');
@@ -784,7 +864,7 @@ function render(d){
 
 function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,' '); }
 
-var state = {tab1:{cat:'all',form:'all',track:'all',molim:'all',ai:'all'}, new5:{cat:'all',form:'all',track:'all',molim:'all',ai:'all',subs:'all'}, vph:{cat:'all',form:'all',track:'all',molim:'all',ai:'all',subs:'all',fresh:'all'}};
+var state = {tab1:{cat:'all',form:'all',track:'all',molim:'all',ai:'all'}, new5:{cat:'all',form:'all',track:'all',molim:'all',ai:'all',subs:'all'}, vph:{grade:'all',cat:'all',form:'all',track:'all',molim:'all',ai:'all',subs:'all',fresh:'all'}};
 
 function subsOk(el, v){
   if(!v || v==='all') return true;
@@ -812,6 +892,7 @@ function applyAll(){
       g.querySelectorAll('.js-item').forEach(function(el){
         all++;
         var ok = (st.cat==='all'||el.getAttribute('data-cat')===st.cat)
+              && (!st.grade || st.grade==='all'||el.getAttribute('data-grade')===st.grade)
               && (st.form==='all'||el.getAttribute('data-form')===st.form)
               && (st.track==='all'||el.getAttribute('data-track')===st.track)
               && (st.molim==='all'||el.getAttribute('data-molim')===st.molim)
@@ -897,6 +978,16 @@ function bindAll(){
   });
 }
 
+// ⓘ VIDIO 등급표 팝오버
+function openGrade(){ var p=document.getElementById('gpanel'); if(p){ p.classList.add('show'); document.body.style.overflow='hidden'; } }
+function closeGrade(){ var p=document.getElementById('gpanel'); if(p){ p.classList.remove('show'); document.body.style.overflow=''; } }
+(function(){
+  var p = document.getElementById('gpanel'); if(!p) return;
+  p.addEventListener('click', function(e){
+    if(e.target===p || (e.target.closest && e.target.closest('[data-close]'))) closeGrade();
+  });
+})();
+
 // 배지 말풍선
 (function(){
   var tip = document.getElementById('tip'), cur = null;
@@ -962,7 +1053,7 @@ document.addEventListener('click', function(e){
 document.getElementById('q').addEventListener('input', function(){ stopAllVideos(); applyAll(); });
 document.getElementById('clear').addEventListener('click', function(){ stopAllVideos(); document.getElementById('q').value=''; applyAll(); });
 document.addEventListener('keydown', function(e){
-  if(e.key==='Escape') stopAllVideos();
+  if(e.key==='Escape'){ closeGrade(); stopAllVideos(); }
   if(e.key==='/' && document.activeElement!==document.getElementById('q')){ e.preventDefault(); document.getElementById('q').focus(); }
 });
 
