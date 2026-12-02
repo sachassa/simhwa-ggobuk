@@ -892,8 +892,15 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 <div class="eyebrow"><span class="dot"></span><b id="ebrow">—</b></div>
 <h1><span class="site">심화꼬북</span><span class="sep">·</span>유튜브 소재 트렌드 <em id="h1date">통합 보고</em></h1>
 </div>
+<button class="gbtn-top" id="guideBtn" type="button" title="심화꼬북 사용 가이드 영상 보기"><span class="gbico">🎬</span> 가이드</button>
 </div>
-<div class="dateline"><select id="dateSel"></select><span class="calbtn" title="달력에서 날짜 선택">📅<input type="date" id="dateCal" aria-label="달력에서 날짜 선택"></span><button class="gbtn icon-btn" id="guideBtn" type="button" title="심화꼬북 사용 가이드 영상" aria-label="사용 가이드 영상"><span class="gbico">🎬</span></button><button class="stogbtn" id="stogBtn" type="button" title="통합 검색 열기" aria-label="통합 검색 열기">🔎</button><span class="mini" id="dcount"></span><div class="date-msg" id="dmsg"></div></div>
+<div class="dateline">
+<select id="dateSel" aria-label="날짜 선택"></select>
+<span class="calbtn flat" title="달력에서 날짜 선택">📅<input type="date" id="dateCal" aria-label="달력에서 날짜 선택"></span>
+<button class="stogbtn flat" id="stogBtn" type="button" title="통합 검색 열기/닫기" aria-label="통합 검색">🔎</button>
+<span class="mini" id="dcount"></span>
+<div class="date-msg" id="dmsg"></div>
+</div>
 <div class="chips" id="chips"></div>
 </div>
 <div class="searchrow"><div class="search"><span class="ico">🔎</span><input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="채널·소재·수치·검색어로 5개 탭 통합 검색" aria-label="통합 검색"><span class="hint">/</span><button id="clear" type="button">초기화</button></div></div>
