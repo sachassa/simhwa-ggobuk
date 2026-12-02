@@ -968,18 +968,23 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
   padding-top:env(safe-area-inset-top)}
 .gscreen.show{display:flex;animation:gsIn .2s ease}
 @keyframes gsIn{from{opacity:.5}to{opacity:1}}
-.gshead{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(7,8,10,.97);
-  border-bottom:1px solid var(--line);z-index:3}
-.gshead .gicon{flex:0 0 auto;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;
-  background:transparent;border:0;color:#c8ffdf;cursor:pointer;padding:0;opacity:.9}
-.gshead .gicon:hover{color:#3ee08b;opacity:1}
+.gshead{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:9px 12px;background:#07080a;
+  border-bottom:1px solid var(--line);z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .gshead .gstx{min-width:0;flex:1}
 .gshead .gstx b{display:block;font-size:14px;font-weight:900;color:#eafff3;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gshead .gstx span{display:block;font-size:10px;color:#7f9a8c;margin-top:1px}
-.gtrend{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;border-radius:999px;
+.gmenubtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px;border-radius:10px;
+  background:rgba(255,255,255,.055);border:1px solid var(--line2);color:#d8ffe9;font:inherit;
+  font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.gmenubtn:hover,.gmenubtn:focus-visible{background:rgba(62,224,139,.14);border-color:rgba(62,224,139,.55);color:#fff}
+.gtrend{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:10px;
   background:rgba(62,224,139,.12);border:1px solid rgba(62,224,139,.38);color:#c8ffdf;font:inherit;
-  font-size:11.5px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .gtrend:hover{background:rgba(62,224,139,.24);border-color:#3ee08b;color:#fff}
+.gclosebtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:10px;
+  background:rgba(255,96,96,.13);border:1px solid rgba(255,96,96,.45);color:#ffd2d2;font:inherit;
+  font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.gclosebtn:hover,.gclosebtn:focus-visible{background:rgba(255,96,96,.26);border-color:#ff8a8a;color:#fff}
 .gsnav{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;padding:9px 12px;border-bottom:1px solid var(--line);
   background:rgba(7,8,10,.92);-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .gsnav::-webkit-scrollbar{display:none}
@@ -990,8 +995,8 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 .gsnav button.on{background:linear-gradient(180deg,#132a20,#0d1a14);border-color:#2f6b4a;color:#eafff3}
 .gsbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 16px 48px;overscroll-behavior:contain}
 .gwrap{max-width:1040px;margin:0 auto}
-.gpanel{display:none}
-.gpanel.on{display:block;animation:fade .18s ease}
+.gview{display:none}
+.gview.on{display:block;animation:fade .18s ease}
 .gkicker{margin:0 0 5px;font-size:10px;font-weight:900;letter-spacing:.16em;color:#3ee08b}
 .gtitle{margin:0 0 7px;font-size:20px;font-weight:900;letter-spacing:-.4px;color:#f2f7fc;line-height:1.3}
 .glead{margin:0 0 14px;font-size:12.5px;color:#9fb0a6;line-height:1.65;max-width:760px}
@@ -1053,8 +1058,10 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
   .gframe iframe{height:66vh}
   .gtitle{font-size:17.5px}
   .gsbody{padding:15px 13px 44px}
-  .gshead{padding:8px 10px}
-  .gtrend{height:30px;padding:0 9px;font-size:11px}
+  .gshead{padding:8px 9px;gap:6px}
+  .gshead .gstx span{display:none}
+  .gtrend{display:none}
+  .gmenubtn,.gclosebtn{height:34px;padding:0 9px;font-size:11px}
   .gsnav{padding:7px 9px}
 }
 </style>
@@ -1092,11 +1099,13 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
 
 <div class="gscreen" id="guideScreen" role="region" aria-label="심화꼬북 가이드">
   <div class="gshead">
-    <button class="gicon" id="gsMenu" type="button" aria-label="메뉴 열기">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    <button class="gmenubtn" id="gsMenu" type="button" aria-label="가이드 메뉴 열기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      <span>가이드 메뉴</span>
     </button>
     <div class="gstx"><b id="gsTitle">📖 가이드</b><span>심화꼬북 사용 설명</span></div>
     <button class="gtrend" id="gsTrend" type="button">📊 소재 트렌드</button>
+    <button class="gclosebtn" id="gsClose" type="button" aria-label="가이드 닫고 소재 트렌드로 돌아가기">✕ 닫기</button>
   </div>
   <div class="gsnav" role="tablist" aria-label="가이드 항목">
     <button type="button" data-g="arch" class="on" role="tab" aria-selected="true">🐢 아키텍처 설명서</button>
@@ -1105,7 +1114,7 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
     <button type="button" data-g="video" role="tab" aria-selected="false">🎬 가이드 영상</button>
   </div>
   <div class="gsbody" id="gsBody">
-    <section class="gpanel on" id="gp-arch" data-g="arch">
+    <section class="gview on" id="gp-arch" data-g="arch">
       <div class="gwrap">
         <p class="gkicker">GUIDE 01</p>
         <h2 class="gtitle">🐢 자동화 아키텍처 설명서</h2>
@@ -1122,7 +1131,7 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
       </div>
     </section>
 
-    <section class="gpanel" id="gp-pwa" data-g="pwa">
+    <section class="gview" id="gp-pwa" data-g="pwa">
       <div class="gwrap">
         <p class="gkicker">GUIDE 02</p>
         <h2 class="gtitle">📱 폰 바탕화면 설치 방법</h2>
@@ -1153,7 +1162,7 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
       </div>
     </section>
 
-    <section class="gpanel" id="gp-player" data-g="player">
+    <section class="gview" id="gp-player" data-g="player">
       <div class="gwrap">
         <p class="gkicker">GUIDE 03</p>
         <h2 class="gtitle">👆 미니 플레이어 조작법</h2>
@@ -1171,7 +1180,7 @@ body.guide-open .tabbar,body.guide-open .fab-wrap{display:none!important}
       </div>
     </section>
 
-    <section class="gpanel" id="gp-video" data-g="video">
+    <section class="gview" id="gp-video" data-g="video">
       <div class="gwrap">
         <p class="gkicker">GUIDE 04</p>
         <h2 class="gtitle">🎬 사용 가이드 영상</h2>
@@ -2034,10 +2043,11 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
   var gsTitle = document.getElementById('gsTitle');
   var trendItem = document.getElementById('hMenuTrend');
   var gsTrend = document.getElementById('gsTrend');
+  var gsClose = document.getElementById('gsClose');
   var gsMenu = document.getElementById('gsMenu');
   var guideItems = Array.prototype.slice.call(menu.querySelectorAll('[data-guide]'));
   var navBtns = Array.prototype.slice.call(gs.querySelectorAll('.gsnav button'));
-  var panels = Array.prototype.slice.call(gs.querySelectorAll('.gpanel'));
+  var panels = Array.prototype.slice.call(gs.querySelectorAll('.gview'));
   var TITLES = {arch:'🐢 자동화 아키텍처 설명서', pwa:'📱 폰 바탕화면 설치 방법', player:'👆 미니 플레이어 조작법', video:'🎬 사용 가이드 영상'};
   var guideOpen = false, trendScroll = 0;
 
@@ -2097,6 +2107,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
   if(gsMenu) gsMenu.addEventListener('click', openMenu);
   if(trendItem) trendItem.addEventListener('click', function(){ showTrend(); });
   if(gsTrend) gsTrend.addEventListener('click', function(){ showTrend(); });
+  if(gsClose) gsClose.addEventListener('click', function(){ showTrend(); });
   guideItems.forEach(function(b){
     b.addEventListener('click', function(){ selectGuide(b.getAttribute('data-guide')); });
   });
