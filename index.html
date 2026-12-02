@@ -573,9 +573,12 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 .mll a{color:var(--tx);text-decoration:underline;text-decoration-color:rgba(62,224,139,.5)}
 .mll .mm{display:block;color:var(--dim);font-size:11.5px;margin-top:2px}
 .mnote{color:var(--dim);font-size:11.5px;margin:8px 0 0}
-.tip{position:fixed;z-index:900;max-width:min(320px,86vw);background:#f4f8fb;color:#0b131b;border:2px solid #3ee08b;border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.68);padding:11px 14px;font-size:12.5px;font-weight:700;line-height:1.5;display:none}
+.tip{position:fixed;z-index:900;max-width:min(340px,88vw);background:#f4f8fb;color:#0b131b;border:2px solid #3ee08b;border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.68);padding:11px 14px;font-size:12.5px;font-weight:700;line-height:1.55;display:none}
 .tip.show{display:block}
-[data-tip],.bg,.chline .tag{cursor:pointer}
+[data-tip],.bg,.chline .tag,.condbtn{cursor:pointer}
+.condbtn{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#d5f8e6;background:rgba(62,224,139,.12);
+  border:1px solid rgba(62,224,139,.38);border-radius:999px;padding:3px 9px;line-height:1.2;font-family:inherit}
+.condbtn:hover{background:rgba(62,224,139,.22)}
 .igrid,.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .icard,.ncard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
 .ich,.nch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -710,17 +713,33 @@ function render(d){
   document.getElementById('n-new5').textContent = m.new;
   document.getElementById('n-tab2').textContent = m.cats.length;
 
+  var COND = {
+    dash: '수집 기준: 11/30~당일 회차별 중복 제거 누적 집계 · 상단 KPI 4칸 + 분야별 분포/몰림 비율 그래프 + 역대 고배수 TOP·반복 흥행·비몰림 빈집 랭킹 3종',
+    tab1: '수집 기준: 최근 30일 이내 · 롱폼 1만+ / 숏폼 2만+ 조회수 · 순수 얼굴 없는 개인 크리에이터(방송사·언론사·배급사 제외) · 국내+해외 원본 2트랙 · 21개 분야(분야별 최대 30편) · ⚠ 몰림(30일 20편+)/비몰림(2~19편)/국내 검증 없음(0~1편)',
+    new5: '수집 기준: 추천 영상 전체 조건(최근 30일·롱폼 1만+/숏폼 2만+·얼굴 없음·방송사 제외) + 채널 개설 3개월 이내 & 구독자 100명 이하',
+    tab2: '수집 기준: 유튜브 자동완성·영상 메타 태그 재검색 시드 + X·레딧·커뮤니티 실시간 선행 이슈를 21개 분야별로 정리 (검색어 클릭 시 복사)'
+  };
+  function addCond(pane, key){
+    var h = pane.querySelector('.sech'); if(!h || h.querySelector('.condbtn')) return;
+    var b = document.createElement('button'); b.type='button'; b.className='condbtn';
+    b.setAttribute('data-tip', COND[key]); b.textContent='ⓘ 수집 기준';
+    h.appendChild(b);
+  }
   var dash = document.getElementById('dash');
   dash.innerHTML = d.dash.html.replace(/^<section[^>]*>/, '').replace(/<\/section>$/, '');
+  addCond(dash, 'dash');
   var t1 = document.getElementById('tab1');
   t1.innerHTML = '<div class="sec"><h2 class="sech">🎯 '+m.label+' 추천 영상 <span class="cnt">'+m.total+'편</span></h2>'+
     '<p class="tbl-hint">'+m.cats.length+'개 분야 '+m.total+'편입니다. 썸네일을 누르면 카드 안에서 바로 재생되고, 아래 <b>▶ 유튜브에서 보기</b>로 원본을 열 수 있습니다.</p>'+
     filterBar('tab1', m.cats, true)+GUIDE+groupsHtml(d.groups)+'<div class="empty">조건에 맞는 영상이 없습니다.</div></div>';
+  addCond(t1, 'tab1');
   var n5 = document.getElementById('new5');
   n5.innerHTML = '<div class="sec"><h2 class="sech">🌱 신생채널 — 가입 3개월 · 구독 100명 이하 <span class="cnt">'+m.new+'편</span></h2>'+
     filterBar('new5', m.cats, true)+(d.new_groups.length? groupsHtml(d.new_groups) : '<div class="empty show">조건을 통과한 채널이 없습니다.</div>')+'</div>';
+  addCond(n5, 'new5');
   var t2 = document.getElementById('tab2');
   t2.innerHTML = d.issues.html.replace(/^<section[^>]*>/, '').replace(/<\/section>$/, '');
+  addCond(t2, 'tab2');
   bindAll();
   applyAll();
 }
