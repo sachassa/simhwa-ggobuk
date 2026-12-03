@@ -1761,6 +1761,48 @@ function render(d){
     filterBar('vph', (mv.cats && mv.cats.length? mv.cats : m.cats), true)+(d.vph_groups && d.vph_groups.length? groupsHtml(d.vph_groups) : '<div class="empty show">집계된 VPH 영상이 없습니다.</div>')+'</div>';
   var t2 = document.getElementById('tab2');
   t2.innerHTML = d.issues.html.replace(/^<section[^>]*>/, '').replace(/<\/section>$/, '');
+  (function dedupeTabs(){
+    var seen = {};
+    function getVid(card){
+      var a = card.querySelector('a.thumb[href*="youtu"], a[href*="youtu"]');
+      if(!a) return '';
+      var m = String(a.getAttribute('href')||'').match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+    function cleanPane(paneEl, countElId){
+      if(!paneEl) return 0;
+      var kept = 0;
+      paneEl.querySelectorAll('.gcard').forEach(function(card){
+        var vid = getVid(card);
+        if(vid && seen[vid]){
+          card.remove();
+        } else {
+          if(vid) seen[vid] = true;
+          kept++;
+        }
+      });
+      paneEl.querySelectorAll('.grp').forEach(function(grp){
+        var n = grp.querySelectorAll('.gcard').length;
+        if(n === 0) grp.remove();
+        else {
+          var gc = grp.querySelector('.gcnt');
+          if(gc) gc.textContent = n + '편';
+        }
+      });
+      if(paneEl.id === 'dash'){
+        paneEl.querySelectorAll('.sec').forEach(function(sec){
+          if(sec.querySelectorAll('.gcard, .js-item').length === 0) sec.remove();
+        });
+      }
+      var ce = document.getElementById(countElId);
+      if(ce) ce.textContent = kept;
+      return kept;
+    }
+    cleanPane(vp, 'n-vph');
+    cleanPane(n5, 'n-new5');
+    cleanPane(dash, 'n-dash');
+    cleanPane(t1, 'n-tab1');
+  })();
   bindAll();
   applyAll();
 }
