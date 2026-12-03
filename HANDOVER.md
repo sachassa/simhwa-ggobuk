@@ -890,7 +890,7 @@ curl -s "$SB_URL/rest/v1/videos?select=vid,card_json->>pass_status&card_json->>a
   -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY"
 ```
 
-- 2026-12-04 01:10 기준: 신규 후보 511편 중 **36편 검수 완료**(통과 26 / 탈락 10), 12-03 보고 수록분 114편 백필 완료.
+- 2026-12-04 01:10 기준: `videos` 신규 후보에서 **37편 검수 완료**(통과 27 / 탈락 10, 스토리보드 13 + 4컷 24), 12-03 보고 수록분 **130행 백필** 완료. 미분석 잔여 838행.
 
 ### 8.4 payload 크기 관리
 
