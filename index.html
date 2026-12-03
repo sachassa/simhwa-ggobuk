@@ -1485,6 +1485,10 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
       <label class="afield"><span>비밀번호</span>
         <input id="authPass" type="password" autocomplete="current-password" maxlength="72" placeholder="6자 이상">
       </label>
+      <label class="aauto" style="display:flex;align-items:center;gap:7px;margin:2px 0 10px;font-size:12.5px;color:#cde7db;cursor:pointer;user-select:none">
+        <input id="authAuto" type="checkbox" checked style="width:15px;height:15px;accent-color:#19c37d;cursor:pointer">
+        <span>자동로그인 (브라우저·앱 닫아도 유지)</span>
+      </label>
       <p class="anote">이메일·전화번호·이름은 받지 않습니다. <b>아이디·비밀번호</b>와 가입 확인용 <b>톡방 닉네임(1회)</b>만 사용합니다. 비밀번호를 잊으면 찾을 수 없으니 따로 적어 두세요.</p>
       <div class="amsg" id="authMsg"></div>
       <button class="asubmit" id="authSubmit" type="button">로그인</button>
@@ -2905,22 +2909,36 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
       return true;
     }, function(){ return false; });
   }
+  function isAutoLogin(){
+    var el = $('authAuto');
+    return el ? !!el.checked : true;
+  }
   function saveAuthLocal(){
     try{
-      if(auth) localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
-      else localStorage.removeItem(AUTH_KEY);
+      if(!auth){
+        localStorage.removeItem(AUTH_KEY);
+        sessionStorage.removeItem(AUTH_KEY);
+      } else if(auth.remember !== false){
+        localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+        sessionStorage.removeItem(AUTH_KEY);
+      } else {
+        sessionStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+        localStorage.removeItem(AUTH_KEY);
+      }
     }catch(e){}
   }
   function saveSessionFrom(j, username){
     var prev = auth || {};
     var meta = (j.user && j.user.user_metadata) || {};
+    var rem = (typeof prev.remember === 'boolean') ? prev.remember : isAutoLogin();
     auth = {
       username: username || meta.username || prev.username || '',
       nick: meta.nickname || prev.nick || '',
       user_id: (j.user && j.user.id) || prev.user_id || '',
       access_token: j.access_token,
       refresh_token: j.refresh_token || prev.refresh_token || '',
-      expires_at: nowSec() + (j.expires_in || 3600) - 60
+      expires_at: nowSec() + (j.expires_in || 3600) - 60,
+      remember: rem
     };
     saveAuthLocal();
   }
@@ -3267,7 +3285,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
   function boot(){
     store = readStore();
     try{ rshape = localStorage.getItem(SHAPE_KEY) || ''; }catch(e){ rshape = ''; }
-    try{ auth = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); }catch(e){ auth = null; }
+    try{ auth = JSON.parse(localStorage.getItem(AUTH_KEY) || sessionStorage.getItem(AUTH_KEY) || 'null'); }catch(e){ auth = null; }
     if(auth && !auth.access_token) auth = null;
     updateCounts(); updateAuthUI();
     wire();
