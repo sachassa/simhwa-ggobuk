@@ -50,6 +50,7 @@
 | 날짜 | 카드에 `구독 OOO · 가입 YY.MM.DD · 업로드 YY.MM.DD` 표시. `개설 MM/DD` 회색 배지는 **넣지 않는다** |
 | 중복 태그 | `.chline .tag`가 `.bgs .bg.topic`과 같으면 `.chline .tag`를 **출력하지 않는다** |
 | 재생 | 썸네일 클릭 시 카드 안 iframe 즉시재생 + `▶ 유튜브에서 보기 ↗` 버튼. 탭·필터·검색·Esc로 화면이 바뀌면 **재생 중인 iframe을 모두 닫는다** |
+| PC(821px+) | 다열 카드가 같은 행에서 **같은 높이로 stretch**되고, 수치 박스(`.stats3`)·토글 줄이 카드 바닥 쪽으로 **일자 정렬**된다. 모바일 1열은 자연 흐름 그대로 |
 
 ### 1.4 절대 하지 말 것
 
@@ -102,7 +103,7 @@
 ```
 simhwa-ggobuk/
 ├─ HANDOVER.md                 ← 이 문서
-├─ index.html                  고정 껍데기 (약 3,861줄 / 232KB) — 6탭·필터·카드·찜·로그인·가이드·수익검증 모달
+├─ index.html                  고정 껍데기 (약 3,874줄 / 232KB) — 6탭·필터·카드·찜·로그인·가이드·수익검증 모달
 ├─ sw.js                       Service Worker (HTML/JSON network-first, 이미지 cache-first)
 ├─ manifest.json               PWA (standalone, #07080a, 256px 아이콘)
 ├─ promo.html                  소개용 프로모 페이지 (본 서비스 화면 아님)
