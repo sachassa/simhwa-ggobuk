@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POOL_FILE = os.path.join(REPO_ROOT, "data", "crawled_pool.json")
 
-# Domestic & Global seed queries across all 21 faceless categories (50:50 KR:EN = 63:63 = 126 seeds)
+# Domestic & Global seed queries across all 22 faceless categories (50:50 KR:EN = 66:66 = 132 seeds)
 SEED_QUERIES = [
     # 1. 해외 반응·국뽕 (KR 3 / EN 3)
     ("해외 반응·국뽕", "해외반응 한국"),
@@ -167,6 +167,13 @@ SEED_QUERIES = [
     ("영화·드라마 해설", "movie recap sci-fi explained"),
     ("영화·드라마 해설", "anime lore story explained"),
     ("영화·드라마 해설", "AI short film cinematic"),
+    # 22. 괴담·공포·실화 (KR 3 / EN 3) — 귀신·무서운 이야기·전설·야담·도시전설·기이한 실화
+    ("괴담·공포·실화", "무서운 이야기 실화"),
+    ("괴담·공포·실화", "귀신 실화 괴담"),
+    ("괴담·공포·실화", "전설 야담 도시전설"),
+    ("괴담·공포·실화", "scary true stories"),
+    ("괴담·공포·실화", "creepy ghost stories"),
+    ("괴담·공포·실화", "urban legends true stories"),
 ]
 
 # sp=EgQIAxAB -> This week (이번 주), sp=EgQIBBAB -> This month (이번 달)

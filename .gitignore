@@ -1,0 +1,10 @@
+# API 사전 수집 로테이션 커서 (회차마다 바뀌는 로컬 상태 — 저장소에 올리지 않는다)
+data/.api_cursor.json
+data/.api_cursor.json.tmp
+
+# 파이썬 캐시
+__pycache__/
+*.pyc
+
+# 로컬 빌드 산출물
+.build/

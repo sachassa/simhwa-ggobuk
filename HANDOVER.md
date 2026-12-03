@@ -76,6 +76,12 @@
   data/crawled_pool.json             (vid, cat, query, title, channel, views_est …)
   Supabase crawl_snapshots / crawled_pool
         ↓
+[기계 · Pickle 2시간 작업(`🔄 2시간 크롤러 실행 확인`), YouTube API 사용]
+  scripts/api_precollect.py → search.list 로테이션 발굴 + 미검증 후보 videos/channels 실측
+        ↓
+  Supabase videos / channels / crawled_pool (API 원본 전량 card_json)
+  data/.api_cursor.json              (로테이션 커서·쿼터 사용량, gitignore)
+        ↓
 [AI · 정기 보고 06:10 / 18:10]
   1) 후보 승계(전 회차 카드 + 크롤 풀) → 2) API 정밀 실측 → 3) 프레임 판독
   4) 카드 HTML·분석 생성 → 5) data/{날짜}.json + dates.json → 6) Supabase daily_reports
@@ -90,6 +96,7 @@
 | 시각(KST) | 무엇 | 어디 |
 |---|---|---|
 | 2시간마다 `:17` (하루 12회) | 72시간 추적 + 후보 크롤링 | `.github/workflows/crawl-24h.yml` (`cron: "17 */2 * * *"`) |
+| 2시간마다 | **API 사전 수집**(search.list 발굴 + 미검증 후보 실측) | 정기 작업 `🔄 2시간 크롤러 실행 확인` → `scripts/api_precollect.py` |
 | 06:10 | 아침 통합 보고 | 정기 작업 `📡 유튜브 소재 트렌드 통합 보고` |
 | 18:10 | 저녁 통합 보고 | 같은 작업 |
 | (일시정지) | 3시간마다 조회수 추적 | `⏱️ 신생채널 24시간 조회수 추적` — 현재 `paused: true`. 추적은 위 Actions가 대신 수행 |
@@ -113,9 +120,11 @@ simhwa-ggobuk/
 │   ├─ dates.json              [{date,label,count}] 최신순. 날짜 드롭다운·달력의 원본
 │   ├─ {YYYY-MM-DD}.json       회차별 페이로드 (아래 §8.2 스키마)
 │   ├─ crawled_pool.json       크롤러 후보 풀 (최대 5,000)
-│   └─ crawl_tracking_history.json  72시간 조회수 이력
+│   ├─ crawl_tracking_history.json  72시간 조회수 이력
+│   └─ .api_cursor.json        API 사전 수집 로테이션·쿼터 커서 (gitignore, 로컬 전용)
 ├─ scripts/
 │   ├─ crawl_pool.py           자동완성/검색 크롤러 (표준 라이브러리만, API 0유닛)
+│   ├─ api_precollect.py       2시간마다 search.list 발굴 + videos/channels 실측 → Supabase
 │   ├─ track_72h.py            72시간 추적 + VPH 꺾임 자동 제외
 │   ├─ save_daily_rankings.py  회차 JSON → Supabase daily_rankings (날짜별·탭별 순위 + 전일 순위 변동)
 │   └─ sql/create_daily_rankings.sql   daily_rankings 생성 DDL(1회 실행용)
@@ -270,6 +279,43 @@ Supabase 접속 정보는 **`index.html` 안에 publishable 키로 인라인**�
 - 키 2개 로테이션, 키당 하루 10,000유닛 = **하루 20,000유닛**. 쿼터는 태평양시간 자정 리셋.
 - 실측 예(2026-12-03 저녁): 정밀 실측 약 400유닛 + 평소 조회수 약 900유닛 + 댓글 약 70유닛 ≈ **1,400유닛**으로 영상 3,326편·채널 2,603개·업로드 34,938편 처리.
 - 429가 나면 키를 바꾸고, 그래도 막히면 크롤링 값(`views_est`)으로 대체하되 **카드에는 실측 시각을 명시**한다.
+
+#### 4.5-1 2시간 사전 수집 `scripts/api_precollect.py` (2026-12-04 추가)
+
+정기 보고가 시작될 때 후보·메타데이터가 이미 차 있도록, 2시간마다 미리 API를 써서 채워 두는 단계다.
+실행 주체는 **GitHub Actions가 아니라 Pickle 2시간 정기 작업**(`scheduled-actions/🔄-2시간-크롤러-실행-확인`)이다. API 키·Supabase 키가 저장소 밖 `config/`에 있어 Actions secrets로는 돌지 않는다(§11 #15).
+
+회차 동작
+1. `config/youtube_api_keys.json`·`config/supabase.json` 로드 (경로: 저장소 밖 `config/`, 스크립트는 `REPO_ROOT/../../config`로 찾는다)
+2. `crawl_pool.SEED_QUERIES`(22분야 × 국내 3 + 해외 3 = 132시드)에서 **국내 절반 + 해외 절반**을 커서(`data/.api_cursor.json`)로 돌려 가며 `search.list`
+   - 최근 30일 `publishedAfter`, `maxResults=50`, `order`는 `viewCount`/`relevance` 교차
+3. `data/crawled_pool.json` 최신 후보 중 **아직 `videos`에 없는 것**부터 최대 200편 + 2에서 발굴한 영상을 `videos.list`(50개 묶음 1유닛) / `channels.list`(50개 묶음 1유닛)로 일괄 실측
+4. **가입일 1년 이내 + 방송사·언론사 키워드 제외**인 것만 `videos` / `channels` / `crawled_pool`에 적재. `videos.card_json`에 `videos.list`·`channels.list` **응답 원본 전량**(description·tags·categoryId·topicDetails·duration·statistics)을 넣는다
+5. 커서 저장: `search_cursor`, `units_by_key`, `units_today`, `searches_by_key`, `exhausted_keys`, `search_exhausted_keys`, `last_result`(회차 실측치)
+
+쿼터 배분 (2026-12-04 실측 기준)
+
+| 항목 | 양 | 내용 |
+|---|---|---|
+| 메인 풀 | 키 2개 × 10,000 = **20,000유닛/일** | 태평양시간 자정 리셋. `videos.list`·`channels.list` 1유닛/호출 |
+| 2시간 사전 수집 몫 | **14,400유닛** | 회당 `search.list` 최대 12회(1,200유닛) + 실측 8~30유닛 → 하루 12회 |
+| 정기 보고 여분 | **5,600유닛** + 남은 search 버킷 | 아침·저녁 통합 보고의 실측·평소 조회수·댓글 |
+| `search.list` 전용 버킷 | 키(프로젝트)당 **100회/일** | 메인 풀과 별개. 차면 `HTTP 429 rateLimitExceeded` + `Quota exceeded for quota metric 'Search Queries'` |
+
+- 키 로테이션: 사용량 적은 키부터. search는 `searches_by_key`가 적은 키부터 골라 두 키가 고르게 쓰인다.
+- search 버킷이 차면 **search 단계만 건너뛰고** crawled_pool 실측은 계속한다(회차 전체를 죽이지 않는다).
+- 회차 상한(14,400유닛)에 가까워지면 `searches_allowed`가 자동으로 줄고, 0이면 그 회차는 건너뛴다.
+
+실측 기록 (2026-12-04 00:14~00:17 KST, 두 키 모두 search 버킷 소진 상태)
+
+| 회차 | search | 발굴 | 실측 영상/채널 | 가입1년·방송사 제외 저장 | DB 신규(videos/channels/crawled_pool) | 사용 유닛 |
+|---|---|---|---|---|---|---|
+| 1차 | 0회(429) | 0 | 192 / 170 | 53 / 170 | 53 / 165 / 0 | 8 |
+| 2차 | 1회 | 8 | 168 / 148 | 24 / 148 | 24 / 64 / 8 | 107 |
+
+- 1차: 두 키 모두 search 버킷 소진 → search 0회, 429로 조용히 끝났고 실측만 수행
+- 2차: 남은 1회가 성공해 8편 발굴(50건 중 기존 중복 제외), 다음 호출에서 429 → search 중단·실측 계속
+- `videos` 900→977행, `channels` 510→739행, `crawled_pool` 2,955→2,963행
 
 ### 4.6 5단계: 필터 적용 (아래 §5 전체)
 
@@ -966,6 +1012,9 @@ git push origin main
 | `reports/괴물신생-전카테고리-실측조사-2026-12-03.md` | 괴물신생 퍼널 |
 | `reports/랭킹형-전수검증-2026-12-03.md` | 프레임 판독 방법·탈락 사유 |
 | `reports/트레이딩카드-뿌리검색-발굴-2026-12-03.md` | 뿌리 키워드·자동완성·설명란 분석 실측 |
+| `config/youtube_api_keys.json` | YouTube API 키 2개 (저장소 밖, Public 저장소에 올리지 않는다) |
+| `config/supabase.json` | Supabase `url`·`publishable_key`·`secret_key` (저장소 밖) |
+| `data/.api_cursor.json` | API 사전 수집 커서·쿼터 사용량 (gitignore된 로컬 파일) |
 
 ### 10.3 유용한 명령
 
@@ -973,6 +1022,11 @@ git push origin main
 # 크롤러 수동 1회
 gh workflow run crawl-24h.yml
 gh run list --workflow=crawl-24h.yml --limit 5
+
+# API 사전 수집 수동 1회 (워크스페이스 루트에서 — config/가 저장소 밖이라 로컬 경로로만 돈다)
+python3 work/simhwa-ggobuk/scripts/api_precollect.py
+python3 work/simhwa-ggobuk/scripts/api_precollect.py --max-searches 1 --dry-run   # 점검(DB 안 씀)
+cat work/simhwa-ggobuk/data/.api_cursor.json   # 커서·쿼터·최근 회차 실측치
 
 # Pages 빌드 상태
 gh api repos/sachassa/simhwa-ggobuk/pages/builds/latest --jq '.status,.commit'
@@ -1016,6 +1070,8 @@ PY
 | 12 | `daily_reports.updated_at` | PATCH 시 갱신 안 됨(12-03 03:35 UTC에 멈춤) | PATCH 본문에 `updated_at` 포함 |
 | 13 | 21개 vs 25개 분야 | §3.2 참고 | 다워니님 확인 후 확정 |
 | 14 | 급상승 데이터에 11-30(3일 전) 영상 포함 | 72시간 기준으로는 맞지만 가이드의 "3일 전 제외" 문구와 충돌 | 문구를 72시간 기준으로 통일 |
+| 15 | `api_precollect.py` 실행 위치 | GitHub Actions(`crawl-24h.yml`)에는 **없고**, Pickle 2시간 작업이 워크스페이스에서 돌린다 | 키가 저장소 밖 `config/`에 있기 때문. Actions로 옮기려면 secrets 추가 + 스크립트 키 로더 수정 필요 |
+| 16 | `search.list` 전용 버킷 | 메인 풀(10,000유닛/키)과 **별개로 키당 100회/일** | 429 `rateLimitExceeded`+`'Search Queries'`가 오면 그 키의 search를 중단(스크립트가 자동). 사전 수집 12회×12회 = 144회/일은 200회(키 2개) 안에 들어오지만, 보고 회차도 search를 쓰면 빨리 마른다 |
 
 ---
 
@@ -1045,6 +1101,8 @@ PY
 | 12-03 | `🃏 랭킹형` 탭 제거 → 6탭 복원 | 사용자가 내리라고 지시 |
 | 12-04 | `daily_rankings` 신설 + 12-02·12-03 백필 | "Db저장해" — 날짜별·탭별 순위 이력이 필요 |
 | 12-04 | **`괴담·공포·실화` 카테고리 추가(크롤러 132시드)** | "귀신이야기 무서운이야기 같은것도 카테고리 추가해죠 실화이야기 등" + "전설이야기 많잖아" |
+| 12-04 | **API 사전 수집 `scripts/api_precollect.py` 도입** — 2시간마다 국내:해외 50:50 로테이션 `search.list` 최대 12회 + 미검증 후보 실측, 하루 14,400유닛 상한 | "수집이 너무 느려" / "api 거의 안쓰더라 미리 api 써서 찾는것도 넣어" |
+| 12-04 | **`search.list`는 키당 100회/일 버킷으로 별도 관리** — 429를 만나면 그 키의 search만 중단하고 실측은 계속 | 2026-12-04 00:14 실행에서 두 키 모두 429 `'Search Queries'` 실측 |
 
 ---
 
