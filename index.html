@@ -2717,10 +2717,11 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     var s = $('bmMenuSub');
     if(s) s.textContent = n ? ('찜한 영상 '+n+'편 · '+(auth?'서버 동기화':'이 브라우저 저장')) : '찜한 영상 모아 보기 · 이 브라우저 저장';
   }
+  function dispName(){ return (auth && (auth.nick || auth.username)) || ''; }
   function renderSyncBar(){
     var el = $('bmSync'); if(!el) return;
     if(auth && auth.access_token){
-      el.innerHTML = '<span>☁️ <b>@'+esc(auth.username)+'</b> 로그인됨 · 찜 목록을 서버와 동기화합니다.</span>'+
+      el.innerHTML = '<span>☁️ <b>'+esc(dispName())+'</b> 로그인됨 · 찜 목록을 서버와 동기화합니다.</span>'+
         '<button class="bsbtn" type="button" id="bmAcctBtn">계정</button>';
       var ab = $('bmAcctBtn'); if(ab) ab.onclick = function(){ openAuth('account'); };
     } else {
@@ -2912,9 +2913,10 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
   }
   function saveSessionFrom(j, username){
     var prev = auth || {};
+    var meta = (j.user && j.user.user_metadata) || {};
     auth = {
-      username: username || prev.username || '',
-      nick: prev.nick || '',
+      username: username || meta.username || prev.username || '',
+      nick: meta.nickname || prev.nick || '',
       user_id: (j.user && j.user.id) || prev.user_id || '',
       access_token: j.access_token,
       refresh_token: j.refresh_token || prev.refresh_token || '',
@@ -2982,7 +2984,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
   function onLoggedIn(warnMsg){
     updateAuthUI();
     closeAuth();
-    toast('🔑 @' + auth.username + ' 로그인됨');
+    toast('🔑 ' + dispName() + ' 로그인됨');
     mergeAndPush().then(function(res){
       syncHearts(); updateAuthUI();
       if(bmOpen) renderBookmarks();
@@ -3175,7 +3177,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     if(item){
       var b = item.querySelector('.tx b'), s = item.querySelector('.tx small');
       if(auth && auth.access_token){
-        b.innerHTML = '🔑 @' + esc(auth.username) + ' <span class="hbadge ok">로그인됨</span>';
+        b.innerHTML = '🔑 ' + esc(dispName()) + ' <span class="hbadge ok">로그인됨</span>';
         s.textContent = '보관함 서버 동기화 중 · 눌러서 계정 관리';
       } else {
         b.textContent = '🔑 로그인 / 회원가입';
@@ -3190,7 +3192,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     var tb = $('topAuthBtn'), tt = $('topAuthTxt');
     if(tb && tt){
       if(auth && auth.access_token){
-        tt.textContent = '@' + auth.username;
+        tt.textContent = dispName();
         tb.classList.add('logged');
       } else {
         tt.textContent = '로그인';
