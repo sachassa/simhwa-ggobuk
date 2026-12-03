@@ -2695,6 +2695,10 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
           var mm = wb && wb.textContent.match(/총\s*영상\s*([\d,]+)편/);
           if(mm) chv = mm[1];
         }
+        if(!chv && base0 && base0.html){
+          var mb = String(base0.html).match(/총\s*영상\s*([\d,]+)편/);
+          if(mb) chv = mb[1];
+        }
         if(chv){
           var d = document.createElement('div');
           d.className = 'stat-chv';
