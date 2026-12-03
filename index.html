@@ -936,7 +936,7 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
   cursor:pointer;transition:opacity .15s,transform .15s,color .15s;-webkit-tap-highlight-color:transparent}
 .hbtn:hover,.hbtn:focus-visible,.hbtn[aria-expanded="true"]{opacity:1;color:#3ee08b;transform:scale(1.08)}
 @media (max-width:520px){.hbtn{width:32px;height:32px}}
-.brandbanner{display:block;height:54px;width:auto;max-width:calc(100vw - 210px);object-fit:contain;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.brandbanner{display:block;height:54px;width:auto;max-width:240px;object-fit:contain;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .top-pill{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border-radius:999px;border:1px solid rgba(62,224,139,.28);background:rgba(62,224,139,.09);color:#d7ffea;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.15s;-webkit-tap-highlight-color:transparent}
 .top-pill:hover{background:rgba(62,224,139,.2);border-color:#3ee08b;color:#fff}
@@ -2587,6 +2587,85 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
       bar.appendChild(b);
       paintHeart(b, find(vid)>=0);
     });
+    (root||document).querySelectorAll('table tbody tr').forEach(function(tr){
+      if(tr.querySelector('.bm-btn')) return;
+      var a = tr.querySelector('a[href*="youtu"]');
+      if(!a) return;
+      var m = String(a.getAttribute('href')||'').match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
+      if(!m) return;
+      var vid = m[1];
+      tr.setAttribute('data-vid', vid);
+      var td = tr.querySelector('td:nth-child(4)') || tr.querySelector('td:last-child');
+      if(!td) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bm-btn bm-row-btn';
+      b.style.cssText = 'margin-left:8px;padding:2px 8px;font-size:11px;vertical-align:middle';
+      b.setAttribute('data-vid', vid);
+      b.title = '내 보관함에 저장 / 해제';
+      b.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        toggleRow(tr, vid);
+      });
+      td.appendChild(b);
+      paintHeart(b, find(vid)>=0);
+    });
+  }
+  function toggleRow(tr, vid){
+    var i = find(vid);
+    if(i >= 0){
+      var removed = store.splice(i,1)[0];
+      if(!writeStore()){ store.splice(i,0,removed); return; }
+      toast('찜을 해제했습니다.');
+      if(auth) deleteRemote(vid);
+      syncHearts();
+      return;
+    }
+    var base = cardByVid[vid];
+    var entry;
+    if(base){
+      entry = {
+        vid: vid,
+        title: base.title || vid,
+        channel: base.channel || '',
+        thumb: base.thumb || ('https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg'),
+        url: base.url || ('https://www.youtube.com/watch?v='+vid),
+        views: Number(base.views||0),
+        mult: base.mult != null ? Number(base.mult) : null,
+        cat: base.cat || '',
+        track: base.track || '',
+        short: base.form === 'short',
+        pub: base.date || '',
+        html: base.html || '',
+        savedAt: new Date().toISOString()
+      };
+    } else {
+      var tds = tr.querySelectorAll('td');
+      var titleEl = tds[3] ? tds[3].querySelector('a, b, strong') || tds[3] : null;
+      var rawTitle = titleEl ? (titleEl.textContent||'').replace(/🤍\s*찜|❤️\s*찜됨/g,'').trim() : vid;
+      var viewsTxt = tds[5] ? (tds[5].textContent||'').replace(/,/g,'').trim() : '0';
+      var multM = tds[2] ? (tds[2].textContent||'').match(/([\d.]+)\s*배/) : null;
+      entry = {
+        vid: vid,
+        title: rawTitle,
+        channel: '',
+        thumb: 'https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg',
+        url: 'https://www.youtube.com/watch?v='+vid,
+        views: parseInt(viewsTxt,10)||0,
+        mult: multM ? parseFloat(multM[1]) : null,
+        cat: '',
+        track: '',
+        short: false,
+        pub: '',
+        html: '',
+        savedAt: new Date().toISOString()
+      };
+    }
+    store.push(entry);
+    if(!writeStore()){ store.pop(); return; }
+    toast('❤️ 내 보관함에 저장했어요.');
+    if(auth) saveRemote(entry).then(function(ok){ if(!ok) toast('로컬에는 저장됨 · 서버 동기화는 설정 확인 필요'); });
+    syncHearts();
   }
   function paintHeart(b, on){
     b.classList.toggle('on', on);
