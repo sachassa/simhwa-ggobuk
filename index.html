@@ -87,6 +87,7 @@ h1 em{font-style:normal;color:var(--mint)}
 .tab .n{font-size:10.5px;font-weight:900;color:var(--dim);background:var(--card3);border:1px solid var(--line);
   border-radius:999px;padding:0 6px;line-height:16px;font-variant-numeric:tabular-nums}
 .tab .ts{font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tab .sm{display:none}
 .tab[aria-selected="true"]{background:linear-gradient(180deg,#132a20,#0d1a14);border-color:#2f6b4a;color:#eafff3}
 .tab[aria-selected="true"] .n{background:#1d4a33;color:#b6ffd6;border-color:#2f6b4a}
 main{max-width:1240px;margin:0 auto;padding:0 20px 64px;position:relative;}
@@ -300,9 +301,11 @@ table.srt .tdw{max-width:340px}
   body{font-size:14.5px}
   .tabs{display:flex;flex-wrap:wrap;gap:5px;padding:6px 12px}
   .tab{flex:1 1 calc(33.333% - 4px);min-width:0;padding:7px 6px}
-  .tab .tl{gap:4px;justify-content:center}
-  .tab .tl b{font-size:11px}
-  .tab .n{font-size:9.5px;padding:0 4px;line-height:14px}
+  .tab .tl{gap:4px;justify-content:center;flex-wrap:nowrap;min-width:0}
+  .tab .tl b{font-size:11px;min-width:0}
+  .tab .n{font-size:9.5px;padding:0 4px;line-height:14px;flex:0 0 auto}
+  .tab .lg{display:none}
+  .tab .sm{display:inline}
   .tab .ts{display:none}
   main{padding:0 14px 48px}
   .grid{grid-template-columns:1fr;gap:13px}
@@ -1588,9 +1591,9 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 <button class="tab" role="tab" id="tb-dash" data-pane="dash" aria-controls="dash" aria-selected="true" title="📊 대시보드"><span class="tl"><b>📊 대시보드</b><span class="n" id="n-dash">—</span></span><span class="ts">누적</span></button>
 <button class="tab" role="tab" id="tb-tab1" data-pane="tab1" aria-controls="tab1" aria-selected="false" title="🎯 추천 영상"><span class="tl"><b>🎯 추천 영상</b><span class="n" id="n-tab1">—</span></span><span class="ts" id="ts-tab1">분야</span></button>
 <button class="tab" role="tab" id="tb-new5" data-pane="new5" aria-controls="new5" aria-selected="false" title="🌱 신생채널"><span class="tl"><b>🌱 신생채널</b><span class="n" id="n-new5">—</span></span><span class="ts">가입 3개월·구독 100~3,000명</span></button>
-<button class="tab" role="tab" id="tb-vph" data-pane="vph" aria-controls="vph" aria-selected="false" title="⚡ 급상승 (VIDIO 등급)"><span class="tl"><b>⚡ 급상승 (VIDIO 등급)</b><span class="n" id="n-vph">—</span></span><span class="ts">24시간 이내 · 롱폼/쇼츠 등급</span></button>
+<button class="tab" role="tab" id="tb-vph" data-pane="vph" aria-controls="vph" aria-selected="false" title="⚡ 급상승 (VIDIO 등급)"><span class="tl"><b><span class="lg">⚡ 급상승 (VIDIO 등급)</span><span class="sm">⚡ 급상승</span></b><span class="n" id="n-vph">—</span></span><span class="ts">24시간 이내 · 롱폼/쇼츠 등급</span></button>
 <button class="tab" role="tab" id="tb-monster" data-pane="monster" aria-controls="monster" aria-selected="false" title="🦄 괴물신생"><span class="tl"><b>🦄 괴물신생</b><span class="n" id="n-monster">—</span></span><span class="ts">가입 1달·5편 미만·구독 1천 이하·10만+</span></button>
-<button class="tab" role="tab" id="tb-tab2" data-pane="tab2" aria-controls="tab2" aria-selected="false" title="🔥 이슈·검색어"><span class="tl"><b>🔥 이슈·검색어</b><span class="n" id="n-tab2">—</span></span><span class="ts">분야 시드</span></button>
+<button class="tab" role="tab" id="tb-tab2" data-pane="tab2" aria-controls="tab2" aria-selected="false" title="🔥 이슈·검색어"><span class="tl"><b><span class="lg">🔥 이슈·검색어</span><span class="sm">🔥 이슈</span></b><span class="n" id="n-tab2">—</span></span><span class="ts">분야 시드</span></button>
 </nav></div>
 <main>
 <section class="pane active" id="dash"></section>
