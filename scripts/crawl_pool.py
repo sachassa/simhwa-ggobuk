@@ -57,7 +57,8 @@ SEED_QUERIES = [
     # 4-b. 백투더AI 결 What-If·3D시뮬 시드 보강 (2026-12-04)
     ("테크·AI·IT", "AI가 석기시대 떨어지면"),
     ("테크·AI·IT", "AI 문명 시뮬레이션"),
-    ("테크·AI·IT", "what if AI 3d animation"),
+    ("테크·AI·IT", "3Dシミュレーション 村 100年後"),
+    ("테크·AI·IT", "シミュレーション もしも 3D アニメ 文明"),
     ("테크·AI·IT", "if AI dropped in stone age 3d"),
     # 5. 과학·우주 (KR 3 / EN 3)
     ("과학·우주", "우주 미스터리 과학"),
@@ -72,6 +73,7 @@ SEED_QUERIES = [
     ("과학·우주", "science simulation animation"),
     ("과학·우주", "만약 인류가 3D 애니메이션"),
     ("과학·우주", "humanity simulation 3d animation"),
+    ("과학·우주", "population simulation 3d animation island animals"),
     # 6. 역사 (KR 3 / EN 3)
     ("역사", "한국사 숨겨진 이야기"),
     ("역사", "조선시대 미스터리 역사"),
