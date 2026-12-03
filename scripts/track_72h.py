@@ -59,27 +59,71 @@ def get_latest_data_file():
     return None
 
 
-def get_candidates():
+def is_stalled(recs):
+    """Drop videos whose hourly view growth (VPH) has flattened or collapsed."""
+    if not recs or len(recs) < 3:
+        return False
+    r1, r2, r3 = recs[-3], recs[-2], recs[-1]
+    dt1 = max((r2["ts"] - r1["ts"]) / 3600.0, 0.1)
+    dt2 = max((r3["ts"] - r2["ts"]) / 3600.0, 0.1)
+    vph1 = (r2["views"] - r1["views"]) / dt1
+    vph2 = (r3["views"] - r2["views"]) / dt2
+    if vph2 <= 10:
+        return True
+    if vph1 > 0 and vph2 < vph1 * 0.35 and vph2 < 100:
+        return True
+    return False
+
+
+def get_candidates(history=None, now_ts=None):
     vids = []
     seen = set()
+    history = history or {}
+    now_ts = now_ts or int(time.time())
+    cutoff_72h = now_ts - 72 * 3600
+    skipped_72h = 0
+    skipped_stalled = 0
     data_file = get_latest_data_file()
     if not data_file:
         return vids
     try:
         with open(data_file, encoding="utf-8") as f:
             d = json.load(f)
-        for key in ("vph_groups", "new_groups"):
-            for g in d.get(key, []):
-                for c in g.get("cards", []):
-                    vid = c.get("vid")
-                    if vid and vid not in seen:
-                        seen.add(vid)
-                        vids.append(vid)
+        up_map = {}
         for c in d.get("cards", []):
-            vid = c.get("vid")
-            if c.get("new") and vid and vid not in seen:
-                seen.add(vid)
-                vids.append(vid)
+            if c.get("vid") and c.get("uploaded"):
+                up_map[c["vid"]] = c["uploaded"]
+
+        def consider(vid, uploaded_str=None):
+            nonlocal skipped_72h, skipped_stalled
+            if not vid or vid in seen:
+                return
+            seen.add(vid)
+            up = uploaded_str or up_map.get(vid)
+            if up and re.match(r"^\d{4}-\d{2}-\d{2}", up):
+                try:
+                    dt = datetime.datetime.strptime(up[:10], "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
+                    if dt.timestamp() < cutoff_72h - 24 * 3600:
+                        skipped_72h += 1
+                        return
+                except Exception:
+                    pass
+            if is_stalled(history.get(vid)):
+                skipped_stalled += 1
+                return
+            vids.append(vid)
+
+        for key in ("vph_groups", "monster_groups", "new_groups"):
+            for g in d.get(key, []):
+                html = g.get("html", "")
+                for m in re.finditer(r'class="thumb"[^>]*href="https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})', html):
+                    consider(m.group(1))
+                for c in g.get("cards", []):
+                    consider(c.get("vid"), c.get("uploaded"))
+        for c in d.get("cards", []):
+            if c.get("new"):
+                consider(c.get("vid"), c.get("uploaded"))
+        print(f"Candidates: {len(vids)} active (skipped >72h: {skipped_72h}, stalled: {skipped_stalled})")
     except Exception as e:
         print("Error loading latest data file:", e)
     return vids[:120]
@@ -109,11 +153,6 @@ def fetch_views_crawling(vid):
 
 
 def run():
-    vids = get_candidates()
-    if not vids:
-        print("No candidates found to track.")
-        return
-
     now_ts = int(time.time())
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
 
@@ -124,6 +163,11 @@ def run():
                 history = json.load(f)
         except Exception:
             history = {}
+
+    vids = get_candidates(history, now_ts)
+    if not vids:
+        print("No active candidates found to track.")
+        return
 
     success_count = 0
     new_snaps = []
