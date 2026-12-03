@@ -2,7 +2,7 @@ name: 24h YouTube Crawler (Zero Quota)
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
