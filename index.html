@@ -2727,6 +2727,11 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
       card.querySelectorAll('.bgs .bg.gray').forEach(function(bg){
         if(/^개설\s/.test(bg.textContent.trim())) bg.remove();
       });
+      var chTag = card.querySelector('.chline .tag');
+      var bgTopic = card.querySelector('.bgs .bg.topic');
+      if(chTag && bgTopic && chTag.textContent.trim() === bgTopic.textContent.trim()){
+        chTag.remove();
+      }
       var subsEl = card.querySelector('.chline .subs');
       if(subsEl && !subsEl.querySelector('.ch-joined')){
         var vidJ = card.getAttribute('data-vid') || vidOf(card);
