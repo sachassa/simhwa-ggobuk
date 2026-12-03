@@ -3133,6 +3133,8 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     if(tabs) tabs.style.display = account ? 'none' : 'flex';
     fields.forEach(function(f){ if(f) f.style.display = account ? 'none' : 'flex'; });
     if(nickField) nickField.style.display = (account || mode !== 'signup') ? 'none' : 'flex';
+    var autoRow = document.querySelector('#authBody .aauto');
+    if(autoRow) autoRow.style.display = account ? 'none' : 'flex';
     if(note) note.style.display = account ? 'none' : 'block';
     if(submit) submit.style.display = account ? 'none' : 'inline-flex';
     if(acct) acct.classList.toggle('show', !!account);
@@ -3150,7 +3152,14 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
         b.classList.toggle('on', on);
       });
       if(submit) submit.textContent = (mode==='signup' ? '회원가입' : '로그인');
-      if(pass) pass.setAttribute('autocomplete', mode==='signup' ? 'new-password' : 'current-password');
+      if(mode === 'signup'){
+        if(user){ user.setAttribute('autocomplete', 'off'); user.value = ''; }
+        if(pass){ pass.setAttribute('autocomplete', 'new-password'); pass.value = ''; }
+        var nick = $('authNick'); if(nick) nick.value = '';
+      } else {
+        if(user) user.setAttribute('autocomplete', 'username');
+        if(pass) pass.setAttribute('autocomplete', 'current-password');
+      }
     }
     setAuthMsg('', '');
   }
