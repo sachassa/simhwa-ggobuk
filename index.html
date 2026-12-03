@@ -139,6 +139,7 @@ main{max-width:1240px;margin:0 auto;padding:0 20px 64px;position:relative;}
   border-radius:999px;padding:1px 7px}
 .ctitle{margin:0;font-size:15px;line-height:1.45;font-weight:800;letter-spacing:-.2px;color:#f2f7fc}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--card3);
+.stats3.s4{grid-template-columns:repeat(4,1fr)}
   border:1px solid var(--line);border-radius:11px;padding:8px 6px}
 .stats3>div{text-align:center;min-width:0}
 .stats3 b{display:block;font-size:15px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;
@@ -2607,6 +2608,27 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
   function decorateCards(root){
     rebuildCardMap();
     (root||document).querySelectorAll('.gcard').forEach(function(card){
+      var st3 = card.querySelector('.stats3');
+      if(st3 && !st3.classList.contains('s4')){
+        var vid0 = card.getAttribute('data-vid') || vidOf(card);
+        var base0 = vid0 ? cardMap[vid0] : null;
+        var chv = card.getAttribute('data-chvideos') || (base0 && base0.ch_videos ? String(base0.ch_videos) : '');
+        if(!chv){
+          var wb = card.querySelector('.whybox');
+          var mm = wb && wb.textContent.match(/총\s*영상\s*([\d,]+)편/);
+          if(mm) chv = mm[1];
+        }
+        if(chv){
+          var d = document.createElement('div');
+          d.className = 'stat-chv';
+          var n = Number(String(chv).replace(/,/g,''));
+          var fmt = isNaN(n) ? chv : (n >= 10000 ? (n/10000).toFixed(1).replace(/\.0$/,'')+'만편' : n.toLocaleString('ko-KR')+'편');
+          d.innerHTML = '<b>' + esc(fmt) + '</b><span>채널 총영상</span>';
+          var kids = st3.children;
+          if(kids.length >= 3) st3.insertBefore(d, kids[2]); else st3.appendChild(d);
+          st3.classList.add('s4');
+        }
+      }
       var bar = card.querySelector('.ytbar');
       if(!bar || bar.querySelector('.bm-btn')) return;
       var vid = vidOf(card);
