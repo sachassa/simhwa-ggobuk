@@ -358,7 +358,7 @@ def main():
 
     remaining_budget = DAILY_PRECOLLECT_BUDGET - cursor["units_today"] - 35  # 실측 메타 여유
     searches_allowed = max(0, min(args.max_searches, MAX_SEARCH_CALLS_PER_RUN, remaining_budget // SEARCH_COST))
-    if searches_allowed <= 0:
+    if searches_allowed <= 0 and remaining_budget < SEARCH_COST:
         print(f"오늘 사전 수집 한도({DAILY_PRECOLLECT_BUDGET}유닛)에 도달 — 이번 회차는 건너뜁니다. "
               f"(사용 {cursor['units_today']}유닛)")
         save_json(CURSOR_FILE, cursor)
