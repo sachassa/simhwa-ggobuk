@@ -1711,7 +1711,7 @@ function render(d){
   document.getElementById('n-vph').textContent = (m.vph && m.vph.count) || 0;
   document.getElementById('n-monster').textContent = m.monster || 0;
   document.getElementById('n-ranking').textContent = rmeta.count || 0;
-  var tsr=document.getElementById('ts-ranking'); if(tsr) tsr.textContent = '카드 포맷 '+(rmeta.count||0)+'채널'+(rmeta.verified?' (75편 중 '+(rmeta.verified.total-rmeta.verified.rejected)+'편 통과)':'');
+  var tsr=document.getElementById('ts-ranking'); if(tsr) tsr.textContent = '카드 포맷 '+(rmeta.count||0)+'채널'+(rmeta.verified?' ('+rmeta.verified.total+'편 중 '+(rmeta.verified.total-rmeta.verified.rejected)+'편 통과)':'');
   document.getElementById('n-tab2').textContent = m.cats.length;
 
   var COND = {
