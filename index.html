@@ -1593,7 +1593,7 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 <button class="tab" role="tab" id="tb-new5" data-pane="new5" aria-controls="new5" aria-selected="false" title="🌱 신생채널"><span class="tl"><b>🌱 신생채널</b><span class="n" id="n-new5">—</span></span><span class="ts">가입 3개월·구독 100~3,000명</span></button>
 <button class="tab" role="tab" id="tb-vph" data-pane="vph" aria-controls="vph" aria-selected="false" title="⚡ 급상승 (VIDIO 등급)"><span class="tl"><b><span class="lg">⚡ 급상승 VIDIO</span><span class="sm">⚡ 급상승</span></b><span class="n" id="n-vph">—</span></span><span class="ts">24시간 이내 · 롱폼/쇼츠 등급</span></button>
 <button class="tab" role="tab" id="tb-monster" data-pane="monster" aria-controls="monster" aria-selected="false" title="🦄 괴물신생"><span class="tl"><b>🦄 괴물신생</b><span class="n" id="n-monster">—</span></span><span class="ts">가입 1달·5편 미만·구독 1천 이하·10만+</span></button>
-<button class="tab" role="tab" id="tb-ranking" data-pane="ranking" aria-controls="ranking" aria-selected="false" title="🃏 랭킹형 — 카드 포맷 채널 75"><span class="tl"><b>🃏 랭킹형</b><span class="n" id="n-ranking">—</span></span><span class="ts">카드 포맷 75채널</span></button>
+<button class="tab" role="tab" id="tb-ranking" data-pane="ranking" aria-controls="ranking" aria-selected="false" title="🃏 랭킹형 — 카드 포맷 채널"><span class="tl"><b>🃏 랭킹형</b><span class="n" id="n-ranking">—</span></span><span class="ts" id="ts-ranking">카드 포맷 채널</span></button>
 <button class="tab" role="tab" id="tb-tab2" data-pane="tab2" aria-controls="tab2" aria-selected="false" title="🔥 이슈·검색어"><span class="tl"><b><span class="lg">🔥 이슈·검색어</span><span class="sm">🔥 이슈</span></b><span class="n" id="n-tab2">—</span></span><span class="ts">분야 시드</span></button>
 </nav></div>
 <main>
@@ -1711,6 +1711,7 @@ function render(d){
   document.getElementById('n-vph').textContent = (m.vph && m.vph.count) || 0;
   document.getElementById('n-monster').textContent = m.monster || 0;
   document.getElementById('n-ranking').textContent = rmeta.count || 0;
+  var tsr=document.getElementById('ts-ranking'); if(tsr) tsr.textContent = '카드 포맷 '+(rmeta.count||0)+'채널'+(rmeta.verified?' (75편 중 '+(rmeta.verified.total-rmeta.verified.rejected)+'편 통과)':'');
   document.getElementById('n-tab2').textContent = m.cats.length;
 
   var COND = {
