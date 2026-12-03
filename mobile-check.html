@@ -39,9 +39,10 @@ function open(f, mode){
 function report(){
   var f = document.getElementById('b'), d = f.contentDocument, w = f.contentWindow;
   var tabs = Array.prototype.map.call(d.querySelectorAll('.tab'), function(t){
-    var b = t.querySelector('.tl b'), r = t.getBoundingClientRect();
+    var b = t.querySelector('.tl b'), n = t.querySelector('.n'), r = t.getBoundingClientRect();
     return t.textContent.trim().split(' ')[0] + ':' + Math.round(r.width) + 'x' + Math.round(r.height) +
-      '@y' + Math.round(r.y) + (b.scrollWidth > b.clientWidth + 1 ? '!CUT' : '');
+      '@y' + Math.round(r.y) + ' b' + b.scrollWidth + '/' + b.clientWidth + ' n' + (n ? Math.round(n.getBoundingClientRect().width) : '-') +
+      (b.scrollWidth > b.clientWidth + 1 ? '!CUT' : '');
   });
   var grid = d.querySelector('#ranking .grp .grid');
   var card = d.querySelector('#ranking .gcard');
