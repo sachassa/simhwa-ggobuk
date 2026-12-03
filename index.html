@@ -2724,6 +2724,19 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
           st3.classList.add('s4');
         }
       }
+      var subsEl = card.querySelector('.chline .subs');
+      if(subsEl && !subsEl.querySelector('.ch-joined')){
+        var vidJ = card.getAttribute('data-vid') || vidOf(card);
+        var baseJ = vidJ ? cardMap[vidJ] : null;
+        var jd = card.getAttribute('data-joined') || (baseJ && baseJ.joined) || '';
+        if(jd){
+          var jfmt = jd.replace(/^20(\d{2})-(\d{2})-(\d{2}).*/, '$1.$2.$3').replace(/^(\d{4})-(\d{2})-(\d{2}).*/, '$1.$2.$3');
+          var jsp = document.createElement('span');
+          jsp.className = 'ch-joined';
+          jsp.textContent = ' · 가입 ' + jfmt;
+          subsEl.appendChild(jsp);
+        }
+      }
       var bar = card.querySelector('.ytbar');
       if(!bar || bar.querySelector('.bm-btn')) return;
       var vid = vidOf(card);
