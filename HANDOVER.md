@@ -70,7 +70,7 @@
 ```
 [기계 · GitHub Actions, 2시간마다, YouTube API 0유닛]
   scripts/track_72h.py     → 이미 아는 영상의 조회수를 웹 크롤링으로 재측정
-  scripts/crawl_pool.py    → 자동완성 126시드 + 유튜브 검색(이번 주) 크롤링
+  scripts/crawl_pool.py    → 자동완성 132시드 + 유튜브 검색(이번 주) 크롤링
         ↓
   data/crawl_tracking_history.json   (vid → [{ts, iso, views}] 72시간)
   data/crawled_pool.json             (vid, cat, query, title, channel, views_est …)
@@ -116,7 +116,9 @@ simhwa-ggobuk/
 │   └─ crawl_tracking_history.json  72시간 조회수 이력
 ├─ scripts/
 │   ├─ crawl_pool.py           자동완성/검색 크롤러 (표준 라이브러리만, API 0유닛)
-│   └─ track_72h.py            72시간 추적 + VPH 꺾임 자동 제외
+│   ├─ track_72h.py            72시간 추적 + VPH 꺾임 자동 제외
+│   ├─ save_daily_rankings.py  회차 JSON → Supabase daily_rankings (날짜별·탭별 순위 + 전일 순위 변동)
+│   └─ sql/create_daily_rankings.sql   daily_rankings 생성 DDL(1회 실행용)
 └─ .github/workflows/crawl-24h.yml
 ```
 
@@ -216,11 +218,11 @@ Supabase 접속 정보는 **`index.html` 안에 publishable 키로 인라인**�
   - 이번 주: `EgQIAxAB`
   - 이번 달: `EgQIBBAB`
   - Shorts: `EgIYAQ`
-- 현재 크롤러는 **21개 분야 × 국내 3 + 해외 3 = 126시드**, 이번 주 필터, 병렬 10스레드로 검색 결과의 `ytInitialData`를 파싱한다(제목·채널·채널ID·조회수 텍스트·게시 경과·길이).
+- 현재 크롤러는 **22개 분야 × 국내 3 + 해외 3 = 132시드**, 이번 주 필터, 병렬 10스레드로 검색 결과의 `ytInitialData`를 파싱한다(제목·채널·채널ID·조회수 텍스트·게시 경과·길이).
 - 저장: 로컬 `data/crawled_pool.json` 최대 5,000편(최신·조회수 순), Supabase `crawled_pool` 최대 2,000행 upsert(`on_conflict=vid`).
-- 실측(2026-12-03): 126+44(쇼츠) 시드로 1회 6.9초에 **신규 1,916편**, 시간당 약 950편 수집, API 0유닛.
+- 실측(2026-12-03): 126+44(쇼츠) 시드로 1회 6.9초에 **신규 1,916편**, 시간당 약 950편 수집, API 0유닛. 2026-12-04에 `괴담·공포·실화` 6시드를 더해 **132+44**가 됐다.
 
-**126시드 전체 표는 부록 B** 참고.
+**132시드 전체 표는 부록 B** 참고.
 
 ### 4.2 2단계: 터진 영상의 태그·해시태그 재검색 루프
 
@@ -440,7 +442,7 @@ SBS 뉴스 · KBS · MBC · JTBC · YTN · 연합뉴스 · 서울경제TV · KTV
 ### 6.2 `🎯 추천 영상` (`#tab1`)
 
 - 조건: §5.1의 1~8 + 국내/해외 2트랙 + 롱폼/숏폼.
-- 21개 분야별 그룹핑, 분야당 최대 30편.
+- 22개 분야별 그룹핑, 분야당 최대 30편.
 - 필터: 분야 · 포맷(롱폼/숏폼) · 트랙(국내/해외) · 몰림(전체/⚠몰림/비몰림/국내 검증 없음) · AI(전체/🤖 AI 제작만).
 - 카드: 배수·조회수·구독자·총영상·가입/업로드, `+ 떡상 이유·제작 방식`, `+ 댓글 분석`, `+ ⚠ 몰림 영상 N편`.
 - `[🤖 AI 제작]`은 별도 카테고리가 아니라 각 분야 안에 두고 배지·필터로 구분한다.
@@ -473,7 +475,7 @@ SBS 뉴스 · KBS · MBC · JTBC · YTN · 연합뉴스 · 서울경제TV · KTV
 
 - 표가 아니라 **모바일 카드형**(`.icard.js-row`).
 - 상단: `🌍 최근 30일 해외 원석 · 3줄 기획안 TOP 3` — 각 카드에 `📌 실측 근거` / `🎯 추천 제목` / `⚡ 첫 2초 훅` / `📝 3줄 기획` / `🔗 실측 원본 보기`.
-- 아래: 21개 분야별 `실측 검색어` 칩(누르면 복사) + 그 분야 수록 편수·최고 배수·최고 영상.
+- 아래: 22개 분야별 `실측 검색어` 칩(누르면 복사) + 그 분야 수록 편수·최고 배수·최고 영상.
 - 검색어는 §4.0의 X·레딧·커뮤 이슈와 유튜브 자동완성에서 나온 **시드**다. 추천 영상과 역할이 다르다.
 - 탭 배지(`n-tab2`)는 분야 수.
 
@@ -486,7 +488,7 @@ SBS 뉴스 · KBS · MBC · JTBC · YTN · 연합뉴스 · 서울경제TV · KTV
 | 키 | 타입 | 의미 |
 |---|---|---|
 | `vid` | str | 유튜브 영상 ID 11자 |
-| `cat` | str | 21개 분야 중 하나 |
+| `cat` | str | 22개 분야 중 하나 |
 | `topic` | str | 소재 태그(2~3단어, 예: `한국`, `POV · They`) |
 | `form` | str | `long` / `short` |
 | `track` | str | `kr` / `en` |
@@ -684,7 +686,7 @@ SBS 뉴스 · KBS · MBC · JTBC · YTN · 연합뉴스 · 서울경제TV · KTV
 
 ## 8. DB 스키마 & 데이터 적재
 
-Supabase 프로젝트 테이블 7개(2026-12-03 OpenAPI 실측). 컬럼은 **실제 타입 그대로**다.
+Supabase 프로젝트 테이블 8개(2026-12-04 OpenAPI 실측, `daily_rankings` 추가). 컬럼은 **실제 타입 그대로**다.
 
 ### 8.1 테이블
 
@@ -823,7 +825,34 @@ PY
   ```
 - 화면은 Supabase를 먼저 읽으므로 **JSON만 고치고 Supabase를 안 고치면 사용자에게는 옛 데이터가 보인다.** 반드시 둘 다 갱신한다.
 
-### 8.6 인증·보관함 구조
+### 8.7 `daily_rankings` — 날짜별·탭별 순위 (2026-12-04 구축)
+
+회차가 지나도 남는 **순위 이력**을 담는 표다. `videos`는 `vid`가 PK라 영상 하나에 마지막 상태만 남지만, 이 표는 `(report_date, tab, video_id)`가 PK라 **같은 영상이 여러 날에 몇 위였는지** 남는다.
+
+```sql
+create table if not exists public.daily_rankings (
+  report_date date not null, tab text not null, rank int not null, video_id text not null,
+  channel_name text, title text, category text,
+  views bigint, ratio numeric, vph numeric, duration_sec int, is_domestic boolean,
+  joined_at date, uploaded_at date,
+  rank_diff int,            -- 전일 순위 - 오늘 순위 (양수=상승). NEW/REENTRY는 null
+  status text,              -- NEW | REENTRY | UP | DOWN | SAME
+  updated_at timestamptz not null default now(),
+  primary key (report_date, tab, video_id)
+);
+create index if not exists dr_video on public.daily_rankings (video_id);
+grant all on public.daily_rankings to service_role;   -- 없으면 REST가 403(42501)로 막힌다
+```
+
+- DDL 원본: `scripts/sql/create_daily_rankings.sql` (이미 만들어져 있고, 없을 때만 다시 실행).
+- 적재: **`python3 scripts/save_daily_rankings.py --date {YYYY-MM-DD}`** — 회차 JSON을 만든 **뒤에** 매번 돌린다. `--date A B`로 여러 날, `--all`, `--dry-run`, `--csv {경로}`도 된다.
+- 탭 배정: 영상마다 **한 탭만**. 우선순위 `monster → vph → new5 → dash → tab1`(`index.html`의 `dedupeTabs()`와 같은 순서). 표시되지 않는 잉여 카드(회차 JSON의 `cards`에만 남은 것)는 넣지 않는다.
+- 순위 규칙: 탭 안에서 `ratio`(배수) 내림차순, `vph`(급상승) 탭만 `vph` 내림차순. 동률은 조회수 내림차순, 그다음 영상ID. (배수·VPH는 §5.4·§5.5 계산값을 그대로 쓴다 — 새 기준을 만든 것이 아니다.)
+- 전일: `daily_rankings`에 적재된 날짜 중 오늘보다 작은 **가장 최근 회차**(달력상 어제가 아님). 전일 같은 탭에 같은 영상이 있으면 `rank_diff`, 없으면 그 이전 회차 등장 여부로 `NEW`/`REENTRY`.
+- RLS는 **켜고 정책 없음**: publishable 키로는 읽기·쓰기 불가, `secret_key`(service_role)는 통과. 화면에서 읽어야 하면 파일 주석의 select 정책을 실행한다.
+- 2026-12-04 백필 완료: `2026-12-02` 210행 + `2026-12-03` 232행 = **442행**(재실행해도 upsert로 같은 442행). 12-03은 12-02 대비 `UP 4 · DOWN 7 · NEW 221`(두 회차 모두 카드에 뜬 영상이 12편뿐이라 대부분 NEW).
+
+### 8.8 인증·보관함 구조
 
 - 로그인: Supabase Auth 이메일/비밀번호. 아이디를 `{id}@simhwa.local`로 변환해 쓴다(이메일·전화번호 수집 없음).
 - 회원가입: `allowed_members`의 톡방 닉네임과 대조 → `check_member_nickname(p_nick)` → 계정 생성 → `claim_member_nickname(p_nick)`로 1회 사용 처리.
@@ -841,7 +870,7 @@ PY
 ```
 [ ] 0. git pull --rebase origin main   (크롤러 봇 커밋과 충돌 방지)
 [ ] 1. data/dates.json 확인 → 오늘 날짜 파일 존재 여부
-[ ] 2. 후보 확보: 전 회차 cards + crawled_pool + 새 크롤(126시드)
+[ ] 2. 후보 확보: 전 회차 cards + crawled_pool + 새 크롤(132시드)
 [ ] 3. API 정밀 실측 (videos 50개 배치 · channels 50개 배치)
 [ ] 4. 필터: 30일 → 1만/2만 → 가입 1년 → 방송사 → 얼굴(프레임)
 [ ] 5. 국내:해외 50:50 배치 → 채널 1편 → 탭 우선순위 중복 제거
@@ -849,6 +878,7 @@ PY
 [ ] 7. JSON 생성: meta/cards/groups/new_groups/vph_groups/monster_groups/filters/dash/issues
 [ ] 8. json.load 검사 → 편수·비율·중복 자체 검사
 [ ] 9. Supabase daily_reports upsert → 재조회로 meta 확인
+[ ] 9b. python3 scripts/save_daily_rankings.py --date {날짜} → daily_rankings 적재(순위·전일 변동) 확인
 [ ] 10. git add data/{날짜}.json data/dates.json → commit → push
 [ ] 11. GitHub Pages 빌드 success 확인
 [ ] 12. 라이브 검증: 6탭 편수 · 중복 0 · 채널 중복 0 · 모바일 390px · 날짜 · 재생
@@ -1013,6 +1043,8 @@ PY
 | 12-03 | 크롤러 20 → **126시드** | 시드를 최대치로 확장하라는 지시 |
 | 12-03 | **API 메타데이터·설명란 DB 전량 저장** | 메타데이터 전량 저장·분석 활용 지시 |
 | 12-03 | `🃏 랭킹형` 탭 제거 → 6탭 복원 | 사용자가 내리라고 지시 |
+| 12-04 | `daily_rankings` 신설 + 12-02·12-03 백필 | "Db저장해" — 날짜별·탭별 순위 이력이 필요 |
+| 12-04 | **`괴담·공포·실화` 카테고리 추가(크롤러 132시드)** | "귀신이야기 무서운이야기 같은것도 카테고리 추가해죠 실화이야기 등" + "전설이야기 많잖아" |
 
 ---
 
@@ -1030,7 +1062,7 @@ PY
 10. `meta.total/long/short/ai/molim/non/na`를 다시 센다.
 11. 중복 제거·50:50·채널 1편을 확인한다.
 
-## 부록 B. 크롤러 126시드 (21분야 × 국내 3 + 해외 3)
+## 부록 B. 크롤러 132시드 (22분야 × 국내 3 + 해외 3)
 
 | 분야 | 국내 시드 | 해외 시드 |
 |---|---|---|
@@ -1055,6 +1087,7 @@ PY
 | 생활·살림 | 생활 꿀팁 살림 노하우 · 겨울 난방비 절약 꿀팁 · 청소 정리 초간단 방법 | clever home hacks cleaning · save electricity winter tips · minimalist organization hacks |
 | 동물 | 야생 동물 놀라운 순간 · 강아지 고양이 감동 실화 · 멸종위기 동물 다큐 | wild animal rescue story · rare nature wildlife documentary · smartest animal behavior |
 | 영화·드라마 해설 | 영화 결말포함 요약 · 애니메이션 1시간 몰아보기 · AI 드라마 단편 영화 | movie recap sci-fi explained · anime lore story explained · AI short film cinematic |
+| 괴담·공포·실화 | 무서운 이야기 실화 · 귀신 실화 괴담 · 전설 야담 도시전설 | scary true stories · creepy ghost stories · urban legends true stories |
 
 > 쇼츠는 별도 `sp=EgIYAQ` 시드 44개를 추가로 돌린다(2026-12-03 저녁 1,092편).
 
