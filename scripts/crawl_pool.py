@@ -18,28 +18,155 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POOL_FILE = os.path.join(REPO_ROOT, "data", "crawled_pool.json")
 
-# Domestic & Global seed queries across core faceless categories
+# Domestic & Global seed queries across all 21 faceless categories (50:50 KR:EN = 63:63 = 126 seeds)
 SEED_QUERIES = [
+    # 1. 해외 반응·국뽕 (KR 3 / EN 3)
     ("해외 반응·국뽕", "해외반응 한국"),
     ("해외 반응·국뽕", "일본반응 한국"),
+    ("해외 반응·국뽕", "외국인 반응 한국"),
     ("해외 반응·국뽕", "foreigner reaction Korea"),
-    ("해외 반응·국뽕", "why Korea"),
+    ("해외 반응·국뽕", "why Korea is"),
+    ("해외 반응·국뽕", "Korean culture reaction"),
+    # 2. 사연 (KR 3 / EN 3)
     ("사연", "사이다 사연 오디오북"),
-    ("사연", "해외감동사연"),
+    ("사연", "인생사연 감동사연"),
+    ("사연", "시댁 이혼 사연"),
+    ("사연", "reddit revenge story"),
+    ("사연", "entitled boss story"),
+    ("사연", "heartwarming family story"),
+    # 3. 경제 (KR 3 / EN 3)
     ("경제", "경제 위기 전망"),
+    ("경제", "일본 1인 사업 부자"),
+    ("경제", "부동산 금리 폭락"),
+    ("경제", "why economy collapsing"),
+    ("경제", "hidden billionaire business"),
+    ("경제", "financial crisis explained"),
+    # 4. 테크·AI·IT (KR 3 / EN 3)
     ("테크·AI·IT", "AI 충격 최신"),
+    ("테크·AI·IT", "AI 자동화 혁명"),
+    ("테크·AI·IT", "중국 신기술 IT"),
     ("테크·AI·IT", "AI simulation experiment"),
+    ("테크·AI·IT", "new AI technology breakthrough"),
+    ("테크·AI·IT", "future tech documentary"),
+    # 5. 과학·우주 (KR 3 / EN 3)
     ("과학·우주", "우주 미스터리 과학"),
+    ("과학·우주", "보이저 블랙홀 우주"),
+    ("과학·우주", "지구 멸망 과학 다큐"),
+    ("과학·우주", "space mystery documentary"),
+    ("과학·우주", "what alien life look like"),
+    ("과학·우주", "deep ocean science mystery"),
+    # 6. 역사 (KR 3 / EN 3)
     ("역사", "한국사 숨겨진 이야기"),
+    ("역사", "조선시대 미스터리 역사"),
+    ("역사", "세계사 충격 사건"),
+    ("역사", "forgotten history documentary"),
+    ("역사", "ancient mystery uncovered"),
+    ("역사", "untold WW2 story"),
+    # 7. 미스테리 (KR 3 / EN 3)
     ("미스테리", "미제사건 미스테리"),
-    ("범죄·법", "실제 사건 범죄"),
+    ("미스테리", "기묘한 이야기 실화"),
+    ("미스테리", "미스터리 수면용 몰아보기"),
+    ("미스테리", "unsolved disappearance mystery"),
+    ("미스테리", "creepy true mystery documentary"),
+    ("미스테리", "declassified CIA mystery"),
+    # 8. 범죄·법 (KR 3 / EN 3)
+    ("범죄·법", "실제 사건 범죄 다큐"),
+    ("범죄·법", "사이코패스 범죄 실화"),
+    ("범죄·법", "법원 판결 충격 실화"),
+    ("범죄·법", "true crime bodycam"),
+    ("범죄·법", "interrogation crime documentary"),
+    ("범죄·법", "cold case solved"),
+    # 9. 건강·의학 (KR 3 / EN 3)
     ("건강·의학", "건강 의학 의사 경고"),
-    ("운세", "사주 관상 운세"),
-    ("중드(중국드라마쇼츠)", "중국드라마 쇼츠 요약"),
+    ("건강·의학", "혈관 신장 건강 신호"),
+    ("건강·의학", "60세 이후 건강 습관"),
+    ("건강·의학", "doctor warns health signs"),
+    ("건강·의학", "what happens to your body"),
+    ("건강·의학", "hidden symptoms kidney heart"),
+    # 10. 다이어트·운동 (KR 3 / EN 3)
+    ("다이어트·운동", "다이어트 살빠지는 습관"),
+    ("다이어트·운동", "근육 손실 없이 감량"),
+    ("다이어트·운동", "뱃살 빼는 운동 원리"),
+    ("다이어트·운동", "lose weight without losing muscle"),
+    ("다이어트·운동", "fat loss science animation"),
+    ("다이어트·운동", "workout mistake explained"),
+    # 11. 자기계발·동기부여 (KR 3 / EN 3)
+    ("자기계발·동기부여", "인간관계 심리 대화습관"),
+    ("자기계발·동기부여", "부자 되는 습관 마인드"),
+    ("자기계발·동기부여", "자존감 심리학 조언"),
+    ("자기계발·동기부여", "psychology of quiet people"),
+    ("자기계발·동기부여", "dark psychology habits"),
+    ("자기계발·동기부여", "stoic philosophy life lessons"),
+    # 12. K-컬처·연예·스포츠 (KR 3 / EN 3)
+    ("K-컬처·연예·스포츠", "연예인 근황 사건"),
+    ("K-컬처·연예·스포츠", "한국시리즈 프로야구 분석"),
+    ("K-컬처·연예·스포츠", "아이돌 무대 비하인드"),
     ("K-컬처·연예·스포츠", "K-pop reaction foreigner"),
-    ("생활·살림", "생활 꿀팁 살림"),
+    ("K-컬처·연예·스포츠", "Korean drama ending explained"),
+    ("K-컬처·연예·스포츠", "football tactical breakdown"),
+    # 13. 여행 (KR 3 / EN 3)
+    ("여행", "국내 온천 노천탕 여행"),
+    ("여행", "가성비 해외여행 추천"),
+    ("여행", "겨울 여행지 베스트"),
     ("여행", "first time in Korea travel"),
+    ("여행", "hidden places in Japan"),
+    ("여행", "solo travel unexplored country"),
+    # 14. 기업·브랜드 (KR 3 / EN 3)
     ("기업·브랜드", "기업 망한 이유 브랜드"),
+    ("기업·브랜드", "삼성 애플 전략 비교"),
+    ("기업·브랜드", "재벌 기업 비하인드"),
+    ("기업·브랜드", "how company went bankrupt"),
+    ("기업·브랜드", "business rise and fall"),
+    ("기업·브랜드", "billion dollar brand story"),
+    # 15. 교육·공부법 (KR 3 / EN 3)
+    ("교육·공부법", "내신 공부법 노트필기"),
+    ("교육·공부법", "영어 공부법 독학"),
+    ("교육·공부법", "수능 상위권 비법"),
+    ("교육·공부법", "how to study effectively science"),
+    ("교육·공부법", "memory technique learn faster"),
+    ("교육·공부법", "math trick visual explained"),
+    # 16. 직장·커리어 (KR 3 / EN 3)
+    ("직장·커리어", "직장인 퇴사 사이다"),
+    ("직장·커리어", "면접 합격 연봉 협상"),
+    ("직장·커리어", "부업 1인 수익화"),
+    ("직장·커리어", "POV your boss firing"),
+    ("직장·커리어", "corporate layoff story"),
+    ("직장·커리어", "salary negotiation script"),
+    # 17. 중드(중국드라마쇼츠) (KR 3 / EN 3)
+    ("중드(중국드라마쇼츠)", "중국드라마 쇼츠 요약"),
+    ("중드(중국드라마쇼츠)", "회장님 정체 반전 드라마"),
+    ("중드(중국드라마쇼츠)", "시골 청년 명의 드라마"),
+    ("중드(중국드라마쇼츠)", "Chinese drama recap billionaire"),
+    ("중드(중국드라마쇼츠)", "CEO secret identity drama"),
+    ("중드(중국드라마쇼츠)", "short drama revenge recap"),
+    # 18. 운세 (KR 3 / EN 3)
+    ("운세", "사주 관상 대박 운세"),
+    ("운세", "띠별 운세 2026년"),
+    ("운세", "타로 소름돋는 운세"),
+    ("운세", "zodiac sign tarot reading"),
+    ("운세", "astrology December prediction"),
+    ("운세", "angel number destiny meaning"),
+    # 19. 생활·살림 (KR 3 / EN 3)
+    ("생활·살림", "생활 꿀팁 살림 노하우"),
+    ("생활·살림", "겨울 난방비 절약 꿀팁"),
+    ("생활·살림", "청소 정리 초간단 방법"),
+    ("생활·살림", "clever home hacks cleaning"),
+    ("생활·살림", "save electricity winter tips"),
+    ("생활·살림", "minimalist organization hacks"),
+    # 20. 동물 (KR 3 / EN 3)
+    ("동물", "야생 동물 놀라운 순간"),
+    ("동물", "강아지 고양이 감동 실화"),
+    ("동물", "멸종위기 동물 다큐"),
+    ("동물", "wild animal rescue story"),
+    ("동물", "rare nature wildlife documentary"),
+    ("동물", "smartest animal behavior"),
+    # 21. AI 영상·애니·영화해설 (KR 3 / EN 3)
+    ("영화·드라마 해설", "영화 결말포함 요약"),
+    ("영화·드라마 해설", "애니메이션 1시간 몰아보기"),
+    ("영화·드라마 해설", "AI 드라마 단편 영화"),
+    ("영화·드라마 해설", "movie recap sci-fi explained"),
+    ("영화·드라마 해설", "anime lore story explained"),
+    ("영화·드라마 해설", "AI short film cinematic"),
 ]
 
 # sp=EgQIAxAB -> This week (이번 주), sp=EgQIBBAB -> This month (이번 달)
@@ -143,7 +270,7 @@ def run():
             pass
 
     new_count = 0
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=10) as pool:
         futures = [pool.submit(crawl_search, cat, q) for cat, q in SEED_QUERIES]
         for fut in as_completed(futures):
             for it in fut.result():
@@ -153,12 +280,12 @@ def run():
                 it["crawled_at"] = now_iso
                 all_items[vid] = it
 
-    # Keep top 1,500 most recent/highest-view candidates
+    # Keep top 5,000 most recent/highest-view candidates
     sorted_items = sorted(
         all_items.values(),
         key=lambda x: (x.get("crawled_at", ""), x.get("views_est", 0)),
         reverse=True,
-    )[:1500]
+    )[:5000]
 
     os.makedirs(os.path.dirname(POOL_FILE), exist_ok=True)
     with open(POOL_FILE, "w", encoding="utf-8") as f:
@@ -190,7 +317,7 @@ def run():
                 "length_text": it.get("length_text", ""),
                 "crawled_at": it.get("crawled_at", now_iso),
             }
-            for it in sorted_items[:500]
+            for it in sorted_items[:2000]
             if it.get("vid")
         ]
         for i in range(0, len(rows), 200):
