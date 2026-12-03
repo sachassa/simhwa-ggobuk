@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>모바일 390px 검증</title>
+<style>
+body{margin:0;background:#1b1b1b;color:#ddd;font:12px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+#wrap{display:flex;gap:10px;padding:8px}
+figure{margin:0}
+figcaption{color:#9ad;font-size:11px;padding:2px 0}
+iframe{width:390px;height:844px;border:1px solid #444;background:#000;display:block}
+pre{margin:8px;white-space:pre-wrap;font-size:11px;color:#cfe}
+</style></head><body>
+<div id="wrap">
+  <figure><figcaption>390px · 탭 바</figcaption><iframe id="a"></iframe></figure>
+  <figure><figcaption>390px · 랭킹형 카드</figcaption><iframe id="b"></iframe></figure>
+</div>
+<pre id="report">measuring…</pre>
+<script>
+var URL_ = 'index.html?d=2026-12-03&mc=' + Date.now();
+function open(f, mode){
+  f.onload = function(){
+    var d = f.contentDocument, w = f.contentWindow;
+    var tries = 0;
+    (function go(){
+      var tb = d.getElementById('tb-ranking');
+      if (!tb || !d.querySelector('#ranking .gcard')) {
+        if (tries++ > 40) { document.getElementById('report').textContent = 'timeout'; return; }
+        return setTimeout(go, 300);
+      }
+      if (mode === 'cards') {
+        tb.click();
+        setTimeout(function(){
+          var g = d.querySelector('#ranking .grp');
+          if (g) w.scrollTo(0, g.getBoundingClientRect().top + w.scrollY - 8);
+          if (mode === 'cards') setTimeout(report, 900);
+        }, 1500);
+      }
+    })();
+  };
+  f.src = URL_ + '&m=' + mode;
+}
+function report(){
+  var f = document.getElementById('b'), d = f.contentDocument, w = f.contentWindow;
+  var tabs = Array.prototype.map.call(d.querySelectorAll('.tab'), function(t){
+    var b = t.querySelector('.tl b'), r = t.getBoundingClientRect();
+    return t.textContent.trim().split(' ')[0] + ':' + Math.round(r.width) + 'x' + Math.round(r.height) +
+      '@y' + Math.round(r.y) + (b.scrollWidth > b.clientWidth + 1 ? '!CUT' : '');
+  });
+  var grid = d.querySelector('#ranking .grp .grid');
+  var card = d.querySelector('#ranking .gcard');
+  var st = card && card.querySelector('.stats3');
+  var imgs = Array.prototype.slice.call(d.querySelectorAll('#ranking .gcard img'));
+  var lines = [];
+  lines.push('viewport=' + w.innerWidth + ' docScrollWidth=' + d.documentElement.scrollWidth +
+             ' bodyOverflowX=' + (d.documentElement.scrollWidth > w.innerWidth + 1));
+  lines.push('tabRows=' + (new Set(Array.prototype.map.call(d.querySelectorAll('.tab'), function(t){return Math.round(t.getBoundingClientRect().y);}))).size);
+  lines.push('tabs: ' + tabs.join(' | '));
+  lines.push('gridCols=' + (grid ? getComputedStyle(grid).gridTemplateColumns : '-'));
+  lines.push('cardW=' + (card ? Math.round(card.getBoundingClientRect().width) : '-') +
+             ' cards=' + d.querySelectorAll('#ranking .gcard').length);
+  lines.push('statsCols=' + (st ? getComputedStyle(st).gridTemplateColumns : '-') +
+             ' cells=' + (st ? Array.prototype.map.call(st.children, function(x){return Math.round(x.getBoundingClientRect().width);}).join(',') : '-') +
+             ' statOverflow=' + (st ? st.scrollWidth > st.clientWidth + 1 : '-'));
+  lines.push('imgs=' + imgs.length + ' broken=' + imgs.filter(function(i){return i.complete && i.naturalWidth === 0;}).length);
+  lines.push('firstCardTop=' + (card ? Math.round(card.getBoundingClientRect().top) : '-') +
+             ' cardH=' + (card ? Math.round(card.getBoundingClientRect().height) : '-'));
+  document.getElementById('report').textContent = lines.join('\n');
+}
+open(document.getElementById('a'), 'top');
+open(document.getElementById('b'), 'cards');
+</script>
+</body></html>
