@@ -1776,21 +1776,28 @@ function render(d){
   t2.innerHTML = d.issues.html.replace(/^<section[^>]*>/, '').replace(/<\/section>$/, '');
   (function dedupeTabs(){
     var seen = {};
+    var seenCh = {};
     function getVid(card){
       var a = card.querySelector('a.thumb[href*="youtu"], a[href*="youtu"]');
       if(!a) return '';
       var m = String(a.getAttribute('href')||'').match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
       return m ? m[1] : '';
     }
+    function getCh(card){
+      var b = card.querySelector('.chline b');
+      return b ? (b.textContent || '').trim().toLowerCase().replace(/\s+/g, '') : '';
+    }
     function cleanPane(paneEl, countElId){
       if(!paneEl) return 0;
       var kept = 0;
       paneEl.querySelectorAll('.gcard').forEach(function(card){
         var vid = getVid(card);
-        if(vid && seen[vid]){
+        var ch = getCh(card);
+        if((vid && seen[vid]) || (ch && seenCh[ch])){
           card.remove();
         } else {
           if(vid) seen[vid] = true;
+          if(ch) seenCh[ch] = true;
           kept++;
         }
       });
