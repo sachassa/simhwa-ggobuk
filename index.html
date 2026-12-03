@@ -1529,7 +1529,7 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 <img class="brandbanner" src="assets/simhwa-header-logo.png" alt="심화꼬북 TREND RADAR" height="54">
 <div class="top-actions">
 <button class="top-pill bm" id="topBmBtn" type="button" title="내 보관함">❤️ <span>보관함</span><span class="cnt" id="topBmCnt" hidden>0</span></button>
-<button class="top-pill auth" id="topAuthBtn" type="button" title="로그인 / 회원가입">🔑 <span id="topAuthTxt">로그인</span></button>
+<button class="top-pill auth" id="topAuthBtn" type="button" title="로그인 / 회원가입">👤 <span id="topAuthTxt">로그인</span></button>
 </div>
 </div>
 <div class="brandmeta"><div class="eyebrow"><span class="dot"></span><b id="ebrow">—</b></div></div>
@@ -3192,10 +3192,14 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     var tb = $('topAuthBtn'), tt = $('topAuthTxt');
     if(tb && tt){
       if(auth && auth.access_token){
-        tt.textContent = dispName();
+        tt.textContent = '';
+        tt.style.display = 'none';
+        tb.title = (dispName() || '로그인됨') + ' · 눌러서 로그아웃';
         tb.classList.add('logged');
       } else {
         tt.textContent = '로그인';
+        tt.style.display = '';
+        tb.title = '로그인 / 회원가입';
         tb.classList.remove('logged');
       }
     }
@@ -3212,7 +3216,14 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     var topBm = $('topBmBtn');
     if(topBm) topBm.addEventListener('click', function(){ showBm(); });
     var topAuth = $('topAuthBtn');
-    if(topAuth) topAuth.addEventListener('click', function(){ openAuth(auth ? 'account' : 'login'); });
+    if(topAuth) topAuth.addEventListener('click', function(){
+      if(auth && auth.access_token){
+        var who = dispName() ? (' (' + dispName() + ')') : '';
+        if(confirm('로그아웃하시겠습니까?' + who)) logout();
+      } else {
+        openAuth('login');
+      }
+    });
     var bmMenu = $('bmMenu');
     if(bmMenu) bmMenu.addEventListener('click', function(){ var m=$('hMenu'), bk=$('hMenuBk'), mb=$('menuBtn'); if(m) m.classList.add('show'); if(bk) bk.classList.add('show'); if(mb) mb.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; });
     var bmClose = $('bmClose'); if(bmClose) bmClose.addEventListener('click', function(){ hideBm(false); });
