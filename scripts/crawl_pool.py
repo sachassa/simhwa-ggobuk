@@ -61,6 +61,10 @@ SEED_QUERIES = [
     ("과학·우주", "space mystery documentary"),
     ("과학·우주", "what alien life look like"),
     ("과학·우주", "deep ocean science mystery"),
+    # 5-b. 과학·우주 시드 보강 (2026-12-04 — 신규 카테고리 후보였으나 기존 분야와 겹쳐 시드만 추가)
+    ("과학·우주", "신기한 과학 실험"),
+    ("과학·우주", "인체 비밀 애니메이션"),
+    ("과학·우주", "science simulation animation"),
     # 6. 역사 (KR 3 / EN 3)
     ("역사", "한국사 숨겨진 이야기"),
     ("역사", "조선시대 미스터리 역사"),
@@ -166,6 +170,7 @@ SEED_QUERIES = [
     ("동물", "wild animal rescue story"),
     ("동물", "rare nature wildlife documentary"),
     ("동물", "smartest animal behavior"),
+    ("동물", "야생동물 다큐 이야기"),
     # 21. AI 영상·애니·영화해설 (KR 3 / EN 3)
     ("영화·드라마 해설", "영화 결말포함 요약"),
     ("영화·드라마 해설", "애니메이션 1시간 몰아보기"),
@@ -187,6 +192,48 @@ SEED_QUERIES = [
     ("AI 리얼일상", "veo 3 ai vlog"),
     ("AI 리얼일상", "ai generated human shopping"),
     ("AI 리얼일상", "sora ai realistic daily life"),
+    # 24. AI 수익화·부업 (KR 3 / EN 3) — AI 에이전트·클로드코드·AI 자동화·AI 도구로 실제 돈 버는 방법과 수익화 사례
+    ("AI 수익화·부업", "AI 부업 돈버는법"),
+    ("AI 수익화·부업", "AI 자동화 수익화"),
+    ("AI 수익화·부업", "클로드 AI 활용 돈벌기"),
+    ("AI 수익화·부업", "make money with ai agents"),
+    ("AI 수익화·부업", "ai automation side hustle"),
+    ("AI 수익화·부업", "ai tools make money"),
+    # 25. 음식·레시피 (KR 3 / EN 3) — 요리 과정·편의점 꿀조합·길거리 음식 제작·음식 과학 (얼굴 없는 조리 과정·자막·나레이션 중심)
+    ("음식·레시피", "간단 요리 레시피"),
+    ("음식·레시피", "편의점 꿀조합 추천"),
+    ("음식·레시피", "길거리 음식 제작"),
+    ("음식·레시피", "easy cooking recipe shorts"),
+    ("음식·레시피", "street food compilation"),
+    ("음식·레시피", "food science facts"),
+    # 26. 자동차·모빌리티 (KR 3 / EN 3) — 신차 비교·전기차 이슈·폐차 복원·자동차 역사
+    ("자동차·모빌리티", "자동차 신차 비교"),
+    ("자동차·모빌리티", "전기차 배터리 이슈"),
+    ("자동차·모빌리티", "폐차 복원 과정"),
+    ("자동차·모빌리티", "car restoration timelapse"),
+    ("자동차·모빌리티", "electric vehicle comparison"),
+    ("자동차·모빌리티", "weird cars history"),
+    # 27. 인테리어·집꾸미기 (KR 3 / EN 3) — 자취방·원룸·리폼·수납·다이소 집꾸미기 (살림·청소·절약은 기존 `생활·살림` 담당)
+    ("인테리어·집꾸미기", "자취방 인테리어 꿀팁"),
+    ("인테리어·집꾸미기", "다이소 추천템 정리"),
+    ("인테리어·집꾸미기", "원룸 리폼 전후"),
+    ("인테리어·집꾸미기", "small apartment makeover"),
+    ("인테리어·집꾸미기", "tiny apartment tour makeover"),
+    ("인테리어·집꾸미기", "home organization tips"),
+    # 28. 반려동물 (KR 3 / EN 3) — 강아지·고양이 행동 심리·훈련·집사 노하우 (야생·자연 다큐는 기존 `동물` 담당)
+    ("반려동물", "강아지 행동 심리"),
+    ("반려동물", "고양이 집사 꿀팁"),
+    ("반려동물", "반려견 훈련 방법"),
+    ("반려동물", "dog behavior explained"),
+    ("반려동물", "cat psychology facts"),
+    ("반려동물", "puppy training tips"),
+    # 29. 게임·e스포츠 (KR 3 / EN 3) — 게임 스토리·설정 해설·e스포츠 경기 분석·신작 정보 (얼굴 없는 해설·자료 화면 중심)
+    ("게임·e스포츠", "게임 스토리 해설"),
+    ("게임·e스포츠", "e스포츠 경기 분석"),
+    ("게임·e스포츠", "게임 신작 정보"),
+    ("게임·e스포츠", "game lore explained"),
+    ("게임·e스포츠", "esports analysis breakdown"),
+    ("게임·e스포츠", "gaming iceberg explained"),
 ]
 
 # sp=EgQIAxAB -> This week (이번 주), sp=EgQIBBAB -> This month (이번 달)
