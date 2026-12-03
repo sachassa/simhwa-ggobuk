@@ -234,6 +234,41 @@ SEED_QUERIES = [
     ("게임·e스포츠", "game lore explained"),
     ("게임·e스포츠", "esports analysis breakdown"),
     ("게임·e스포츠", "gaming iceberg explained"),
+    # 30. 원예·식물 (KR 3 / EN 3) — 2026-12-04 신규. 식물 키우기·텃밭·가드닝 (손·화분·타임랩스만)
+    ("원예·식물", "식물 키우기 초보"),
+    ("원예·식물", "베란다 텃밭"),
+    ("원예·식물", "다육이 관리법"),
+    ("원예·식물", "plant care for beginners"),
+    ("원예·식물", "houseplant tour"),
+    ("원예·식물", "balcony vegetable garden"),
+    # 31. 낚시 (KR 3 / EN 3) — 2026-12-04 신규. 낚시 조과·채비·장비 (캠/수중 카메라·손만)
+    ("낚시", "바다 낚시 조과"),
+    ("낚시", "민물 낚시 채비"),
+    ("낚시", "낚시 초보 장비"),
+    ("낚시", "fishing for beginners"),
+    ("낚시", "kayak fishing catch"),
+    ("낚시", "shore fishing tips"),
+    # 32. 레고·미니어처 (KR 3 / EN 3) — 2026-12-04 신규. 레고 조립·디오라마·모형 제작 (손·타임랩스)
+    ("레고·미니어처", "레고 조립 과정"),
+    ("레고·미니어처", "미니어처 하우스 제작"),
+    ("레고·미니어처", "레고 디오라마"),
+    ("레고·미니어처", "lego build timelapse"),
+    ("레고·미니어처", "miniature diorama build"),
+    ("레고·미니어처", "lego city update"),
+    # 33. 책 요약·북튜버 (KR 3 / EN 3) — 2026-12-04 신규. 책 요약·독서 노트 (애니·자막·나레이션)
+    ("책 요약·북튜버", "책 요약 정리"),
+    ("책 요약·북튜버", "독서 노트 추천"),
+    ("책 요약·북튜버", "북튜버 리뷰"),
+    ("책 요약·북튜버", "book summary animation"),
+    ("책 요약·북튜버", "self help book summary"),
+    ("책 요약·북튜버", "classic novel explained"),
+    # 34. 지리·지도 (KR 3 / EN 3) — 2026-12-04 신규. 지도·국경·지형 이야기 (지도 애니·나레이션)
+    ("지리·지도", "지도로 보는 역사"),
+    ("지리·지도", "국경이 이상한 나라"),
+    ("지리·지도", "지리 상식 세계"),
+    ("지리·지도", "geography facts explained"),
+    ("지리·지도", "maps that changed history"),
+    ("지리·지도", "why borders look like this"),
 ]
 
 # sp=EgQIAxAB -> This week (이번 주), sp=EgQIBBAB -> This month (이번 달)
