@@ -1795,11 +1795,18 @@ function render(d){
         }
       });
       paneEl.querySelectorAll('.grp').forEach(function(grp){
-        var n = grp.querySelectorAll('.gcard').length;
+        var cs = grp.querySelectorAll('.gcard');
+        var n = cs.length, lg = 0, sh = 0, ai = 0;
+        cs.forEach(function(c){
+          if(c.getAttribute('data-form') === 'short') sh++; else lg++;
+          if(c.getAttribute('data-ai') === '1') ai++;
+        });
         if(n === 0) grp.remove();
         else {
           var gc = grp.querySelector('.gcnt');
           if(gc) gc.textContent = n + '편';
+          var gs = grp.querySelector('.gsub');
+          if(gs) gs.textContent = '롱폼 ' + lg + ' · 숏폼 ' + sh + ' · AI ' + ai;
         }
       });
       if(paneEl.id === 'dash'){
