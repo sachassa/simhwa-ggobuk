@@ -180,12 +180,13 @@ Supabase 접속 정보는 **`index.html` 안에 publishable 키로 인라인**�
 
 **추가 2개**: `테크·AI·IT`, `K-컬처·연예·스포츠`
 **세분화 7개**: `운세`, `중드(중국드라마쇼츠)`, `정치`, `경제`, `사연`, `역사`, `미스테리` — 기존 분야를 빼고 대체하는 것이 아니라 **더해서** 넣는다.
+**2026-12-04 추가**: `괴담·공포·실화`, `🤖 AI 리얼일상`, `💰 AI 수익화·부업`(AI 에이전트·클로드코드·AI 자동화·AI 도구로 실제 돈 버는 방법·수익화 사례, 본인 얼굴 없는 튜토리얼·화면녹화·인포그래픽만) + §3.2-b의 신규 5개.
 **원칙**: `국내 검증 없음`(국내 비교 0~1편) 소재도 **빼지 않고** 배지로만 구분해 포함한다.
 
-### 3.2 현재 실제 데이터에 쓰이는 23개 (2026-12-04 `data/2026-12-03.json`의 `meta.cats`·`filters.cats`)
+### 3.2 현재 실제 데이터에 쓰이는 25개 (2026-12-04 `data/2026-12-03.json`의 `meta.cats`·`filters.cats`)
 
 ```
-🤖 AI 리얼일상 · 해외 반응·국뽕 · K-컬처·연예·스포츠 · 정치 · 경제 · 테크·AI·IT · 과학·우주 · 역사 · 미스테리 ·
+💰 AI 수익화·부업 · 🤖 AI 리얼일상 · 해외 반응·국뽕 · K-컬처·연예·스포츠 · 정치 · 경제 · 테크·AI·IT · 과학·우주 · 역사 · 미스테리 ·
 사연 · 운세 · 중드(중국드라마쇼츠) · 범죄·법 · 생활·살림 · 건강·의학 · 다이어트·운동 ·
 자기계발·동기부여 · 교육·공부법 · 여행 · 동물 · 기업·브랜드 · 직장·커리어 · 괴담·공포·실화
 ```
@@ -253,11 +254,11 @@ Supabase 접속 정보는 **`index.html` 안에 publishable 키로 인라인**�
   - 이번 주: `EgQIAxAB`
   - 이번 달: `EgQIBBAB`
   - Shorts: `EgIYAQ`
-- 현재 크롤러는 **23개 분야 × 국내 3 + 해외 3 = 138시드**, 이번 주 필터, 병렬 10스레드로 검색 결과의 `ytInitialData`를 파싱한다(제목·채널·채널ID·조회수 텍스트·게시 경과·길이).
+- 현재 크롤러는 **29개 분야(2026-12-04 기준, `AI 수익화·부업` 포함) × 국내 3 + 해외 3 = 178시드**(일부 분야 시드 보강), 이번 주 필터, 병렬 10스레드로 검색 결과의 `ytInitialData`를 파싱한다(제목·채널·채널ID·조회수 텍스트·게시 경과·길이).
 - 저장: 로컬 `data/crawled_pool.json` 최대 5,000편(최신·조회수 순), Supabase `crawled_pool` 최대 2,000행 upsert(`on_conflict=vid`).
-- 실측(2026-12-03): 126+44(쇼츠) 시드로 1회 6.9초에 **신규 1,916편**, 시간당 약 950편 수집, API 0유닛. 2026-12-04에 `괴담·공포·실화`·`AI 리얼일상` 12시드를 더해 **138+44**가 됐다.
+- 실측(2026-12-03): 126+44(쇼츠) 시드로 1회 6.9초에 **신규 1,916편**, 시간당 약 950편 수집, API 0유닛. 2026-12-04에 `괴담·공포·실화`·`AI 리얼일상`·`AI 수익화·부업` 등과 신규 5분야 시드를 더해 **178+44**가 됐다.
 
-**138시드 전체 표는 부록 B** 참고.
+**시드 전체 표는 부록 B** 참고.
 
 ### 4.2 2단계: 터진 영상의 태그·해시태그 재검색 루프
 
@@ -313,7 +314,7 @@ Supabase 접속 정보는 **`index.html` 안에 publishable 키로 인라인**�
 
 회차 동작
 1. `config/youtube_api_keys.json`·`config/supabase.json` 로드 (경로: 저장소 밖 `config/`, 스크립트는 `REPO_ROOT/../../config`로 찾는다)
-2. `crawl_pool.SEED_QUERIES`(23분야 × 국내 3 + 해외 3 = 138시드)에서 **국내 절반 + 해외 절반**을 커서(`data/.api_cursor.json`)로 돌려 가며 `search.list`
+2. `crawl_pool.SEED_QUERIES`(29분야 × 국내 3 + 해외 3 = 178시드)에서 **국내 절반 + 해외 절반**을 커서(`data/.api_cursor.json`)로 돌려 가며 `search.list`
    - 최근 30일 `publishedAfter`, `maxResults=50`, `order`는 `viewCount`/`relevance` 교차
 3. `data/crawled_pool.json` 최신 후보 중 **아직 `videos`에 없는 것**부터 최대 200편 + 2에서 발굴한 영상을 `videos.list`(50개 묶음 1유닛) / `channels.list`(50개 묶음 1유닛)로 일괄 실측
 4. **가입일 1년 이내 + 방송사·언론사 키워드 제외**인 것만 `videos` / `channels` / `crawled_pool`에 적재. `videos.card_json`에 `videos.list`·`channels.list` **응답 원본 전량**(description·tags·categoryId·topicDetails·duration·statistics)을 넣는다
@@ -358,6 +359,8 @@ Supabase 접속 정보는 **`index.html` 안에 publishable 키로 인라인**�
 1. `https://www.youtube.com/watch?v={vid}` 페이지에서 `movie_player.getPlayerResponse()`의 `playerStoryboardSpecRenderer.spec`을 읽는다.
 2. 유튜브가 본편에서 추출해 둔 **프레임 시트**(스크럽 프리뷰)를 내려받아, 라벨·번호를 붙인 모음 이미지로 재구성한다.
 3. 롱폼은 5초 간격, 쇼츠는 1초 간격 중 **10~26컷**을 판독한다. 초당 1장 수준이라 사실상 전 구간을 훑는다.
+
+> ⚠ **2026-12-04 실측: 방법 A가 막혔다.** 비로그인 `watch`·`m`·`embed` 페이지 어디에도 `playerStoryboardSpecRenderer`가 없고(`storyboard3_L*.jpg`는 sigh 없이 403), Innertube `player`는 WEB·MWEB·ANDROID_VR 모두 `LOGIN_REQUIRED`, `yt-dlp`는 `Sign in to confirm you're not a bot`으로 차단된다. 이날부터 **방법 B(4컷: `maxresdefault` + `maxres1/2/3` = 포스터·25%·50%·75%)** 로 판독하고 `card_json.analysis.frame_check.method="4frame"`으로 남긴다. 4컷 사이로 스치는 얼굴은 놓칠 수 있으니, 인물이 의심되는 영상은 제목·설명·댓글까지 함께 보고 **의심되면 탈락**시킨다.
 
 **방법 B — 자동 프레임 4장 (A가 막힐 때)**
 
@@ -1222,6 +1225,7 @@ PY
 | 12-04 | `daily_rankings` 신설 + 12-02·12-03 백필 | "Db저장해" — 날짜별·탭별 순위 이력이 필요 |
 | 12-04 | **`🤖 AI 리얼일상` 카테고리 추가(크롤러 138시드)** — AI 생성 가상 인물의 쇼핑·요리·일상 브이로그·상황극. 30일·1만/2만·가입 1년·채널 1편·기존 탭 중복 0 조건으로 16편(국내 8:해외 8) 수록 | "그것도 넣어줘 ai로 만든 사람이 쇼핑도 하고 실제처럼 그런 영상 많던데" |
 | 12-04 | **`괴담·공포·실화` 카테고리 추가(크롤러 138시드)** | "귀신이야기 무서운이야기 같은것도 카테고리 추가해죠 실화이야기 등" + "전설이야기 많잖아" |
+| 12-04 | **`💰 AI 수익화·부업` 카테고리 추가(크롤러 144시드) + 16편(국내 8:해외 8) 수록** — AI 에이전트·클로드코드·AI 자동화·AI 도구로 돈 버는 방법·수익화 사례. 프레임 판독은 **4컷(maxres+25·50·75%)** 으로 대체 | "그리고 너처럼 피클이나 기타 ai활용해서 돈버는방법 … 그것도 카테고리 추가해" |
 | 12-04 | **API 사전 수집 `scripts/api_precollect.py` 도입** — 2시간마다 국내:해외 50:50 로테이션 `search.list` 최대 12회 + 미검증 후보 실측, 하루 14,400유닛 상한 | "수집이 너무 느려" / "api 거의 안쓰더라 미리 api 써서 찾는것도 넣어" |
 | 12-04 | **`search.list`는 키당 100회/일 버킷으로 별도 관리** — 429를 만나면 그 키의 search만 중단하고 실측은 계속 | 2026-12-04 00:14 실행에서 두 키 모두 429 `'Search Queries'` 실측 |
 | 12-04 | **`videos.card_json` 분석 완료 마킹(`analyzed_at`·`pass_status`·`reject_reason`·`analyzed_by`) 도입** | "지금 바로 한번 하고 2시간마다 하고" — Pickle 2시간 작업과 Claude Code의 중복 분석 방지 |
@@ -1243,7 +1247,7 @@ PY
 10. `meta.total/long/short/ai/molim/non/na`를 다시 센다.
 11. 중복 제거·50:50·채널 1편을 확인한다.
 
-## 부록 B. 크롤러 138시드 (23분야 × 국내 3 + 해외 3)
+## 부록 B. 크롤러 시드 (2026-12-04 기준 29분야 178시드 · 국내 3 + 해외 3)
 
 | 분야 | 국내 시드 | 해외 시드 |
 |---|---|---|
@@ -1270,7 +1274,9 @@ PY
 | 영화·드라마 해설 | 영화 결말포함 요약 · 애니메이션 1시간 몰아보기 · AI 드라마 단편 영화 | movie recap sci-fi explained · anime lore story explained · AI short film cinematic |
 | 괴담·공포·실화 | 무서운 이야기 실화 · 귀신 실화 괴담 · 전설 야담 도시전설 | scary true stories · creepy ghost stories · urban legends true stories |
 | AI 리얼일상 | AI 브이로그 일상 · AI 사람 쇼핑 영상 · AI 생성 리얼 영상 | veo 3 ai vlog · ai generated human shopping · sora ai realistic daily life |
+| AI 수익화·부업 | AI 부업 돈버는법 · AI 자동화 수익화 · 클로드 AI 활용 돈벌기 | make money with ai agents · ai automation side hustle · ai tools make money |
 
+> 신규 5분야(`🍳 음식·레시피`·`🚗 자동차·모빌리티`·`🏠 인테리어·집꾸미기`·`🐾 반려동물`·`🎮 게임·e스포츠`) 시드는 §3.2-b 참고.
 > 쇼츠는 별도 `sp=EgIYAQ` 시드 44개를 추가로 돌린다(2026-12-03 저녁 1,092편).
 
 ## 부록 C. 중복 제거 알고리즘
