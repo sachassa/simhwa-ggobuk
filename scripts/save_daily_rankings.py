@@ -67,9 +67,17 @@ def sb_request(url, key, path, method="GET", body=None, prefer=None, timeout=60)
         headers["Prefer"] = prefer
     data = json.dumps(body, ensure_ascii=False).encode() if body is not None else None
     req = urllib.request.Request(url + path, data=data, method=method, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        raw = r.read().decode() or "null"
-        return r.status, json.loads(raw) if raw.strip().startswith(("[", "{")) else raw
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read().decode() or "null"
+            return r.status, json.loads(raw) if raw.strip().startswith(("[", "{")) else raw
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")[:400]
+        if e.code in (401, 403):
+            raise SystemExit(
+                f"{TABLE} 접근 권한이 없다({e.code}). Supabase SQL Editor에서 아래를 1회 실행한다.\n"
+                f"  grant all on public.{TABLE} to service_role;\n  (원본: scripts/sql/create_daily_rankings.sql)\n{body}")
+        raise
 
 
 def q(value):
