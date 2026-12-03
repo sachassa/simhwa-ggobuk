@@ -15,6 +15,12 @@ import urllib.request
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+try:  # 실행 완료 시각(sync_status 하트비트) — 실패해도 크롤링은 계속한다
+    from db_heartbeat import beat
+except Exception:  # pragma: no cover
+    def beat(*args, **kwargs):
+        return False
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POOL_FILE = os.path.join(REPO_ROOT, "data", "crawled_pool.json")
 
@@ -174,6 +180,13 @@ SEED_QUERIES = [
     ("괴담·공포·실화", "scary true stories"),
     ("괴담·공포·실화", "creepy ghost stories"),
     ("괴담·공포·실화", "urban legends true stories"),
+    # 23. AI 리얼일상 (KR 3 / EN 3) — AI가 만든 가상 인물이 실제 사람처럼 쇼핑·요리·산책·인터뷰·일상 브이로그·상황극을 하는 영상
+    ("AI 리얼일상", "AI 브이로그 일상"),
+    ("AI 리얼일상", "AI 사람 쇼핑 영상"),
+    ("AI 리얼일상", "AI 생성 리얼 영상"),
+    ("AI 리얼일상", "veo 3 ai vlog"),
+    ("AI 리얼일상", "ai generated human shopping"),
+    ("AI 리얼일상", "sora ai realistic daily life"),
 ]
 
 # sp=EgQIAxAB -> This week (이번 주), sp=EgQIBBAB -> This month (이번 달)
@@ -346,6 +359,8 @@ def run():
                 print("Supabase pool push error:", e)
 
     print(f"Pool crawl complete: {len(sorted_items)} total (+{new_count} new) at {now_iso} (Quota used: 0)")
+    beat("crawl_pool", detail={"total": len(sorted_items), "new": new_count,
+                               "db_written": bool(sb_url and sb_key and sorted_items)})
 
 
 if __name__ == "__main__":
