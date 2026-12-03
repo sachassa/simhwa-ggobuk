@@ -280,8 +280,57 @@ SEED_QUERIES = [
     ("지리·지도", "why borders look like this"),
 ]
 
-# sp=EgQIAxAB -> This week (이번 주), sp=EgQIBBAB -> This month (이번 달)
+# sp=EgQIAxAB -> This week (이번 주), sp=EgQIBBAB -> This month (이번 달), sp=EgIYAQ -> Shorts
 SP_THIS_WEEK = "EgQIAxAB"
+SP_SHORTS = "EgIYAQ"
+
+# 쇼츠 전용 시드(2026-12-04 추가) — 분야별 국내/해외 #shorts. 매 크롤 회차 함께 돌려
+# 쇼츠 후보를 계속 쌓는다(API 0유닛). 90초 이하 영상만 수집·수록 대상.
+SHORTS_SEEDS = [
+    ("해외 반응·국뽕", "외국인 한국 반응 #shorts"), ("해외 반응·국뽕", "foreigner reacts Korea #shorts"),
+    ("사연", "사연 쇼츠"), ("사연", "reddit story #shorts"),
+    ("경제", "경제 상식 #shorts"), ("경제", "economy explained #shorts"),
+    ("테크·AI·IT", "AI 신기술 #shorts"), ("테크·AI·IT", "AI tech #shorts"),
+    ("과학·우주", "우주 상식 #shorts"), ("과학·우주", "space facts #shorts"),
+    ("역사", "역사 상식 #shorts"), ("역사", "history facts #shorts"),
+    ("미스테리", "미스테리 #shorts"), ("미스테리", "unsolved mystery #shorts"),
+    ("범죄·법", "실화 범죄 #shorts"), ("범죄·법", "true crime #shorts"),
+    ("건강·의학", "건강 상식 #shorts"), ("건강·의학", "health facts #shorts"),
+    ("다이어트·운동", "다이어트 운동 #shorts"), ("다이어트·운동", "fat loss #shorts"),
+    ("자기계발·동기부여", "자기계발 #shorts"), ("자기계발·동기부여", "psychology facts #shorts"),
+    ("K-컬처·연예·스포츠", "K팝 무대 #shorts"), ("K-컬처·연예·스포츠", "kpop #shorts"),
+    ("여행", "여행지 추천 #shorts"), ("여행", "travel #shorts"),
+    ("기업·브랜드", "브랜드 몰락 #shorts"), ("기업·브랜드", "brand history #shorts"),
+    ("교육·공부법", "공부법 #shorts"), ("교육·공부법", "study tips #shorts"),
+    ("직장·커리어", "직장인 #shorts"), ("직장·커리어", "career tips #shorts"),
+    ("중드(중국드라마쇼츠)", "중국드라마 #shorts"), ("중드(중국드라마쇼츠)", "cdrama recap #shorts"),
+    ("운세", "운세 #shorts"), ("운세", "tarot reading #shorts"),
+    ("생활·살림", "살림 꿀팁 #shorts"), ("생활·살림", "home hacks #shorts"),
+    ("동물", "동물 #shorts"), ("동물", "wildlife #shorts"),
+    ("영화·드라마 해설", "영화 해설 #shorts"), ("영화·드라마 해설", "movie recap #shorts"),
+    ("괴담·공포·실화", "무서운 이야기 #shorts"), ("괴담·공포·실화", "scary story #shorts"),
+    ("AI 리얼일상", "AI 브이로그 #shorts"), ("AI 리얼일상", "ai generated #shorts"),
+    ("AI 수익화·부업", "AI 부업 #shorts"), ("AI 수익화·부업", "make money ai #shorts"),
+    ("음식·레시피", "간단 요리 #shorts"), ("음식·레시피", "easy recipe #shorts"),
+    ("자동차·모빌리티", "자동차 #shorts"), ("자동차·모빌리티", "car restoration #shorts"),
+    ("인테리어·집꾸미기", "원룸 리폼 #shorts"), ("인테리어·집꾸미기", "home decor #shorts"),
+    ("반려동물", "강아지 훈련 #shorts"), ("반려동물", "cat facts #shorts"),
+    ("게임·e스포츠", "게임 상식 #shorts"), ("게임·e스포츠", "gaming facts #shorts"),
+    ("원예·식물", "식물 키우기 #shorts"), ("원예·식물", "plant care #shorts"),
+    ("낚시", "낚시 #shorts"), ("낚시", "fishing #shorts"),
+    ("레고·미니어처", "레고 #shorts"), ("레고·미니어처", "miniature #shorts"),
+    ("책 요약·북튜버", "책 요약 #shorts"), ("책 요약·북튜버", "book summary #shorts"),
+    ("지리·지도", "지리 상식 #shorts"), ("지리·지도", "geography #shorts"),
+    ("심리·인간관계", "심리 #shorts"), ("심리·인간관계", "psychology #shorts"),
+    ("정치", "정치 이슈 #shorts"), ("정치", "politics #shorts"),
+    ("육아·가족", "육아 꿀팁 #shorts"), ("육아·가족", "parenting tips #shorts"),
+    ("연애·결혼", "연애 심리 #shorts"), ("연애·결혼", "dating tips #shorts"),
+    ("창업·사업", "창업 #shorts"), ("창업·사업", "startup #shorts"),
+    ("철학·인문", "철학 #shorts"), ("철학·인문", "philosophy #shorts"),
+    ("종교·영성", "불교 #shorts"), ("종교·영성", "bible #shorts"),
+    ("명상·힐링", "명상 #shorts"), ("명상·힐링", "meditation #shorts"),
+    ("유튜브·크리에이터", "유튜브 수익 #shorts"), ("유튜브·크리에이터", "youtube growth #shorts"),
+]
 
 
 def parse_view_count(text):
@@ -297,9 +346,9 @@ def parse_view_count(text):
     return int(num * mult)
 
 
-def crawl_search(cat, query):
+def crawl_search(cat, query, sp=SP_THIS_WEEK):
     encoded = urllib.parse.quote(query)
-    url = f"https://www.youtube.com/results?search_query={encoded}&sp={SP_THIS_WEEK}"
+    url = f"https://www.youtube.com/results?search_query={encoded}&sp={sp}"
     req = urllib.request.Request(
         url,
         headers={
@@ -324,6 +373,36 @@ def crawl_search(cat, query):
         )
         for sec in sections:
             for item in sec.get("itemSectionRenderer", {}).get("contents", []):
+                # 쇼츠 필터(sp=EgIYAQ) 결과는 shortsLockupViewModel 선반으로 온다
+                shelf = item.get("gridShelfViewModel") or item.get("reelShelfRenderer")
+                if shelf:
+                    for sh in shelf.get("contents", []) or shelf.get("items", []):
+                        sv = sh.get("shortsLockupViewModel")
+                        if not sv:
+                            continue
+                        svid = (sv.get("onTap", {}).get("innertubeCommand", {})
+                                .get("reelWatchEndpoint", {}).get("videoId")) or \
+                               (sv.get("entityId", "") or "").replace("shorts-shelf-item-", "")
+                        acc = sv.get("accessibilityText", "")
+                        if not svid:
+                            continue
+                        vtext = ""
+                        mview = re.search(r"조회수\s*([\d.,]+)\s*(억|만|천)?회", acc) or \
+                                re.search(r"([\d.,]+)\s*([KMB])?\s*views?", acc, re.IGNORECASE)
+                        if mview:
+                            vtext = mview.group(0)
+                        stitle = acc.split(", 조회수")[0].split(", ")[0].strip()
+                        pub = ""
+                        for cand in acc.split(", "):
+                            if any(k in cand for k in ("전", "ago", "hour", "day", "week", "month")):
+                                pub = cand.replace(" - Shorts 동영상 재생", "").strip()
+                                break
+                        items.append({
+                            "vid": svid, "cat": cat, "query": query, "title": stitle,
+                            "channel_name": "", "channel_id": "",
+                            "view_text": vtext, "views_est": parse_view_count(vtext),
+                            "published_text": pub, "length_text": "", "kind": "shorts",
+                        })
                 vr = item.get("videoRenderer")
                 if not vr:
                     continue
@@ -383,6 +462,8 @@ def run():
     new_count = 0
     with ThreadPoolExecutor(max_workers=10) as pool:
         futures = [pool.submit(crawl_search, cat, q) for cat, q in SEED_QUERIES]
+        if os.environ.get("CRAWL_SHORTS", "1") != "0":
+            futures += [pool.submit(crawl_search, cat, q, SP_SHORTS) for cat, q in SHORTS_SEEDS]
         for fut in as_completed(futures):
             for it in fut.result():
                 vid = it["vid"]
