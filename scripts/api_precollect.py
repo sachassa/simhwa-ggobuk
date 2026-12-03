@@ -44,6 +44,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+try:  # 실행 완료 시각(sync_status 하트비트) — 실패해도 수집은 계속한다
+    from db_heartbeat import beat
+except Exception:  # pragma: no cover
+    def beat(*args, **kwargs):
+        return False
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG_DIR = os.path.abspath(os.path.join(REPO_ROOT, "..", "..", "config"))
 KEYS_FILE = os.path.join(CONFIG_DIR, "youtube_api_keys.json")
@@ -56,7 +62,7 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 
 # ---- 쿼터 배분 ----------------------------------------------------------
 DAILY_PRECOLLECT_BUDGET = 14_400   # 2시간 사전 수집 몫 (나머지 ~5,600은 통합 보고)
-MAX_SEARCH_CALLS_PER_RUN = 12      # 회당 search.list 상한 (1,200유닛)
+MAX_SEARCH_CALLS_PER_RUN = 8       # 회당 search.list 상한 (800유닛, 하루 96회 — 보고용 104회 여유)
 SEARCH_COST = 100
 # search.list는 프로젝트(키)당 별도 'Search Queries per day' 버킷이 있다.
 # 2026-12-04 실측: 버킷이 차면 HTTP 429 rateLimitExceeded + "Quota exceeded for quota metric 'Search Queries'"가 온다.
@@ -635,6 +641,18 @@ def main():
         "table_rows_after": counts_after,
         "dry_run": bool(args.dry_run),
     }, ensure_ascii=False, indent=2))
+
+    if not args.dry_run:
+        beat("api_precollect", detail={
+            "searches": search_calls,
+            "units": client.units,
+            "discovered": len(discovered),
+            "videos": len(video_rows),
+            "channels": len(channel_rows),
+            "inserted": inserted,
+            "searches_total_today": cursor.get("searches_today", 0),
+            "units_today": cursor.get("units_today", 0),
+        })
     return 0
 
 
