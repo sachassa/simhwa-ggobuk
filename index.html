@@ -2724,16 +2724,28 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
           st3.classList.add('s4');
         }
       }
+      card.querySelectorAll('.bgs .bg.gray').forEach(function(bg){
+        if(/^개설\s/.test(bg.textContent.trim())) bg.remove();
+      });
       var subsEl = card.querySelector('.chline .subs');
       if(subsEl && !subsEl.querySelector('.ch-joined')){
         var vidJ = card.getAttribute('data-vid') || vidOf(card);
         var baseJ = vidJ ? cardMap[vidJ] : null;
         var jd = card.getAttribute('data-joined') || (baseJ && baseJ.joined) || '';
+        var up = card.getAttribute('data-date') || (baseJ && baseJ.date) || '';
+        var parts = [];
         if(jd){
           var jfmt = jd.replace(/^20(\d{2})-(\d{2})-(\d{2}).*/, '$1.$2.$3').replace(/^(\d{4})-(\d{2})-(\d{2}).*/, '$1.$2.$3');
+          parts.push('가입 ' + jfmt);
+        }
+        if(up){
+          var ufmt = up.replace(/^20(\d{2})-(\d{2})-(\d{2}).*/, '$1.$2.$3').replace(/^(\d{4})-(\d{2})-(\d{2}).*/, '$1.$2.$3');
+          parts.push('업로드 ' + ufmt);
+        }
+        if(parts.length){
           var jsp = document.createElement('span');
           jsp.className = 'ch-joined';
-          jsp.textContent = ' · 가입 ' + jfmt;
+          jsp.textContent = ' · ' + parts.join(' · ');
           subsEl.appendChild(jsp);
         }
       }
