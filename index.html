@@ -712,6 +712,10 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 #dateCal{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0;color-scheme:dark}
 .date-msg{font-size:11.5px;color:#ffb4b4;width:100%;margin-top:-4px;display:none}
 .date-msg.show{display:block}
+.syncpill{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:#9fe9c1;
+  background:rgba(62,224,139,.1);border:1px solid rgba(62,224,139,.26);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.syncpill[hidden]{display:none}
+@media (max-width:520px){.syncpill{margin-left:0;font-size:10px;padding:2px 7px}}
 .loadwrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(7,8,10,.92);z-index:1200;
   color:#cfe9d9;font-size:13px;font-weight:700;letter-spacing:.02em;flex-direction:column;gap:12px}
 .loadwrap img{width:56px;height:56px;border-radius:50%;animation:pulse 1.1s ease-in-out infinite}
@@ -1593,6 +1597,7 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 <button class="calbtn flat" id="calBtn" type="button" title="달력에서 날짜 선택" aria-label="달력에서 날짜 선택"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></button>
 <button class="stogbtn flat" id="stogBtn" type="button" title="통합 검색 열기/닫기" aria-label="통합 검색"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
 <span class="mini" id="dcount"></span>
+<span class="syncpill" id="syncPill" hidden></span>
 <div class="date-msg" id="dmsg"></div>
 </div>
 <div class="chips" id="chips"></div>
@@ -2354,6 +2359,36 @@ document.addEventListener('keydown', function(e){
 
 var SB_URL = 'https://agczesagavcymeojfbtg.supabase.co';
 var SB_KEY = 'sb_publishable_wlz21HvCOFEIaL7BdxVJmg_mkoOQ51N';
+
+/* 🔄 DB 갱신 시각 — 파이썬 스크립트가 sync_status 에 남긴 마지막 실행 시각(KST) */
+function kstStamp(iso){
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return '';
+  var k = new Date(d.getTime() + 9 * 3600 * 1000);
+  function p2(n){ return (n < 10 ? '0' : '') + n; }
+  return p2(k.getUTCMonth() + 1) + '.' + p2(k.getUTCDate()) + ' ' + p2(k.getUTCHours()) + ':' + p2(k.getUTCMinutes());
+}
+function loadSyncPill(){
+  var el = document.getElementById('syncPill');
+  if(!el) return;
+  fetch(SB_URL + '/rest/v1/sync_status?select=id,last_updated_at&order=last_updated_at.desc&limit=20', {
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY },
+    cache: 'no-store'
+  }).then(function(r){
+    if(!r.ok) throw new Error('SB ' + r.status);
+    return r.json();
+  }).then(function(rows){
+    if(!rows || !rows.length) return;
+    var st = kstStamp(rows[0].last_updated_at);
+    if(!st) return;
+    el.textContent = '🔄 DB 갱신 ' + st;
+    el.title = '파이썬 DB 갱신 시각 (' + st + ' KST) · 최근: ' + rows.map(function(x){ return x.id; }).join(' / ');
+    el.hidden = false;
+  }).catch(function(){});
+}
+loadSyncPill();
+setInterval(loadSyncPill, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) loadSyncPill(); });
 
 function loadDate(date){
   var lw = document.getElementById('loadwrap'); lw.classList.remove('hide');

@@ -13,6 +13,12 @@ import urllib.request
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+try:  # 실행 완료 시각(sync_status 하트비트) — 실패해도 추적은 계속한다
+    from db_heartbeat import beat
+except Exception:  # pragma: no cover
+    def beat(*args, **kwargs):
+        return False
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATES_FILE = os.path.join(REPO_ROOT, "data", "dates.json")
 TRACK_FILE = os.path.join(REPO_ROOT, "data", "crawl_tracking_history.json")
@@ -167,6 +173,7 @@ def run():
     vids = get_candidates(history, now_ts)
     if not vids:
         print("No active candidates found to track.")
+        beat("track_72h", detail={"tracked": 0, "candidates": 0})
         return
 
     success_count = 0
@@ -198,6 +205,7 @@ def run():
     print(
         f"72h crawl tracking: {success_count}/{len(vids)} updated at {now_iso} (Quota used: 0)"
     )
+    beat("track_72h", detail={"tracked": success_count, "candidates": len(vids)})
 
 
 if __name__ == "__main__":

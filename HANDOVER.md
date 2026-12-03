@@ -127,6 +127,7 @@ simhwa-ggobuk/
 │   ├─ api_precollect.py       2시간마다 search.list 발굴 + videos/channels 실측 → Supabase
 │   ├─ track_72h.py            72시간 추적 + VPH 꺾임 자동 제외
 │   ├─ save_daily_rankings.py  회차 JSON → Supabase daily_rankings (날짜별·탭별 순위 + 전일 순위 변동)
+│   ├─ db_heartbeat.py         스크립트 완료 시각을 Supabase sync_status 에 기록(화면 상단 `🔄 DB 갱신`)
 │   └─ sql/create_daily_rankings.sql   daily_rankings 생성 DDL(1회 실행용)
 └─ .github/workflows/crawl-24h.yml
 ```
@@ -135,6 +136,7 @@ simhwa-ggobuk/
 
 ### 2.4 프론트엔드 로딩 순서 (중요)
 
+0. `fetch(SB_URL + '/rest/v1/sync_status?select=id,last_updated_at&order=last_updated_at.desc&limit=20')` — publishable 키. 받은 최신 시각을 KST로 바꿔 상단 날짜줄 오른쪽 `🔄 DB 갱신 MM.DD HH:MM` 배지에 채운다(§8.6). 5분마다·탭 복귀 시 재조회하며, 실패하면 배지는 숨김으로 남는다.
 1. `fetch(SB_URL + '/rest/v1/daily_reports?report_date=eq.{date}&select=payload')` — publishable 키, `cache:'no-store'`.
 2. 실패하거나 payload가 비면 `fetch('data/{date}.json')` **폴백**.
 3. `dates.json`도 Supabase `daily_reports?select=report_date,label,total_count&order=report_date.desc`를 먼저 시도하고, 실패 시 `data/dates.json`.
@@ -734,7 +736,7 @@ SBS 뉴스 · KBS · MBC · JTBC · YTN · 연합뉴스 · 서울경제TV · KTV
 
 ## 8. DB 스키마 & 데이터 적재
 
-Supabase 프로젝트 테이블 8개(2026-12-04 OpenAPI 실측, `daily_rankings` 추가). 컬럼은 **실제 타입 그대로**다.
+Supabase 프로젝트 테이블 9개(2026-12-04 OpenAPI 실측, `daily_rankings`·`sync_status` 추가). 컬럼은 **실제 타입 그대로**다.
 
 ### 8.1 테이블
 
@@ -781,6 +783,14 @@ bookmarks(
 
 -- 톡방 회원 명단(가입 닉네임 1회 사용)
 allowed_members(nickname text, claimed_by uuid, claimed_at timestamptz)
+
+-- 파이썬 DB 갱신 시각(하트비트) — 화면 상단 🔄 배지용 (2026-12-04 추가)
+sync_status(
+  id text,                   -- PK = 스크립트명 (crawl_pool / track_72h / api_precollect / save_daily_rankings …)
+  source text,               -- 같은 값(사람이 읽는 출처명)
+  last_updated_at timestamptz,  -- 마지막 실행 완료 시각(UTC 저장, 화면에서 KST 변환)
+  detail jsonb               -- {"status":"ok","at_kst":"…","rows":260, …} 회차 상세
+)
 ```
 
 ### 8.2 `daily_reports.payload` 구조 (필수 키)
@@ -872,6 +882,38 @@ PY
     -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY"
   ```
 - 화면은 Supabase를 먼저 읽으므로 **JSON만 고치고 Supabase를 안 고치면 사용자에게는 옛 데이터가 보인다.** 반드시 둘 다 갱신한다.
+- payload upsert 를 마쳤으면 상단 `🔄 DB 갱신` 시각도 남긴다(§8.6):
+  ```bash
+  python3 scripts/db_heartbeat.py daily_reports --detail '{"date":"2026-12-03"}'
+  ```
+
+### 8.6 `sync_status` — 파이썬 DB 갱신 시각 하트비트 (2026-12-04 구축)
+
+화면 상단 날짜줄 오른쪽 `🔄 DB 갱신 MM.DD HH:MM` 배지의 원본이다. 각 스크립트가 **실행을 마칠 때** 자기 이름으로 한 행을 덮어쓴다.
+
+- 기록: `scripts/db_heartbeat.py`의 `beat(스크립트명, detail={...})`. `crawl_pool.py`·`track_72h.py`·`api_precollect.py`·`save_daily_rankings.py`가 끝에서 한 줄만 호출한다.
+  - `track_72h`처럼 대상이 0편이어도 완료했으면 기록한다(살아 있음 표시).
+  - `--dry-run`·`--csv`처럼 DB를 실제로 쓰지 않은 실행은 기록하지 않는다.
+  - 기록 실패는 stderr 경고만 남기고 본 작업을 실패시키지 않는다(타임아웃 8초).
+- 값: `last_updated_at` 은 UTC ISO(초 단위). KST 변환은 화면이 한다(+9시간 고정 오프셋, 한국은 서머타임 없음).
+- 권한: `SELECT`만 anon·authenticated(RLS 정책 `sync_status_public_read`), 쓰기는 `service_role`(secret key). publishable 키로는 읽기만 된다 — 2026-12-04 실측(읽기 200, 쓰기 401).
+- 화면: 최신 `last_updated_at` 하나를 골라 `🔄 DB 갱신 12.04 00:27` 꼴로 표시하고, `title`에 최근 스크립트 이름들을 넣는다.
+- 확인:
+  ```bash
+  python3 scripts/db_heartbeat.py                                  # 테이블 현재 상태
+  python3 scripts/db_heartbeat.py crawl_pool --detail '{"n":1}'   # 수동 점검 기록
+  ```
+- 생성 DDL(1회, Supabase SQL Editor):
+  ```sql
+  create table if not exists public.sync_status (
+    id text primary key, source text,
+    last_updated_at timestamptz not null default now(), detail jsonb);
+  alter table public.sync_status enable row level security;
+  create policy sync_status_public_read on public.sync_status
+    for select to anon, authenticated using (true);
+  grant select on public.sync_status to anon, authenticated;
+  grant all on public.sync_status to service_role;
+  ```
 
 ### 8.7 `daily_rankings` — 날짜별·탭별 순위 (2026-12-04 구축)
 

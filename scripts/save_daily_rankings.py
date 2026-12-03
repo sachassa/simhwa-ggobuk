@@ -35,6 +35,12 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
+try:  # 실행 완료 시각(sync_status 하트비트) — 실패해도 적재는 계속한다
+    from db_heartbeat import beat
+except Exception:  # pragma: no cover
+    def beat(*args, **kwargs):
+        return False
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONFIG_FILE = os.path.abspath(os.path.join(REPO_ROOT, "..", "..", "config", "supabase.json"))
 KST = timezone(timedelta(hours=9))
@@ -277,6 +283,8 @@ def main():
         raise SystemExit("SUPABASE_URL / SUPABASE_SECRET_KEY 가 없다(config/supabase.json 확인).")
 
     all_rows = []
+    written_dates = []
+    written_rows = 0
     for date in dates:
         _, rows = build_rows(date)
         if args.csv or args.dry_run:
@@ -303,10 +311,15 @@ def main():
             apply_diff(rows, prev, older)
             n = upsert(url, key, to_public(rows))
             summarize(date, rows)
+            written_dates.append(date)
+            written_rows += n
             print(f"  → {TABLE} upsert {n}행 완료 (전일 {prev_date or '없음'})")
 
     if args.csv:
         print("CSV:", write_csv(args.csv, to_public(all_rows) if all_rows else []), len(all_rows), "rows")
+
+    if not args.dry_run and not args.csv:
+        beat("save_daily_rankings", detail={"dates": written_dates, "rows": written_rows})
 
 
 if __name__ == "__main__":
