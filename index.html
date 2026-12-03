@@ -2621,7 +2621,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
       syncHearts();
       return;
     }
-    var base = cardByVid[vid];
+    var base = (typeof cardMap !== 'undefined' && cardMap[vid]) ? cardMap[vid] : null;
     var entry;
     if(base){
       entry = {
