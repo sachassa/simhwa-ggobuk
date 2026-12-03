@@ -3270,6 +3270,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     try{ auth = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); }catch(e){ auth = null; }
     if(auth && !auth.access_token) auth = null;
     updateCounts(); updateAuthUI();
+    wire();
     decorateCards(document);
     bindToggles(document);
     if(auth){
