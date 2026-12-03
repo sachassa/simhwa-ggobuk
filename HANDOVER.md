@@ -304,6 +304,8 @@ Supabase 접속 정보는 **`index.html` 안에 publishable 키로 인라인**�
 
 - 키 로테이션: 사용량 적은 키부터. search는 `searches_by_key`가 적은 키부터 골라 두 키가 고르게 쓰인다.
 - search 버킷이 차면 **search 단계만 건너뛰고** crawled_pool 실측은 계속한다(회차 전체를 죽이지 않는다).
+- `videos`는 `vid` 기준 `ignore-duplicates`로 적재한다. 이미 실측된 영상은 `videos?vid=in.(…)`로 먼저 걸러 API를 다시 사지 않으므로, 보고 회차·과거 행을 사전 수집이 덮어쓰지 않는다. 화면이 읽는 것은 `daily_reports.payload`이고 `videos`는 API 원본 보관용이다.
+- `channels`·`crawled_pool`은 `merge-duplicates`로 갱신한다(구독자·총영상수는 최신값 유지).
 - 회차 상한(14,400유닛)에 가까워지면 `searches_allowed`가 자동으로 줄고, 0이면 그 회차는 건너뛴다.
 
 실측 기록 (2026-12-04 00:14~00:17 KST, 두 키 모두 search 버킷 소진 상태)
