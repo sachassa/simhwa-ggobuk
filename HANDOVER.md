@@ -128,6 +128,7 @@ simhwa-ggobuk/
 │   ├─ track_72h.py            72시간 추적 + VPH 꺾임 자동 제외
 │   ├─ save_daily_rankings.py  회차 JSON → Supabase daily_rankings (날짜별·탭별 순위 + 전일 순위 변동)
 │   ├─ db_heartbeat.py         스크립트 완료 시각을 Supabase sync_status 에 기록(화면 상단 `🔄 DB 갱신`)
+│   ├─ sql/create_sync_status.sql      sync_status 생성 DDL(1회 실행용)
 │   └─ sql/create_daily_rankings.sql   daily_rankings 생성 DDL(1회 실행용)
 └─ .github/workflows/crawl-24h.yml
 ```
@@ -903,7 +904,7 @@ PY
   python3 scripts/db_heartbeat.py                                  # 테이블 현재 상태
   python3 scripts/db_heartbeat.py crawl_pool --detail '{"n":1}'   # 수동 점검 기록
   ```
-- 생성 DDL(1회, Supabase SQL Editor):
+- 생성 DDL(1회, Supabase SQL Editor): `scripts/sql/create_sync_status.sql`
   ```sql
   create table if not exists public.sync_status (
     id text primary key, source text,
