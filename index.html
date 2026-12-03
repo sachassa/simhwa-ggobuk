@@ -1714,6 +1714,41 @@ function render(d){
   }
   var dash = document.getElementById('dash');
   dash.innerHTML = d.dash.html.replace(/^<section[^>]*>/, '').replace(/<\/section>$/, '');
+  (function unifyDashCards(){
+    var byVid = {};
+    (d.cards || []).forEach(function(c){ if(c && c.vid && c.html) byVid[c.vid] = c; });
+    dash.querySelectorAll('.tablewrap').forEach(function(tw){
+      var tb = tw.querySelector('tbody');
+      if(!tb) return;
+      var trs = Array.prototype.slice.call(tb.querySelectorAll('tr'));
+      if(!trs.length) return;
+      var grid = document.createElement('div');
+      grid.className = 'grid';
+      if(tb.id) grid.id = tb.id;
+      var converted = 0;
+      trs.forEach(function(tr){
+        var a = tr.querySelector('a[href*="youtu"]');
+        var m = a && String(a.getAttribute('href')||'').match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
+        var vid = m ? m[1] : '';
+        var c = vid && byVid[vid];
+        if(!c || !c.html) return;
+        var tmp = document.createElement('div');
+        tmp.innerHTML = c.html;
+        var card = tmp.firstElementChild;
+        if(!card) return;
+        ['mult','views','date'].forEach(function(k){
+          var v = tr.getAttribute('data-'+k);
+          if(v != null) card.setAttribute('data-'+k, v);
+          else if(c[k] != null) card.setAttribute('data-'+k, String(c[k]));
+        });
+        grid.appendChild(card);
+        converted++;
+      });
+      if(converted > 0){
+        tw.parentNode.replaceChild(grid, tw);
+      }
+    });
+  })();
   var t1 = document.getElementById('tab1');
   t1.innerHTML = '<div class="sec">'+
     filterBar('tab1', m.cats, true)+groupsHtml(d.groups)+'<div class="empty">조건에 맞는 영상이 없습니다.</div></div>';
@@ -1846,7 +1881,7 @@ function bindAll(){
         document.querySelectorAll('.chip2[data-sortrk]').forEach(function(x){ x.classList.remove('on'); });
         b.classList.add('on');
         var key = b.getAttribute('data-sortrk');
-        var list = Array.prototype.slice.call(tb.querySelectorAll('tr'));
+        var list = Array.prototype.slice.call(tb.children);
         list.sort(function(a,c){ return parseFloat(c.getAttribute('data-'+key)) - parseFloat(a.getAttribute('data-'+key)); });
         list.forEach(function(tr){ tb.appendChild(tr); });
       };
