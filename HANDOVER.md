@@ -841,6 +841,57 @@ sync_status(
 - 실측(2026-12-03): `videos` 900행, `channels` 510행, `crawled_pool` 2,271행, `crawl_snapshots` 772행. 뿌리검색 후보 522편의 API 응답 전문이 `card_json.api`에 들어 있다.
 - `daily_reports.payload`에는 `card_root` 같은 보조 키로 퍼널 수치를 남길 수 있다(기존 키는 보존).
 
+### 8.3-1 `videos.card_json` 분석 완료 마킹 규칙 (2026-12-04 확정)
+
+> 목적: **Pickle 2시간 작업과 Claude Code가 같은 영상을 두 번 분석하지 않게** 하는 표식. 분석 결과를 DB에 남기고, 다음 작업자는 미분석 후보만 집는다.
+
+**필드 (모두 `videos.card_json` 최상위)**
+
+| 키 | 타입 | 값 |
+|---|---|---|
+| `analyzed_at` | str | ISO 8601 +09:00 (예 `2026-12-04T01:10:00+09:00`) |
+| `analyzed_by` | str | `pickle-2h` (2시간 작업) · `report-YYYY-MM-DD` (정기 보고 수록분 백필) · `claude-code` |
+| `pass_status` | str | `pass` \| `reject` |
+| `reject_reason` | str\|null | 아래 분류 문구 + 근거 한 줄 |
+| `analysis` | obj | 선택. `frame_check{method,cuts}`, `why_up{...}`, `how_to_make{...}`, `views_mult`, `channel_median`, `channel_median_n`, `note` |
+
+**반드시 지킬 것**
+
+1. **병합 업데이트만 한다.** `card_json`을 새 객체로 통째 덮어쓰면 `api`·`channel`·`source`(§8.3)가 날아간다. 반드시 ① 행의 `card_json`을 읽고 ② 키를 더한 뒤 ③ **`card_json` 한 컬럼만** PATCH 한다.
+   ```bash
+   # 읽기
+   curl -s "$SB_URL/rest/v1/videos?select=card_json&vid=eq.{VID}" -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY"
+   # 병합 후 쓰기 (본문 예시)
+   # PATCH /rest/v1/videos?vid=eq.{VID}  {"card_json": {...기존 + analyzed_at 등...}}
+   ```
+2. **프레임 판독 뒤에만 마킹한다.** 썸네일·제목만 보고 `analyzed_at`을 쓰지 않는다(§4.7). `analysis.frame_check.method`에 실제 방법을 적는다: `storyboard`(스크럽 프리뷰 10~26컷) 또는 `4frame`(맥스+25·50·75%).
+3. **탈락도 반드시 마킹한다.** 탈락을 남기지 않으면 매 회차 같은 영상을 다시 검수한다.
+4. **과거 보고 수록분**은 `analyzed_by: "report-YYYY-MM-DD"`로 백필한다(이미 카드로 발행된 것 = 통과).
+
+**탈락 사유 분류(문구 통일)**
+
+| 사유 | 문구 시작 |
+|---|---|
+| 본인 얼굴 | `얼굴 노출 — ` |
+| 방송사·공식 | `방송사 프로그램 — ` / `공식 채널 — ` |
+| 기본조건 | `기본조건 미달 — ` (30일·1만/2만·가입 1년·구독 조건 중 무엇인지 명시) |
+| 자료 재사용 | `뉴스·시민 영상 재사용 — ` |
+| 주제 불일치 | `주제 불일치 — ` |
+
+**미분석 후보 조회 (PostgREST)**
+
+```bash
+# 분석 안 된 후보만
+curl -s "$SB_URL/rest/v1/videos?select=vid,cat,title,views,form,track,published_at&card_json->>analyzed_at=is.null&order=views.desc&limit=200" \
+  -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY"
+
+# 통과/탈락 집계
+curl -s "$SB_URL/rest/v1/videos?select=vid,card_json->>pass_status&card_json->>analyzed_by=eq.pickle-2h" \
+  -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY"
+```
+
+- 2026-12-04 01:10 기준: 신규 후보 511편 중 **36편 검수 완료**(통과 26 / 탈락 10), 12-03 보고 수록분 114편 백필 완료.
+
 ### 8.4 payload 크기 관리
 
 - 실측: 2026-12-02 4.95MB, 2026-12-03 2.35MB. **5MB에 가까워지면 모바일 첫 로딩이 눈에 띄게 느려진다.**
@@ -970,6 +1021,7 @@ grant all on public.daily_rankings to service_role;   -- 없으면 REST가 403(4
 [ ] 8. json.load 검사 → 편수·비율·중복 자체 검사
 [ ] 9. Supabase daily_reports upsert → 재조회로 meta 확인
 [ ] 9b. python3 scripts/save_daily_rankings.py --date {날짜} → daily_rankings 적재(순위·전일 변동) 확인
+[ ] 9c. 검수한 영상 card_json에 analyzed_at·pass_status·reject_reason·analyzed_by 병합 마킹 (§8.3-1, api/channel 덮어쓰기 금지)
 [ ] 10. git add data/{날짜}.json data/dates.json → commit → push
 [ ] 11. GitHub Pages 빌드 success 확인
 [ ] 12. 라이브 검증: 6탭 편수 · 중복 0 · 채널 중복 0 · 모바일 390px · 날짜 · 재생
@@ -1149,6 +1201,7 @@ PY
 | 12-04 | **`괴담·공포·실화` 카테고리 추가(크롤러 138시드)** | "귀신이야기 무서운이야기 같은것도 카테고리 추가해죠 실화이야기 등" + "전설이야기 많잖아" |
 | 12-04 | **API 사전 수집 `scripts/api_precollect.py` 도입** — 2시간마다 국내:해외 50:50 로테이션 `search.list` 최대 12회 + 미검증 후보 실측, 하루 14,400유닛 상한 | "수집이 너무 느려" / "api 거의 안쓰더라 미리 api 써서 찾는것도 넣어" |
 | 12-04 | **`search.list`는 키당 100회/일 버킷으로 별도 관리** — 429를 만나면 그 키의 search만 중단하고 실측은 계속 | 2026-12-04 00:14 실행에서 두 키 모두 429 `'Search Queries'` 실측 |
+| 12-04 | **`videos.card_json` 분석 완료 마킹(`analyzed_at`·`pass_status`·`reject_reason`·`analyzed_by`) 도입** | "지금 바로 한번 하고 2시간마다 하고" — Pickle 2시간 작업과 Claude Code의 중복 분석 방지 |
 
 ---
 
