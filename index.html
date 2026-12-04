@@ -4829,8 +4829,8 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
       try{ w.scrollTo({left:left, behavior: smooth?'smooth':'auto'}); }catch(e){ w.scrollLeft = left; }
     }
     var B = {};
-    B.closeExp = function(){ var p = q('.cexpand'), b = q('.cexp'); if(p) p.hidden = true; if(b){ b.setAttribute('aria-expanded','false'); b.textContent = '▾ 전체'; } };
-    B.openExp = function(){ var p = q('.cexpand'), b = q('.cexp'); if(!p) return; if(!p.hidden){ B.closeExp(); return; } p.hidden = false; b.setAttribute('aria-expanded','true'); b.textContent = '▴ 닫기'; var on = p.querySelector('.cpick.on'); if(on) on.scrollIntoView({block:'nearest'}); };
+    B.closeExp = function(){ var p = q('.cexpand'), b = q('.cexp'); if(p) p.hidden = true; if(b){ b.setAttribute('aria-expanded','false'); b.textContent = '▾'; } };
+    B.openExp = function(){ var p = q('.cexpand'), b = q('.cexp'); if(!p) return; if(!p.hidden){ B.closeExp(); return; } p.hidden = false; b.setAttribute('aria-expanded','true'); b.textContent = '▴'; var on = p.querySelector('.cpick.on'); if(on) on.scrollIntoView({block:'nearest'}); };
     B.setCat = function(cat, scrollChip){
       stop(); B.closeExp(); st.cat = cat; drawPanel();
       var b = q('.cchip.on'); if(b) fitChip(b, scrollChip);
@@ -4853,7 +4853,7 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
       pane.innerHTML = '<div class="sec">'+(hint && cats.length ? '<div class="chead"><span class="chint">좌우로 밀면 다음 분야</span></div>' : '')+
         (cats.length ? '<div class="cstick"><div class="cbar"><button type="button" class="cnav" data-d="-1" aria-label="이전 분야">‹</button><div class="cchips" role="tablist" aria-label="분야">'+
           cats.map(function(c){ return '<button type="button" class="cchip" role="tab" data-c="'+h(c)+'">'+h(c)+'</button>'; }).join('')+
-          '</div><button type="button" class="cnav" data-d="1" aria-label="다음 분야">›</button><button type="button" class="cexp" aria-expanded="false" aria-controls="'+xid+'">▾ 전체</button><button type="button" class="condbtn ibtn" data-tip="'+h(cond)+'" aria-label="수집 기준">ⓘ</button></div>'+
+          '</div><button type="button" class="cnav" data-d="1" aria-label="다음 분야">›</button><button type="button" class="cexp" aria-expanded="false" aria-label="분야 전체 펼치기" aria-controls="'+xid+'">▾</button></div>'+
           '<div class="cexpand" id="'+xid+'" hidden>'+cats.map(function(c){ return '<button type="button" class="cpick" data-c="'+h(c)+'"><b>'+h(c)+'</b><i>'+cnt[c]+'편</i></button>'; }).join('')+'</div></div>'+
           '<div class="cpanel"></div>'
         : '<div class="empty show">'+emptyMsg+'</div>')+'</div>';
