@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07080a">
 <title>🧭 전략 — 심화꼬북</title>
-<meta name="description" content="심화꼬북 전략 — 실전 판독 기준·발굴 루틴·크리에이터 사례를 영상별 체크리스트로 정리">
+<meta name="description" content="심화꼬북 전략 — 실전 판독 기준·발굴 루틴을 영상별 체크리스트로 정리">
 <link rel="icon" type="image/png" href="../assets/channel82-logo.png">
 <link rel="apple-touch-icon" href="../assets/channel82-logo.png">
 <meta name="mobile-web-app-capable" content="yes">
@@ -223,25 +223,24 @@ a{color:inherit;text-decoration:none}
 <header class="shead">
   <div class="sin">
     <a class="back" href="../">← 심화꼬북 홈</a>
-    <div class="stitle"><b>🧭 전략</b><span>실전 판독 · 발굴 · 벤치마킹</span></div>
+    <div class="stitle"><b>🧭 전략</b><span>실전 판독 · 발굴 루틴</span></div>
     <div class="sprog" title="전체 체크리스트 진행률"><i><b id="spBar"></b></i><span id="spTxt">0%</span></div>
   </div>
 </header>
 
 <nav class="filters" aria-label="전략 카테고리">
   <div class="frow" role="tablist" id="filters">
-    <button class="f" type="button" role="tab" data-cat="all" aria-selected="true">전체 <span class="n">0/31</span></button>
+    <button class="f" type="button" role="tab" data-cat="all" aria-selected="true">전체 <span class="n">0/25</span></button>
     <button class="f" type="button" role="tab" data-cat="bang" aria-selected="false">방구석 크리에이터 <span class="n">0/15</span></button>
     <button class="f" type="button" role="tab" data-cat="rule" aria-selected="false">실전 판독 기준 <span class="n">0/10</span></button>
-    <button class="f" type="button" role="tab" data-cat="case" aria-selected="false">크리에이터 사례 <span class="n">0/6</span></button>
   </div>
 </nav>
 
 <div class="wrap">
   <section class="hero">
-    <span class="kick"><span class="dot"></span>2026-12-04 정리 · 7개 카드 · 31개 체크</span>
-    <h1>🧭 전략 <em>7가지</em></h1>
-    <p class="lead">실전 판독 기준 · 발굴 루틴 · 다른 크리에이터의 이긴 구조를 한 화면에 모았습니다. 카드를 누르면 체크가 저장되고, 다시 열어도 그대로 남습니다.</p>
+    <span class="kick"><span class="dot"></span>2026-12-04 정리 · 5개 카드 · 25개 체크</span>
+    <h1>🧭 전략 <em>5가지</em></h1>
+    <p class="lead">실전 판독 기준 · 발굴 루틴을 영상별 체크리스트로 한 화면에 모았습니다. 카드를 누르면 체크가 저장되고, 다시 열어도 그대로 남습니다.</p>
     <div class="total">
       <div class="trow">
         <span class="tl">✅ 전체 체크리스트 진행률</span>
@@ -374,42 +373,6 @@ var STRATS = [
       '고정관념을 깨는 한 줄(역설)이 들어갔는가?'
     ],
     link:'../', linkLabel:'추천 영상 카드에서 사례로 보기'
-  },
-  {
-    id:'c1', cat:'case', catName:'크리에이터 사례', catCls:'violet',
-    badges:[{t:'86.3만 뷰',cls:'num'},{t:'구독 3,020',cls:'amber'},{t:'무얼굴 3D'}],
-    title:'백 투 더 AI — 9챕터 3단 반전 + HUD 시뮬레이션',
-    sub:'개설 11일 · 첫 영상 1편(9분 23초)으로 5일 만에 86.3만 뷰',
-    kv:[
-      ['실측','개설 2026-11-23(11일차) · 영상 <b>1편</b> · 구독 <b>3,020</b> · 이 영상 <b>86.3만 뷰</b>'],
-      ['포맷','<b>100% 무얼굴</b> 저폴리 3D 애니메이션 — What-If 사고실험'],
-      ['장치','좌/우상단에 <b>연도·진행도 HUD</b>를 고정해 시청자가 위치를 계속 추적'],
-      ['구조','9챕터 <b>3단 반전</b> — 로봇 50년 → 실제 500년 → 진짜 병목은 전력']
-    ],
-    ck:[
-      '영상 전체를 관통하는 \'구체적 질문\' 하나를 0초에 던졌는가?',
-      '상단 HUD(연도·진행도·스탯·남은 시간)로 현재 위치를 계속 추적하게 했는가?',
-      '시청자의 상식을 깨는 반전 포인트가 중반·후반에 최소 2번 이상 배치됐는가?'
-    ],
-    link:'https://youtu.be/1mXunVIqVF8', vid:'1mXunVIqVF8', linkLabel:'원본 영상 보기 · 백 투 더 AI'
-  },
-  {
-    id:'c2', cat:'case', catName:'크리에이터 사례', catCls:'violet',
-    badges:[{t:'구독 4,200',cls:'amber'},{t:'롱폼 9편 중 7편 10만+',cls:'num'},{t:'참여 캠페인'}],
-    title:'도감 — 쇼츠 실험기 탈출 + 참여 캠페인 롱폼 전환',
-    sub:'쇼츠 평균 2.7만 → 8~12분 롱폼 + 모의 카드깡 캠페인으로 10만~39만',
-    kv:[
-      ['실측','구독 <b>4,200</b> · 쇼츠 39편 평균 <b>2.7만</b> → 9/19~11/13 롱폼 9편 중 <b>7편이 10.5만~39.4만</b>'],
-      ['대조','캠페인 빠진 11/20 「윤겔라」 6분 편은 <b>1.9만</b>으로 하락'],
-      ['화면','100% 플랫 모션그래픽 + <b>출처 표기 차트</b>(구글 트렌드·생산량·판매량)'],
-      ['장치','영상 말미에 앱에서 직접 뽑아보는 <b>모의 카드깡 이벤트</b> — 결과를 기다리게 만든다']
-    ],
-    ck:[
-      '8~12분 호흡으로 팬덤 논쟁·불안·데이터를 깊게 정리할 구조가 있는가?',
-      '말미에 시청자가 직접 참여하거나 결과를 기다리게 만드는 캠페인·투표 장치가 있는가?',
-      '주장마다 출처가 표기된 차트·실측 데이터 화면을 넣어 신뢰감을 확보했는가?'
-    ],
-    link:'https://youtu.be/omsIc5iQ6b0', vid:'omsIc5iQ6b0', linkLabel:'대표 영상 보기 · 도감'
   }
 ];
 
