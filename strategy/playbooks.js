@@ -705,7 +705,8 @@
     var story = STAR.story.map(function (s, i) {
       return '<div class="pb-stp">'
         + '<div class="top"><span class="pb-phase">' + e(s.step) + '</span><span class="pb-tagm">' + e(s.tag) + '</span></div>'
-        + '<h3>' + e(s.h) + '<br><span style="font-size:11.5px;font-weight:800;color:#8ff0bd">' + e(s.h2) + '</span></h3>'
+        + '<h3>' + e(s.h) + '</h3>'
+        + '<p class="pb-alt">v2 · ' + e(s.h2) + '</p>'
         + '<p>' + e(s.d) + '</p>'
         + '<ul class="pb-alist">'
         +   '<li>' + e(s.extra) + '</li>'
@@ -742,7 +743,7 @@
         return '<li><b>' + (i + 1) + '.</b> ' + e(t) + '</li>';
       }).join('');
       return '<div class="pb-stp">'
-        + '<div class="top"><span class="pb-tagm">v1 규칙 ' + d.v1.length + '개</span><span class="pb-phase" style="background:linear-gradient(180deg,#8ab4ff,#5b8fe0);color:#04101f">v2 심화</span></div>'
+        + '<div class="top">' + (d.v1.length ? '<span class="pb-tagm">v1 규칙 ' + d.v1.length + '개</span>' : '') + '<span class="pb-phase" style="background:linear-gradient(180deg,#8ab4ff,#5b8fe0);color:#04101f">v2 심화</span></div>'
         + '<h3>' + e(d.h) + '</h3>'
         + '<p style="color:#8ff0bd;font-weight:800;font-size:11.5px">' + e(d.v2h) + '</p>'
         + (items ? '<ul class="pb-alist">' + items + '</ul>' : '')
