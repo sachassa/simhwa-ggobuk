@@ -1341,7 +1341,6 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 .cpick.on{border-color:var(--mint);background:rgba(62,224,139,.14);color:#eafff3}
 @media(min-width:900px){.cexpand{max-height:none;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
 .cnav:hover{border-color:var(--mint);color:#eafff3}
-body:has(#cand.active) #fabFilter,body:has(#newch.active) #fabFilter{display:none!important}
 .chint{font-size:10.5px;color:var(--dim);margin:2px 2px 8px}
 .cpanel{touch-action:pan-y;min-height:65vh}
 .mapsec{margin-bottom:6px}
@@ -1368,8 +1367,6 @@ body:has(#cand.active) #fabFilter,body:has(#newch.active) #fabFilter{display:non
 .nfil .frowl{flex-basis:auto;margin-right:2px}
 .nfil .chip2{padding:4px 8px;font-size:11px}
 .nfil .ibtn{width:26px;height:26px;margin-left:2px}
-.cpanel .grp{margin-top:8px}
-.cpanel .grph{font-size:12px;padding:3px 9px;margin:0 0 5px;border-radius:8px}
 .clist{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .gcard.cc{display:block;border-radius:12px}
 .cmain{display:flex;gap:10px;align-items:center;padding:7px 8px;cursor:pointer;min-height:84px;-webkit-tap-highlight-color:transparent}
@@ -1422,6 +1419,15 @@ body:has(#cand.active) #fabFilter,body:has(#newch.active) #fabFilter{display:non
   .dateline{flex-wrap:nowrap!important;gap:6px!important}
   .dateline #dateSel{min-width:0;flex:1 1 auto}
 }
+
+/* ===== 카드: 2496a16 큰 카드 그대로 + 운영자 요청분만 ===== */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.gcard .chline{flex-wrap:nowrap}
+.gcard .chline b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gcard .cinfo2{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.gcard .ctor{font-size:11px;line-height:1.35;color:#7c8791;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats3.s4.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.gcard .cwhy{margin:2px 0 0}
 </style>
 </head>
 <body>
@@ -1906,9 +1912,9 @@ body:has(#cand.active) #fabFilter,body:has(#newch.active) #fabFilter{display:non
 <div class="hitline" id="hitline"></div>
 </div></header>
 <div class="tabbar"><nav class="tabs" role="tablist" aria-label="탭">
-<button class="tab" role="tab" id="tb-cand" data-pane="cand" aria-controls="cand" aria-selected="true" title="🎯 오늘의 후보"><span class="tl"><b><span class="lg">🎯 오늘의 후보</span><span class="sm">🎯 후보</span></b><span class="n" id="n-cand">—</span></span></button>
-<button class="tab" role="tab" id="tb-newch" data-pane="newch" aria-controls="newch" aria-selected="false" title="🌱 새 채널"><span class="tl"><b>🌱 새 채널</b><span class="n" id="n-newch">—</span></span></button>
-<button class="tab" role="tab" id="tb-tab2" data-pane="tab2" aria-controls="tab2" aria-selected="false" title="🔥 이슈·소재"><span class="tl"><b>🔥 이슈·소재</b><span class="n" id="n-tab2">—</span></span></button>
+<button class="tab" role="tab" id="tb-cand" data-pane="cand" aria-controls="cand" aria-selected="true" title="🎯 오늘의 후보"><span class="tl"><b><span class="lg">🎯 오늘의 후보</span><span class="sm">🎯 후보</span></b><span class="n" id="n-cand">—</span></span><span class="ts">분야별 · 좌우로 밀기</span></button>
+<button class="tab" role="tab" id="tb-newch" data-pane="newch" aria-controls="newch" aria-selected="false" title="🌱 새 채널"><span class="tl"><b>🌱 새 채널</b><span class="n" id="n-newch">—</span></span><span class="ts">가입 90일 이내</span></button>
+<button class="tab" role="tab" id="tb-tab2" data-pane="tab2" aria-controls="tab2" aria-selected="false" title="🔥 이슈·소재"><span class="tl"><b>🔥 이슈·소재</b><span class="n" id="n-tab2">—</span></span><span class="ts">소재 지도 · 검색어</span></button>
 </nav></div>
 <main>
 <section class="pane active" id="cand" role="tabpanel" aria-labelledby="tb-cand"></section>
@@ -4749,31 +4755,27 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
   function ageDays(x){ return Math.max(0, Math.floor((x.T-x.joined)/864e5)); }
   /* 목록 한 줄(작은 썸네일 + 순위·제목 + 숫자 한 줄). 누르면 그 자리에서 펼쳐진다(detail). */
   function card(x, rankTxt){
-    var v = h(x.vid), kr = x.track === 'kr';
-    BYVID[x.vid] = x;
-    return '<article class="gcard js-item cc" data-vid="'+v+'" data-rk="'+rankTxt+'" data-mult="'+r1(x.mult)+'" data-form="'+(x.short?'short':'long')+'" data-track="'+(kr?'kr':'en')+'" data-cat="'+h(x.cat)+'" data-subs="'+x.subs+'" data-joined="'+iso(x.joined)+'" data-uploaded="'+iso(x.pub)+'" data-search="'+h((x.tko+' '+x.title+' '+x.ch+' '+x.cat).toLowerCase())+'">'+
-      '<div class="cmain" role="button" tabindex="0" aria-expanded="false" aria-label="자세히 보기">'+
-      '<span class="cth"><img src="https://i.ytimg.com/vi/'+v+'/mqdefault.jpg" alt="" loading="lazy"></span>'+
-      '<span class="cinfo"><span class="ctl"><b class="crk">'+rankTxt+'</b><span class="ctt">'+h(x.tko || x.title)+'</span></span>'+'<span class="ctor">'+(x.tko ? h(x.title) : '')+'</span>'+
-      '<span class="cnum"><span>조회 <b>'+nfmt(x.views)+'</b></span><span>평소 <b>×'+r1(x.mult)+'</b></span><span>구독 <b>'+nfmt(x.subs)+'</b></span><span>영상 <b>'+x.chv+'편</b></span><span>가입 <b>'+ageDays(x)+'일</b></span>'+
-      (monster(x)?'<span class="cmon" data-tip="채널 가입 30일 이내 · 총영상 5편 미만 · 구독자 1,000명 이하 · 조회수 10만+">🦄 괴물</span>':'')+'</span></span>'+
-      '<span class="ctg" aria-hidden="true">▾</span></div><div class="cdet"></div></article>';
-  }
-  function detail(x, rankTxt){
     var v = h(x.vid), kr = x.track === 'kr', url = 'https://www.youtube.com/watch?v='+v;
+    BYVID[x.vid] = x;
     var mon = monster(x);
-    return (x.dko ? '<div class="cdesc"><span>무슨 내용</span><p>'+h(x.dko)+'</p></div>' : '')+'<a class="thumb" href="'+url+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+v+'/hqdefault.jpg" alt="" loading="lazy"><span class="playbtn">▶</span>'+
-      '</a>'+
-      '<div class="ytbar"><a class="yt-btn" href="'+url+'" target="_blank" rel="noopener">▶ 유튜브에서 보기 ↗</a></div>'+whyHtml(x.why)+
-      '<div class="gbody"><div class="chline"><span class="trk '+(kr?'kr':'en')+'">['+(x.short?'숏폼':'롱폼')+']</span><b>'+h(x.ch)+'</b><span class="subs">구독 '+nfmt(x.subs)+'</span></div>'+
+    var share = isFinite(x.share) ? (x.share>=1 ? '≈100%' : r1(x.share*100)+'%') : '—';
+    return '<article class="gcard js-item" data-vid="'+v+'" data-rk="'+rankTxt+'" data-form="'+(x.short?'short':'long')+'" data-track="'+(kr?'kr':'en')+'" data-cat="'+h(x.cat)+'" data-subs="'+x.subs+'" data-joined="'+iso(x.joined)+'" data-uploaded="'+iso(x.pub)+'">'+
+      '<a class="thumb" href="'+url+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+v+'/hqdefault.jpg" alt="" loading="lazy"><span class="playbtn">▶</span>'+
+      '<span class="bg tl mult" data-tip="'+rankTxt+' · 채널의 평소 조회수 대비 이 영상 조회수 배수">'+rankTxt+' · 평소 '+r1(x.mult)+'배</span></a>'+
+      '<div class="ytbar"><a class="yt-btn" href="'+url+'" target="_blank" rel="noopener">▶ 유튜브에서 보기 ↗</a></div>'+
+      '<div class="gbody"><div class="chline"><span class="trk '+(kr?'kr':'en')+'">['+(x.short?'숏폼':'롱폼')+']</span><b>'+h(x.ch)+'</b></div>'+
+      '<div class="cinfo2">구독 '+nfmt(x.subs)+' · 가입 '+kst(x.joined)+' · 업로드 '+kst(x.pub)+'</div>'+
       '<div class="bgs"><span class="bg cat" data-tip="이 영상의 분야">'+h(x.cat)+'</span>'+
       '<span class="bg '+(kr?'blue':'violet')+'" data-tip="'+(kr?'국내 크리에이터 채널':'해외 원본 채널')+'">'+(kr?'국내':'해외')+'</span>'+
       (mon?'<span class="bg unicorn" data-tip="채널 가입 30일 이내 · 총영상 5편 미만 · 구독자 1,000명 이하 · 조회수 10만+">🦄 괴물</span>':'')+
       (lenTxt(x.dur)?'<span class="bg violet" data-tip="영상 길이">'+lenTxt(x.dur)+'</span>':'')+'</div>'+
-      '<div class="stats3 s4 s6"><div><b>'+nfmt(x.views)+'</b><span>조회수</span></div><div><b>'+r1(x.vs)+'배</b><span>구독자 대비</span></div><div><b>'+r1(x.mult)+'배</b><span>평소 대비</span></div><div><b>'+(isFinite(x.share)?(x.share>=1?'≈100%':r1(x.share*100)+'%'):'—')+'</b><span title="이 영상 조회수 ÷ 채널 총조회수. ≈100%는 채널 총조회수가 영상보다 작아 100%로 자른 값">채널 비중</span></div><div><b>'+x.chv+'편</b><span>채널 영상</span></div></div></div></div>';
+      '<h3 class="ctitle">'+h(x.tko || x.title)+'</h3>'+(x.tko ? '<div class="ctor">'+h(x.title)+'</div>' : '')+
+      (x.dko ? '<div class="cdesc"><span>무슨 내용</span><p>'+h(x.dko)+'</p></div>' : '')+
+      '<div class="stats3 s4 s5"><div><b>'+nfmt(x.views)+'</b><span>조회수</span></div><div><b>'+r1(x.vs)+'배</b><span>구독자 대비</span></div><div><b>'+r1(x.mult)+'배</b><span>평소 대비</span></div><div><b>'+share+'</b><span title="이 영상 조회수 ÷ 채널 총조회수. ≈100%는 채널 총조회수가 영상보다 작아 100%로 자른 값">채널 비중</span></div><div><b>'+x.chv+'편</b><span>채널 영상</span></div></div>'+
+      whyHtml(x)+'</div></article>';
   }
-  /* 🔥 왜 떴나 묶음 — 공통 부품. 분석 글(analysis.why)이 없으면 통째로 숨긴다(빈 칸·「분석 중」 문구 없음). */
-  function whyHtml(w){
+  function whyHtml(x){
+    var w = x.why;
     if(!w || !clean(w.reason)) return '';
     function row(k, v){ v = clean(v); return v ? '<div class="wrow"><span>'+k+'</span><p>'+h(v)+'</p></div>' : ''; }
     var cm = '';
@@ -4783,28 +4785,13 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
     }
     return '<div class="cwhy"><div class="wh">🔥 왜 떴나</div><p class="wreason">'+h(clean(w.reason))+'</p>'+row('첫 장면', w.hook)+row('만든 방식', w.form)+row('제목 틀', w.title_pattern)+cm+'</div>';
   }
-  function toggleCard(art){
-    var open = !art.classList.contains('open'), det = art.querySelector('.cdet'), m = art.querySelector('.cmain');
-    if(open){
-      if(!det.firstChild){ var x = BYVID[art.getAttribute('data-vid')]; det.innerHTML = detail(x, art.getAttribute('data-rk')); }
-    } else if(art.classList.contains('has-playing')){ stop(); }
-    art.classList.toggle('open', open); m.setAttribute('aria-expanded', open?'true':'false');
-  }
-  /* 보관함에 담긴 카드(펼친 채 저장된 스냅샷)도 한 줄 목록처럼 접고 펼 수 있게 */
+  /* 예전 판(한 줄 카드)으로 보관함에 담긴 스냅샷도 접고 펼 수 있게 */
   var bml = document.getElementById('bmList');
   if(bml) bml.addEventListener('click', function(e){
     var m = e.target.closest ? e.target.closest('.cmain') : null; if(!m) return;
     var art = m.parentNode, open = !art.classList.contains('open');
     if(!open && art.classList.contains('has-playing')) stop();
     art.classList.toggle('open', open); m.setAttribute('aria-expanded', open?'true':'false');
-  });
-  [cand, newp].forEach(function(pane){
-    pane.addEventListener('click', function(e){
-      var m = e.target.closest ? e.target.closest('.cmain') : null; if(m) toggleCard(m.parentNode);
-    });
-    pane.addEventListener('keydown', function(e){
-      if((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('cmain')){ e.preventDefault(); toggleCard(e.target.parentNode); }
-    });
   });
   /* ---------- 분야 칩 슬라이드 판(Board) — 오늘의 후보·새 채널이 같은 공통 부품을 쓴다 ---------- */
   var GROUPS = [['en',false,'해외 · 롱폼'],['kr',false,'국내 · 롱폼'],['en',true,'해외 · 숏폼'],['kr',true,'국내 · 숏폼']];
@@ -4827,7 +4814,7 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
       var cats = dayCats(), idx = cats.indexOf(st.cat), panel = q('.cpanel'); if(!panel) return;
       if(idx < 0){ panel.innerHTML = ''; return; }
       panel.innerHTML = groupsOf(st.cat).map(function(g){
-        return '<div class="grp"><h3 class="grph">'+g.name+' <span class="gcnt">'+g.items.length+'편</span></h3><div class="clist">'+g.items.map(function(x,i){ return card(x, (i+1)+'위'); }).join('')+'</div></div>';
+        return '<div class="grp"><h3 class="grph">'+g.name+' <span class="gcnt">'+g.items.length+'편</span></h3><div class="grid">'+g.items.map(function(x,i){ return card(x, (i+1)+'위'); }).join('')+'</div></div>';
       }).join('');
       pane.querySelectorAll('.cchip').forEach(function(b){ var on = b.getAttribute('data-c')===st.cat; b.classList.toggle('on', on); b.setAttribute('aria-selected', on?'true':'false'); });
       pane.querySelectorAll('.cpick').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-c')===st.cat); });
@@ -4963,7 +4950,7 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
     ['#topAuthBtn','login'],['#hMenuAuth','login'],['#authSubmit','login_submit'],['#authLogout','logout'],['#authClose','login_close'],['#authResetLink','login_reset'],['#authPwToggle','login_pw'],['#authTabs button','login_tab'],['#acctSubmit','acct_submit'],['#rsSubmit','reset_submit'],
     ['#menuBtn','menu'],['#hMenuClose','menu_close'],['#hMenuBk','menu_close'],['#hMenuTrend','menu_trend'],['#hMenuRefresh','menu_refresh'],['#hMenu [data-guide]','guide'],
     ['.gsnav button','guide_tab'],['#gsClose','guide_close'],['#gsMenu','guide_menu'],['#gsTrend','guide_trend'],['#archFull','guide_full'],
-    ['.top-pill.strategy','strategy'],['#fabTop','top'],['#fabFilter','filter_fab'],
+    ['.top-pill.strategy','strategy'],
     ['#planSave','plan_save'],['#planGen','plan_gen'],['#planCopy','plan_copy'],['#planDelete','plan_delete'],['#planClose','plan_close'],['#planTabs button','plan_tab'],['#auditClose','verify_close'],
     ['.chip2','filter'],['#gpanel .gx','close']
   ];
@@ -4971,8 +4958,6 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
     var el = e.target; if(!el || !el.closest) return;
     var tb = el.closest('.tab');
     if(tb){ var pn = tb.getAttribute('data-pane'); window.track('tab:'+(TABS[pn]||pn), TABS[pn]||pn); return; }
-    var cm = el.closest('.cmain');
-    if(cm){ if(!cm.parentNode.classList.contains('open')) window.track('card_open'); return; }
     for(var i=0;i<MAP.length;i++){
       if(el.closest(MAP[i][0])){
         if(MAP[i][1]==='play' && !/^https?:$/.test(location.protocol)) return;
