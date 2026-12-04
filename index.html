@@ -3860,7 +3860,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     var i = find(vid);
     if(i < 0){ toast('보관함에서 영상을 찾지 못했습니다.'); return; }
     var e = store[i];
-    planVid = vid; planOutput = ''; planDraft = {};
+    planVid = vid; planOutput = ''; planDraft = {}; planType = '';
     $('planVTitle').textContent = e.title || vid;
     $('planThumb').src = 'https://i.ytimg.com/vi/' + encodeURIComponent(vid) + '/hqdefault.jpg';
     $('planThumb').alt = e.title || vid;
