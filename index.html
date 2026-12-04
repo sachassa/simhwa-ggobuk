@@ -1230,6 +1230,24 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
   background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:11.5px;color:#93a89c}
 .aacct-row b{color:#eafff3;font-size:12.5px;font-weight:900}
 .aacct .asubmit{height:40px;font-size:13px}
+/* 🔑 비밀번호 초기화 · 변경 (2026-12-04) */
+.alink{display:block;width:100%;margin:-4px auto 0;padding:8px 4px;background:none;border:0;color:#8fd6b2;
+  font:inherit;font-size:11.5px;font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer;
+  line-height:1.45;-webkit-tap-highlight-color:transparent}
+.alink:hover,.alink:focus-visible{color:#c8ffdf}
+#authResetBox{display:none;flex-direction:column;gap:11px}
+#authResetBox.show{display:flex}
+#authResetBox .rnotes{margin:0;font-size:11px;color:#7f9a8c;line-height:1.6}
+#authResetBox .rnotes b{color:#c8e6d5}
+.apwsec{display:none;flex-direction:column;gap:9px;padding:11px;border-radius:11px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.apwsec.show{display:flex}
+.apwsec .afield input{height:38px;font-size:13px}
+.apwsec .asubmit{height:40px;font-size:13px}
+#authPwToggle{height:40px;font-size:13px;background:rgba(62,224,139,.12);border-color:rgba(62,224,139,.45);color:#d8ffe9;box-shadow:none}
+@media (max-width:400px){
+  .alink{font-size:11px;padding:7px 2px}
+}
 </style>
 </head>
 <body>
@@ -1486,8 +1504,9 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
               <li><b>톡방 닉네임</b>(1회 대조 · 중복 가입 방지), <b>아이디</b>(영문·숫자 3자+), <b>비밀번호</b>(6자+)를 입력합니다.</li>
               <li><b>자동로그인</b>을 체크하면 앱/브라우저를 닫아도 유지되고, 끄면 닫을 때 자동 로그아웃됩니다.</li>
               <li>로그인 후 상단 우측 <b>나가기 아이콘</b>을 누르면 로그아웃 확인창이 뜹니다.</li>
+              <li><b>비밀번호를 잊었을 때</b>는 로그인 창 아래 <span class="key">비밀번호를 잊으셨나요?</span>를 눌러 <b>톡방 닉네임 + 아이디 + 새 비밀번호</b>를 입력하면 바로 바뀝니다. 로그인한 상태에서는 계정 화면의 <b>🔒 비밀번호 변경</b>에서 바꿀 수 있습니다.</li>
             </ol>
-            <p class="pwatip">⚠️ 개인정보를 받지 않으므로 비밀번호 분실 시 찾을 수 없습니다. 꼭 따로 메모해 두세요.</p>
+            <p class="pwatip">⚠️ <b>아이디까지</b> 잊은 경우에만 톡방장에게 문의해 주세요. 비밀번호는 <b>비밀번호 초기화</b>에서 톡방 닉네임·아이디 확인 후 직접 다시 정할 수 있습니다.</p>
           </article>
           <article class="pwa">
             <div class="pwahd"><span class="pwaos ios">SAVE</span><h3>② ❤️ 찜 · 내 보관함</h3></div>
@@ -1551,10 +1570,30 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
         <input id="authAuto" type="checkbox" checked style="width:15px;height:15px;accent-color:#19c37d;cursor:pointer">
         <span>자동로그인 (브라우저·앱 닫아도 유지)</span>
       </label>
-      <p class="anote">이메일·전화번호·이름은 받지 않습니다. <b>아이디·비밀번호</b>와 가입 확인용 <b>톡방 닉네임(1회)</b>만 사용합니다. 비밀번호를 잊으면 찾을 수 없으니 따로 적어 두세요.</p>
+      <p class="anote">이메일·전화번호·이름은 받지 않습니다. <b>아이디·비밀번호</b>와 가입 확인용 <b>톡방 닉네임(1회)</b>만 사용합니다. 비밀번호를 잊으셨다면 <b>'비밀번호 초기화'</b>에서 톡방 닉네임·아이디 확인 후 새로 정할 수 있습니다.</p>
       <div class="amsg" id="authMsg"></div>
       <button class="asubmit" id="authSubmit" type="button">로그인</button>
+      <button class="alink" id="authResetLink" type="button">비밀번호를 잊으셨나요? · 비밀번호 초기화</button>
       <div class="aacct" id="authAcct"></div>
+
+      <div id="authResetBox">
+        <p class="rnotes">톡방에서 쓰는 <b>닉네임</b>과 가입할 때 정한 <b>아이디</b>가 명단과 일치하면 새 비밀번호로 바꿀 수 있습니다.<br>아이디까지 잊으셨다면 톡방장에게 문의해 주세요.</p>
+        <label class="afield"><span>톡방 닉네임</span>
+          <input id="rsNick" type="text" inputmode="text" autocomplete="off" maxlength="30" placeholder="톡방에서 쓰는 닉네임" spellcheck="false">
+        </label>
+        <label class="afield"><span>아이디</span>
+          <input id="rsUser" type="text" inputmode="text" autocomplete="username" maxlength="20" placeholder="영문·숫자 3자 이상" spellcheck="false">
+        </label>
+        <label class="afield"><span>새 비밀번호</span>
+          <input id="rsPass" type="password" autocomplete="new-password" maxlength="72" placeholder="6자 이상">
+        </label>
+        <label class="afield"><span>새 비밀번호 확인</span>
+          <input id="rsPass2" type="password" autocomplete="new-password" maxlength="72" placeholder="한 번 더 입력">
+        </label>
+        <div class="amsg" id="rsMsg"></div>
+        <button class="asubmit" id="rsSubmit" type="button">비밀번호 초기화</button>
+        <button class="alink" id="rsBack" type="button">← 로그인으로 돌아가기</button>
+      </div>
     </div>
   </div>
 </div>
@@ -3378,26 +3417,46 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
   function setAuthMode(mode){
     authMode = mode;
     var tabs = $('authTabs'), user = $('authUser'), pass = $('authPass'), note = document.querySelector('#authBody .anote'),
-        submit = $('authSubmit'), acct = $('authAcct'), nickField = $('authNickField');
+        submit = $('authSubmit'), acct = $('authAcct'), nickField = $('authNickField'),
+        resetLink = $('authResetLink'), resetBox = $('authResetBox');
     var fields = [user, pass].map(function(x){ return x ? x.closest('.afield') : null; });
     var account = mode === 'account' && auth && auth.access_token;
-    if(tabs) tabs.style.display = account ? 'none' : 'flex';
-    fields.forEach(function(f){ if(f) f.style.display = account ? 'none' : 'flex'; });
-    if(nickField) nickField.style.display = (account || mode !== 'signup') ? 'none' : 'flex';
+    var reset = mode === 'reset';
+    var plain = !account && !reset;
+    if(tabs) tabs.style.display = plain ? 'flex' : 'none';
+    fields.forEach(function(f){ if(f) f.style.display = plain ? 'flex' : 'none'; });
+    if(nickField) nickField.style.display = (plain && mode === 'signup') ? 'flex' : 'none';
     var autoRow = document.querySelector('#authBody .aauto');
-    if(autoRow) autoRow.style.display = account ? 'none' : 'flex';
-    if(note) note.style.display = account ? 'none' : 'block';
-    if(submit) submit.style.display = account ? 'none' : 'inline-flex';
+    if(autoRow) autoRow.style.display = plain ? 'flex' : 'none';
+    if(note) note.style.display = plain ? 'block' : 'none';
+    if(submit) submit.style.display = plain ? 'inline-flex' : 'none';
+    if(resetLink) resetLink.style.display = (plain && mode === 'login') ? 'block' : 'none';
+    if(resetBox) resetBox.classList.toggle('show', reset);
     if(acct) acct.classList.toggle('show', !!account);
     if(account){
       acct.innerHTML = '<div class="aacct-row"><span>아이디</span><b>@'+esc(auth.username)+'</b></div>'+
         '<div class="aacct-row"><span>톡방 닉네임</span><b>'+esc(auth.nick || '—')+'</b></div>'+
         '<div class="aacct-row"><span>보관함</span><b>'+store.length+'편 · 서버 동기화</b></div>'+
         '<div class="aacct-row"><span>저장 위치</span><b>이 브라우저 + 내 계정</b></div>'+
+        '<button class="asubmit" type="button" id="authPwToggle">🔒 비밀번호 변경</button>'+
+        '<div class="apwsec" id="authPwSec">'+
+          '<label class="afield"><span>새 비밀번호</span><input id="acctPass" type="password" autocomplete="new-password" maxlength="72" placeholder="6자 이상"></label>'+
+          '<label class="afield"><span>새 비밀번호 확인</span><input id="acctPass2" type="password" autocomplete="new-password" maxlength="72" placeholder="한 번 더 입력"></label>'+
+          '<div class="amsg" id="acctMsg"></div>'+
+          '<button class="asubmit" type="button" id="acctSubmit">이 비밀번호로 변경</button>'+
+        '</div>'+
         '<button class="asubmit danger" type="button" id="authLogout">로그아웃</button>'+
         '<p class="anote">로그아웃해도 이 브라우저의 찜 목록은 그대로 남습니다. 로그인 없이도 찜·보관함은 계속 쓸 수 있습니다.</p>';
       var lo = $('authLogout'); if(lo) lo.onclick = logout;
-    } else {
+      var pt = $('authPwToggle');
+      if(pt) pt.onclick = function(){
+        var sec = $('authPwSec'); if(!sec) return;
+        var on = sec.classList.toggle('show');
+        pt.textContent = on ? '🔒 비밀번호 변경 닫기' : '🔒 비밀번호 변경';
+        if(on){ var f = $('acctPass'); if(f) setTimeout(function(){ f.focus(); }, 40); }
+      };
+      var psbtn = $('acctSubmit'); if(psbtn) psbtn.onclick = submitPasswordChange;
+    } else if(plain){
       if(tabs) tabs.querySelectorAll('.atab').forEach(function(b){
         var on = b.getAttribute('data-am') === (mode==='signup'?'signup':'login');
         b.classList.toggle('on', on);
@@ -3413,6 +3472,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
       }
     }
     setAuthMsg('', '');
+    if(reset) setRsMsg('', '');
   }
   function openAuth(mode){
     var m = $('authModal'); if(!m) return;
@@ -3420,7 +3480,9 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     setAuthMode(mode || 'login');
     m.classList.add('show');
     document.body.style.overflow = 'hidden';
-    if(mode !== 'account'){
+    if(mode === 'reset'){
+      setTimeout(function(){ var n = $('rsNick'); if(n) n.focus(); }, 60);
+    } else if(mode !== 'account'){
       setTimeout(function(){ var u = $('authUser'); if(u) u.focus(); }, 60);
     }
   }
@@ -3449,6 +3511,83 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     var job = authMode === 'signup' ? signup(u, p, nick) : login(u, p, false);
     job.then(function(){ btn.disabled = false; btn.textContent = label; })
        .catch(function(e){ btn.disabled = false; btn.textContent = label; setAuthMsg(errText(e), 'err'); });
+  }
+  /* --- 🔑 비밀번호 초기화(비로그인) --- */
+  function setRsMsg(msg, kind){
+    var el = $('rsMsg'); if(!el) return;
+    el.className = 'amsg' + (msg ? (' show ' + (kind||'')) : '');
+    el.textContent = msg || '';
+  }
+  function setAcctMsg(msg, kind){
+    var el = $('acctMsg'); if(!el) return;
+    el.className = 'amsg' + (msg ? (' show ' + (kind||'')) : '');
+    el.textContent = msg || '';
+  }
+  function submitReset(){
+    var nick = ($('rsNick') && $('rsNick').value || '').trim();
+    var u = ($('rsUser') && $('rsUser').value || '').trim().toLowerCase();
+    var p = ($('rsPass') && $('rsPass').value) || '';
+    var p2 = ($('rsPass2') && $('rsPass2').value) || '';
+    if(!nick){ setRsMsg('톡방 닉네임을 입력해 주세요.', 'err'); if($('rsNick')) $('rsNick').focus(); return; }
+    if(!/^[a-z0-9]{3,20}$/.test(u)){ setRsMsg('아이디는 영문·숫자 3자 이상 20자 이하로 입력해 주세요.', 'err'); if($('rsUser')) $('rsUser').focus(); return; }
+    if(p.length < 6){ setRsMsg('새 비밀번호는 6자 이상으로 입력해 주세요.', 'err'); if($('rsPass')) $('rsPass').focus(); return; }
+    if(p !== p2){ setRsMsg('새 비밀번호가 서로 다릅니다. 확인 칸을 다시 입력해 주세요.', 'err'); if($('rsPass2')) $('rsPass2').focus(); return; }
+    var btn = $('rsSubmit');
+    if(btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
+    setRsMsg('톡방 닉네임·아이디를 확인하는 중…', 'ok');
+    rpc('reset_member_password', {p_nick: nick, p_username: u, p_new_password: p}).then(function(j){
+      if(btn){ btn.disabled = false; btn.textContent = '비밀번호 초기화'; }
+      var r = rpcResult(j);
+      if(r.ok === true || r.ok === 'true'){
+        toast('🔑 비밀번호를 바꿨습니다. 새 비밀번호로 로그인해 주세요.');
+        setAuthMode('login');
+        if($('authUser')) $('authUser').value = u;
+        setAuthMsg('비밀번호를 바꿨습니다. 새 비밀번호로 로그인해 주세요.', 'ok');
+        var pf = $('authPass'); if(pf) setTimeout(function(){ pf.focus(); }, 80);
+        return;
+      }
+      setRsMsg(r.message || '톡방 닉네임 또는 아이디가 일치하지 않습니다.', 'err');
+    }, function(e){
+      if(btn){ btn.disabled = false; btn.textContent = '비밀번호 초기화'; }
+      var m = (e && e.message) || '';
+      if(/Could not find|does not exist|PGRST202|404/i.test(m)){
+        setRsMsg('비밀번호 초기화 기능이 서버에 아직 준비되지 않았습니다. 잠시 후 다시 시도해 주세요.', 'err');
+        return;
+      }
+      setRsMsg(errText(e), 'err');
+    });
+  }
+  /* --- 🔒 로그인 상태 비밀번호 변경 (Supabase Auth PUT /user) --- */
+  function changePassword(p){
+    return ensureToken().then(function(ok){
+      if(!ok) throw displayErr('로그인이 만료되었습니다. 다시 로그인한 뒤 시도해 주세요.');
+      return fetch(SB_URL + '/auth/v1/user', {
+        method:'PUT',
+        headers:{apikey:SB_KEY, Authorization:'Bearer '+auth.access_token, 'Content-Type':'application/json'},
+        body: JSON.stringify({password: p})
+      }).then(readJson);
+    });
+  }
+  function submitPasswordChange(){
+    var p = ($('acctPass') && $('acctPass').value) || '';
+    var p2 = ($('acctPass2') && $('acctPass2').value) || '';
+    if(p.length < 6){ setAcctMsg('새 비밀번호는 6자 이상으로 입력해 주세요.', 'err'); if($('acctPass')) $('acctPass').focus(); return; }
+    if(p !== p2){ setAcctMsg('새 비밀번호가 서로 다릅니다. 확인 칸을 다시 입력해 주세요.', 'err'); if($('acctPass2')) $('acctPass2').focus(); return; }
+    var btn = $('acctSubmit');
+    if(btn){ btn.disabled = true; btn.textContent = '변경 중…'; }
+    changePassword(p).then(function(){
+      if(btn){ btn.disabled = false; btn.textContent = '이 비밀번호로 변경'; }
+      var a = $('acctPass'), b = $('acctPass2');
+      if(a) a.value = ''; if(b) b.value = '';
+      setAcctMsg('비밀번호를 바꿨습니다. 지금부터 이 비밀번호로 로그인됩니다.', 'ok');
+      toast('🔒 비밀번호를 바꿨습니다.');
+    }, function(e){
+      if(btn){ btn.disabled = false; btn.textContent = '이 비밀번호로 변경'; }
+      var m = (e && e.message) || '';
+      if(/nonce|reauthenticat/i.test(m)) setAcctMsg('보안 설정 때문에 여기서는 바꿀 수 없습니다. 로그아웃 후 [비밀번호 초기화]를 이용해 주세요.', 'err');
+      else if(e && e.display) setAcctMsg(e.message, 'err');
+      else setAcctMsg(errText(e), 'err');
+    });
   }
   function updateAuthUI(){
     var item = $('hMenuAuth');
@@ -3516,6 +3655,14 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
       b.addEventListener('click', function(){ setAuthMode(b.getAttribute('data-am') === 'signup' ? 'signup' : 'login'); });
     });
     var submit = $('authSubmit'); if(submit) submit.addEventListener('click', submitAuth);
+    var resetLink = $('authResetLink');
+    if(resetLink) resetLink.addEventListener('click', function(){ setAuthMode('reset'); var n = $('rsNick'); if(n) setTimeout(function(){ n.focus(); }, 40); });
+    var rsBack = $('rsBack'); if(rsBack) rsBack.addEventListener('click', function(){ setAuthMode('login'); });
+    var rsSubmit = $('rsSubmit'); if(rsSubmit) rsSubmit.addEventListener('click', submitReset);
+    ['rsNick','rsUser','rsPass','rsPass2'].forEach(function(id){
+      var el = $(id); if(!el) return;
+      el.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); submitReset(); } });
+    });
     var pass = $('authPass');
     if(pass) pass.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); submitAuth(); } });
     var user = $('authUser');
