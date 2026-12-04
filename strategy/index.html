@@ -1245,11 +1245,14 @@ window.addEventListener('storage', function(e){
     var fr = el('fr-star');
     if(!fr) return;
     var src = STAR_SRC[v] || STAR_SRC.v2;
-    fr.__ro = null; fr.__watched = false;
-    fr.removeAttribute('data-h');
-    fr.setAttribute('data-src', src);
-    fr.style.height = '70vh';
-    fr.setAttribute('src', src);
+    var changed = fr.getAttribute('src') !== src;
+    if(changed){
+      fr.__ro = null; fr.__watched = false;
+      fr.removeAttribute('data-h');
+      fr.setAttribute('data-src', src);
+      fr.style.height = '70vh';
+      fr.setAttribute('src', src);
+    }
     Array.prototype.forEach.call(document.querySelectorAll('[data-pbv]'), function(a){
       a.setAttribute('aria-current', a.getAttribute('data-pbv') === v ? 'true' : 'false');
     });
@@ -1269,16 +1272,19 @@ window.addEventListener('storage', function(e){
   window.SGPBX = { onTab: onTab, fit: fit };
 
   /* 딥링크: strategy/#longform · #star · #star-v1 */
-  function boot(){
-    var map = { '#longform':'playbook-longform', '#star':'playbook-star', '#star-v1':'playbook-star' };
-    var cat = map[location.hash];
+  var HASH_TO_CAT = { '#longform':'playbook-longform', '#star':'playbook-star', '#star-v1':'playbook-star' };
+  function route(){
+    var cat = HASH_TO_CAT[location.hash];
     if(!cat) return;
     var chip = document.querySelector('.f[data-cat="' + cat + '"]');
-    if(chip) chip.click();
+    if(chip && chip.getAttribute('aria-selected') !== 'true') chip.click();
+    else openFrame(VIEWS[cat].frame);
     if(location.hash === '#star-v1') setStarVersion('v1');
   }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  window.addEventListener('hashchange', route);
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', route);
+  else route();
 })();
 </script>
 </body>
