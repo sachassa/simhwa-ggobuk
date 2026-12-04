@@ -304,7 +304,9 @@ Supabase 접속 정보는 **`index.html` 안에 publishable 키로 인라인**�
   - 이번 주: `EgQIAxAB`
   - 이번 달: `EgQIBBAB`
   - Shorts: `EgIYAQ`
-- 현재 크롤러는 **29개 분야(2026-12-04 기준, `AI 수익화·부업` 포함) × 국내 3 + 해외 3 = 178시드**(일부 분야 시드 보강), 이번 주 필터, 병렬 10스레드로 검색 결과의 `ytInitialData`를 파싱한다(제목·채널·채널ID·조회수 텍스트·게시 경과·길이).
+- 현재 크롤러는 **43개 분야 × 롱폼 국내 3 + 해외 3 (258시드, 이번 주 관련도순 + 이번 주 조회수순 두 번) + 쇼츠 258시드**, 병렬 10스레드로 검색 결과의 `ytInitialData`를 파싱한다(제목·채널·채널ID·조회수 텍스트·게시 경과·길이). 한 번 비어 오면 2초 뒤 한 번 더 요청한다.
+- 찾는 길이 셋 더 있다(모두 0유닛): ① **적중 확장** — 목표 모양(7일 안·조회수 10만 이상, 또는 최신 `data/{날짜}.json` 카드)으로 보이는 후보 최대 20편의 제목 낱말 3개로 재검색, `query="expand:<vid>"` ② **관련 영상** — 같은 후보 최대 20편의 watch 페이지 옆 목록(`lockupViewModel`)을 읽는다, 깊이 1, `query="related:<vid>"`·`cat_source="related"`(원 영상 분야를 임시로 붙임) ③ **넓은 낱말** — 분야 없는 낱말(`BROAD_LONG` 16·`BROAD_SHORTS` 10) + 이번 주 + 조회수순, `query="broad:<낱말>"`·`cat_source="broad"`·분야는 제목 낱말로 맞추고 못 맞추면 `기타`. 지난 회차에 확장·관련으로 쓴 영상은 건너뛴다.
+- 풀 항목에 `track`(제목에 한글이 있으면 `kr`, 없으면 `en`)을 더했다. 같은 영상이 다시 나와도 **처음 찾은 분야·검색어를 지킨다**. 5,000편 상한은 분야마다 고르게 나눠 자른다(분야 안에서는 최근 수집 → 올린 지 얼마 안 된 것 → 조회수 순). 검색어별 결과 수와 길별 집계는 `data/crawl_query_stats.json`.
 - 저장: 로컬 `data/crawled_pool.json` 최대 5,000편(최신·조회수 순), Supabase `crawled_pool` 최대 2,000행 upsert(`on_conflict=vid`).
 - 실측(2026-12-03): 126+44(쇼츠) 시드로 1회 6.9초에 **신규 1,916편**, 시간당 약 950편 수집, API 0유닛. 2026-12-04에 `괴담·공포·실화`·`AI 리얼일상`·`AI 수익화·부업` 등과 신규 5분야 시드를 더해 **178+44**가 됐다.
 
@@ -1413,6 +1415,7 @@ PY
 | 12-04 | **`🧭 전략` 화면 재구성 — 방구석 크리에이터 17 · 🌍 해외 크리에이터 6 · 🎬 롱폼 포맷 확장 · 🌟 스타·셀럽 플레이북(탭)**. `실전 판독 기준`(b1·b2)은 화면에서 제외 | 다워니님 지시 — 실전 판독 기준은 빼라는 지시 |
 | 12-04 | **Supabase `strategies` 테이블 + `scripts/sync_strategies.py`** — 전략·플레이북을 카테고리별로 구분 저장(공개 읽기). 적재 대상은 `bang` 17 · `global` 6 · `playbook_longform` 1 · `playbook_star` 1 = 25행, `rule` 은 넣지 않는다 | "전략 데이터 DB 구분 저장 및 연동" |
 | 12-04 | **플레이북 두 탭을 원문 HTML 그대로 되돌림** — `strategy/pages/{longform,star,star-v1}.html`(첨부 원본과 sha256 동일) + iframe 높이 자동 동기화, 스타 v1/v2 전환 링크. 변환판 `playbooks.js`·`playbooks.css` 삭제 | "그냥 이건 원문 html 스타일대로 넣어줘 기능도 똑같이 유지되게" |
+| 12-04 | **크롤러 개편 — 조회수순 검색·시드 롤러·적중 확장·관련 영상·넓은 낱말, 분야별 균등 5,000편, `track`·검색어별 통계** — 한 회차 요청 약 302 → 약 840(로컬 약 2분 20초) | 운영자 "추천으로 해죠"·"해보자 그리고 결과를 보고 판단하자" (OP-20261204-012). 목표 모양(30일·10만·구독 1만 이하·10배)이 DB의 10%뿐 |
 | 12-04 | **`🎯 첫 영상 후보` 탭 신설(운영자 12-03 고르기 기준, 12-04 "추천으로 해죠")** — Supabase `videos` 직접 읽기, 6기준 + 종합순, 분야·국내해외 배분 없음 | 기존 탭은 운영자가 고른 꼴에 12~26%만 맞음 (OP-20261204-012) |
 | 12-04 | **추천·신생 탭은 칸 수(분야당 5~6편·국내해외·롱폼쇼츠 50:50)보다 기준을 먼저 본다 — 기준 미달로 채우지 말고 빈칸으로 둔다** | 운영자 "추천으로 해죠" (§4.9) |
 
@@ -1432,15 +1435,15 @@ PY
 10. `meta.total/long/short/ai/molim/non/na`를 다시 센다.
 11. 중복 제거·50:50·채널 1편을 확인한다.
 
-## 부록 B. 크롤러 시드 (2026-12-04 기준 29분야 178시드 · 국내 3 + 해외 3)
+## 부록 B. 크롤러 시드 (2026-12-04 개편: 43분야 · 롱폼 국내 3 + 해외 3 = 258 · 쇼츠 국내 3 + 해외 3 = 258)
 
 | 분야 | 국내 시드 | 해외 시드 |
 |---|---|---|
 | 해외 반응·국뽕 | 해외반응 한국 · 일본반응 한국 · 외국인 반응 한국 | foreigner reaction Korea · why Korea is · Korean culture reaction |
 | 사연 | 사이다 사연 오디오북 · 인생사연 감동사연 · 시댁 이혼 사연 | reddit revenge story · entitled boss story · heartwarming family story |
 | 경제 | 경제 위기 전망 · 일본 1인 사업 부자 · 부동산 금리 폭락 | why economy collapsing · hidden billionaire business · financial crisis explained |
-| 테크·AI·IT | AI 충격 최신 · AI 자동화 혁명 · 중국 신기술 IT | AI simulation experiment · new AI technology breakthrough · future tech documentary |
-| 과학·우주 | 우주 미스터리 과학 · 보이저 블랙홀 우주 · 지구 멸망 과학 다큐 | space mystery documentary · what alien life look like · deep ocean science mystery |
+| 테크·AI·IT | AI 충격 최신 · 중국 신기술 IT · AI 문명 시뮬레이션 | future tech documentary · if AI dropped in stone age 3d · AI simulation experiment |
+| 과학·우주 | 지구 멸망 과학 다큐 · 만약 인류가 3D 애니메이션 · 우주 미스터리 과학 | what alien life look like · space mystery documentary · humanity simulation 3d animation |
 | 역사 | 한국사 숨겨진 이야기 · 조선시대 미스터리 역사 · 세계사 충격 사건 | forgotten history documentary · ancient mystery uncovered · untold WW2 story |
 | 미스테리 | 미제사건 미스테리 · 기묘한 이야기 실화 · 미스터리 수면용 몰아보기 | unsolved disappearance mystery · creepy true mystery documentary · declassified CIA mystery |
 | 범죄·법 | 실제 사건 범죄 다큐 · 사이코패스 범죄 실화 · 법원 판결 충격 실화 | true crime bodycam · interrogation crime documentary · cold case solved |
@@ -1458,11 +1461,22 @@ PY
 | 동물 | 야생 동물 놀라운 순간 · 강아지 고양이 감동 실화 · 멸종위기 동물 다큐 | wild animal rescue story · rare nature wildlife documentary · smartest animal behavior |
 | 영화·드라마 해설 | 영화 결말포함 요약 · 애니메이션 1시간 몰아보기 · AI 드라마 단편 영화 | movie recap sci-fi explained · anime lore story explained · AI short film cinematic |
 | 괴담·공포·실화 | 무서운 이야기 실화 · 귀신 실화 괴담 · 전설 야담 도시전설 | scary true stories · creepy ghost stories · urban legends true stories |
-| AI 리얼일상 | AI 브이로그 일상 · AI 사람 쇼핑 영상 · AI 생성 리얼 영상 | veo 3 ai vlog · ai generated human shopping · sora ai realistic daily life |
-| AI 수익화·부업 | AI 부업 돈버는법 · AI 자동화 수익화 · 클로드 AI 활용 돈벌기 | make money with ai agents · ai automation side hustle · ai tools make money |
+| 🤖 AI 리얼일상 | AI 브이로그 일상 · AI 사람 쇼핑 영상 · AI 생성 리얼 영상 | veo 3 ai vlog · ai generated human shopping · sora ai realistic daily life |
+| 💰 AI 수익화·부업 | AI 부업 돈버는법 · AI 자동화 수익화 · 클로드 AI 활용 돈벌기 | make money with ai agents · ai automation side hustle · ai tools make money |
 
+| 명상·힐링 | 명상 수면 음악 · 마음 치유 힐링 이야기 · 불안 다스리는 호흡법 | guided sleep meditation · anxiety relief breathing · healing relaxing nature sounds |
+| 심리·인간관계 | 사람 심리 읽는 법 · 인간관계 손절 신호 · 말 잘하는 사람 심리 | body language psychology · toxic relationship signs · why people ghost you |
+| 연애·결혼 | 연애 심리 남자 여자 · 이별 후 재회 심리 · 결혼 현실 부부 갈등 | dating psychology men women · signs he loves you · marriage red flags |
+| 유튜브·크리에이터 | 유튜브 알고리즘 수익 · 구독자 늘리는 법 · 쇼츠 조회수 올리는 법 | youtube algorithm explained · grow youtube channel from zero · faceless youtube automation |
+| 육아·가족 | 육아 훈육 방법 · 아이 교육 부모 습관 · 고부갈등 가족 이야기 | parenting tips toddler · raising smart kids habits · family conflict story |
+| 정치 | 정치 이슈 분석 · 국제정세 전망 · 선거 여론 분석 | geopolitics explained · world politics analysis · election explained |
+| 종교·영성 | 불교 법문 말씀 · 성경 말씀 묵상 · 영적 깨달음 이야기 | bible stories explained · buddhist teachings · spiritual awakening signs |
+| 창업·사업 | 소자본 창업 아이템 · 사업 성공 실패 사례 · 1인 사업 수익 | small business ideas · startup failure lessons · how to start online business |
+| 철학·인문 | 철학 인생 조언 · 니체 쇼펜하우어 명언 · 인문학 강의 요약 | philosophy explained · Nietzsche wisdom · meaning of life philosophy |
+
+> 위 9분야(명상·힐링 ~ 철학·인문)는 롱폼 시드가 없던 분야라 12-04에 3+3을 새로 넣었다. `유튜브·크리에이터`는 §3.1의 스튜디오 25개 가운데 하나라 그대로 둔다(12-04 화면 `meta.cats`에는 아직 없음). 분야 이름은 화면 표기를 따른다(`💰 AI 수익화·부업`·`🤖 AI 리얼일상`). 넓은 낱말·관련 영상으로 찾은 것 중 제목으로 분야를 못 맞춘 것은 `기타`로 둔다(화면 `meta.cats`에 없는 이름).
 > 신규 5분야(`🍳 음식·레시피`·`🚗 자동차·모빌리티`·`🏠 인테리어·집꾸미기`·`🐾 반려동물`·`🎮 게임·e스포츠`) 시드는 §3.2-b 참고.
-> 쇼츠는 별도 `sp=EgIYAQ` 시드 86개(`SHORTS_SEEDS`)를 크롤러 기본 회차에 함께 돌린다(2026-12-04 확정, `CRAWL_SHORTS=0`으로 해제). 결과는 `shortsLockupViewModel` 선반 파서로 `kind=shorts` 항목을 만든다.
+> 쇼츠는 분야마다 국내 3 + 해외 3(`SHORTS_SEEDS_BY_CAT`, 모두 `#shorts` 붙임, 258개)을 `sp=EgQIAxgB`(이번 주·4분 미만)로 크롤러 기본 회차에 함께 돌린다(`CRAWL_SHORTS=0`으로 해제). 결과는 `shortsLockupViewModel` 선반 파서로 `kind=shorts` 항목을 만든다. 롱폼 시드는 이번 주 관련도순(`EgQIAxAB`)과 이번 주 조회수순(`CAMSBAgDEAE%3D`)으로 두 번 돌린다. **쇼츠 + 조회수순 필터는 결과가 0편이라 쓸 수 없다**(시험). 시드 전체는 `scripts/crawl_pool.py`의 `LONG_SEEDS`·`SHORTS_SEEDS_BY_CAT`.
 
 ## 부록 C. 중복 제거 알고리즘
 
