@@ -1070,6 +1070,19 @@ grant all on public.daily_rankings to service_role;   -- 없으면 REST가 403(4
 - RLS는 **켜고 정책 없음**: publishable 키로는 읽기·쓰기 불가, `secret_key`(service_role)는 통과. 화면에서 읽어야 하면 파일 주석의 select 정책을 실행한다.
 - 2026-12-04 백필 완료: `2026-12-02` 210행 + `2026-12-03` 232행 = **442행**(재실행해도 upsert로 같은 442행). 12-03은 12-02 대비 `UP 4 · DOWN 7 · NEW 221`(두 회차 모두 카드에 뜬 영상이 12편뿐이라 대부분 NEW).
 
+### 8.8 인증·보관함 구조
+
+- 로그인: Supabase Auth 이메일/비밀번호. 아이디를 `{id}@simhwa.local`로 변환해 쓴다(이메일·전화번호 수집 없음).
+- 회원가입: `allowed_members`의 톡방 닉네임과 대조 → `check_member_nickname(p_nick)` → 계정 생성 → `claim_member_nickname(p_nick)`로 1회 사용 처리.
+- **비밀번호 초기화(2026-12-04)**: 비로그인 상태에서 `public.reset_member_password(p_nick, p_username, p_new_password)` RPC 호출. 톡방 닉네임(`lower(trim())` 정규화 — 가입 검증과 동일 규칙)으로 `allowed_members.claimed_by`를 찾고, 그 `auth.users.email`이 `lower(trim(p_username))||'@simhwa.local'`과 일치할 때만 `encrypted_password`를 `extensions.crypt(pw, extensions.gen_salt('bf'))`로 교체한다. 6자 미만·72바이트 초과는 거부, 불일치는 어느 쪽이 틀렸는지 알려주지 않는 동일 문구(`not_member`)로 응답. DDL 원본 `scripts/sql/create_reset_member_password.sql`(재실행 안전). anon·authenticated에 EXECUTE 부여.
+  - 로그인 상태 변경은 프론트에서 `PUT /auth/v1/user`(Bearer access_token)로 처리한다(계정 화면 `🔒 비밀번호 변경`). 프로젝트에 Secure password change(nonce)가 켜지면 이 경로가 막히고 초기화 경로로 안내한다.
+- 로그인 없이도 **찜·보관함은 localStorage로 동작**한다(`simhwa_bookmarks_v1`). 로그인하면 서버와 병합한다.
+- `bookmarks` 저장 형태는 DB 컬럼 변형을 견디도록 4가지를 순서대로 시도한다: `uid_payload` → `uid_memo` → `vid_payload` → `vid_memo`(마지막 성공 형태를 `simhwa_remote_shape_v1`에 기억).
+- Supabase 프로젝트 설정에서 **Confirm email은 꺼야** 가입 직후 로그인이 된다. 켜져 있으면 앱이 안내 문구를 띄운다.
+- `allowed_members` 명단·`bookmarks` 내용은 **개인정보**다. 문서·로그·보고에 옮겨 적지 않는다.
+
+---
+
 ### 8.9 `strategies` — `🧭 전략` 화면 데이터 (2026-12-04 구축)
 
 `🧭 전략` 화면의 전략 카드와 플레이북을 **카테고리별로 구분해** 담는 표다. 원본은 저장소의 `strategy/index.html`(`var STRATS`)·`strategy/playbooks.js`(`var LF`·`STAR`·`STAR_TPL`·`STAR_FMT_OPTS`)이고, 스크립트가 그 리터럴을 그대로 읽어 올리므로 **화면과 DB가 같은 한 벌의 데이터**를 쓴다.
@@ -1112,19 +1125,6 @@ grant all on public.strategies to service_role;
 - 화면 연동(`strategy/index.html`): 내장 `STRATS`로 **즉시 렌더** → 뒤에서 `strategies`를 publishable 키로 조회 → 행이 내장보다 적으면(DB가 뒤처짐) 내장 유지, 내용이 다르면 DB 최신본으로 다시 렌더. 푸터 `.dbsync`에 `🗄️ Supabase DB · 전략 23개 · 플레이북 2개 · MM.DD HH:MM KST 갱신`을 표시하고, 조회 실패 시 줄을 숨긴다.
 - `h1`의 `전략 N가지`는 `STRATS.length + 플레이북 탭 수`(현재 23+2=25), 히어로의 `N개 카드 · M개 체크 · 플레이북 K`도 데이터에서 매번 다시 센다(하드코딩 없음).
 - 새 전략을 추가하는 순서: ① `strategy/index.html`(또는 `playbooks.js`)에 카드/플레이북 추가 → ② `python3 scripts/sync_strategies.py` → ③ 커밋·푸시 → ④ 라이브에서 푸터 DB 줄이 새 숫자로 바뀌는지 확인.
-
-### 8.8 인증·보관함 구조
-
-- 로그인: Supabase Auth 이메일/비밀번호. 아이디를 `{id}@simhwa.local`로 변환해 쓴다(이메일·전화번호 수집 없음).
-- 회원가입: `allowed_members`의 톡방 닉네임과 대조 → `check_member_nickname(p_nick)` → 계정 생성 → `claim_member_nickname(p_nick)`로 1회 사용 처리.
-- **비밀번호 초기화(2026-12-04)**: 비로그인 상태에서 `public.reset_member_password(p_nick, p_username, p_new_password)` RPC 호출. 톡방 닉네임(`lower(trim())` 정규화 — 가입 검증과 동일 규칙)으로 `allowed_members.claimed_by`를 찾고, 그 `auth.users.email`이 `lower(trim(p_username))||'@simhwa.local'`과 일치할 때만 `encrypted_password`를 `extensions.crypt(pw, extensions.gen_salt('bf'))`로 교체한다. 6자 미만·72바이트 초과는 거부, 불일치는 어느 쪽이 틀렸는지 알려주지 않는 동일 문구(`not_member`)로 응답. DDL 원본 `scripts/sql/create_reset_member_password.sql`(재실행 안전). anon·authenticated에 EXECUTE 부여.
-  - 로그인 상태 변경은 프론트에서 `PUT /auth/v1/user`(Bearer access_token)로 처리한다(계정 화면 `🔒 비밀번호 변경`). 프로젝트에 Secure password change(nonce)가 켜지면 이 경로가 막히고 초기화 경로로 안내한다.
-- 로그인 없이도 **찜·보관함은 localStorage로 동작**한다(`simhwa_bookmarks_v1`). 로그인하면 서버와 병합한다.
-- `bookmarks` 저장 형태는 DB 컬럼 변형을 견디도록 4가지를 순서대로 시도한다: `uid_payload` → `uid_memo` → `vid_payload` → `vid_memo`(마지막 성공 형태를 `simhwa_remote_shape_v1`에 기억).
-- Supabase 프로젝트 설정에서 **Confirm email은 꺼야** 가입 직후 로그인이 된다. 켜져 있으면 앱이 안내 문구를 띄운다.
-- `allowed_members` 명단·`bookmarks` 내용은 **개인정보**다. 문서·로그·보고에 옮겨 적지 않는다.
-
----
 
 ## 9. 배포·검증 런북
 
