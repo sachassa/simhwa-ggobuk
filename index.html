@@ -1265,6 +1265,8 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 .planbox{width:min(720px,100%);max-height:min(90vh,880px)}
 #planModal{z-index:1421}
 .planbody{gap:12px}
+/* 팝업 내용은 줄어들지 않게(높이 부족하면 본문이 스크롤) — overflow:hidden 인 결과상자가 4px로 찌그러지던 문제 */
+.planbody > *{flex:0 0 auto}
 .plan-vid{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px}
 .plan-vid img{width:108px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#111;flex:0 0 auto}
 .plan-vtx{min-width:0;flex:1}
