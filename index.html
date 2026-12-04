@@ -964,12 +964,17 @@ h1 .sep{color:var(--dim);font-weight:500;margin:0 6px}
 .top-pill.bm{border-color:rgba(255,112,150,.32);background:rgba(255,112,150,.1);color:#ffd6e2}
 .top-pill.bm:hover{background:rgba(255,112,150,.22);border-color:#ff7096;color:#fff}
 .top-pill.logged{border-color:rgba(62,224,139,.55);background:rgba(62,224,139,.18);color:#9effc9}
+.top-pill.strategy{text-decoration:none;border-color:rgba(62,224,139,.46);background:linear-gradient(180deg,rgba(62,224,139,.22),rgba(62,224,139,.10));color:#eafff3}
+.top-pill.strategy:hover,.top-pill.strategy:focus-visible{background:rgba(62,224,139,.3);border-color:#3ee08b;color:#fff}
 .top-pill .cnt{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ff5c8a;color:#fff;font-size:10px;font-weight:900;line-height:1}
 @media (max-width:520px){
   .brandtop{gap:8px}
   .brandbanner{height:44px;max-width:calc(100vw - 188px);border-radius:8px}
   .top-actions{gap:5px}
   .top-pill{height:30px;padding:0 8px;font-size:11px;gap:3px}
+  .top-pill.strategy{padding:0 8px}
+  .top-pill.strategy .lbl{display:none}
+  .brandbanner{max-width:calc(100vw - 214px)}
 }
 
 .hmbk{position:fixed;inset:0;z-index:1300;background:rgba(2,6,5,.68);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
@@ -1241,6 +1246,9 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
     <button class="hmi on" id="hMenuTrend" type="button">
       <span class="ico">📊</span><span class="tx"><b>소재 트렌드</b><small>오늘의 수집 보고서 화면</small></span><span class="hchk"></span>
     </button>
+    <a class="hmi" href="strategy/">
+      <span class="ico">🧭</span><span class="tx"><b>전략</b><small>실전 판독 기준 · 발굴 루틴 · 영상별 체크리스트</small></span>
+    </a>
     <button class="hmi" id="hMenuBm" type="button">
       <span class="ico">❤️</span><span class="tx"><b>내 보관함 <span class="hbadge" id="bmMenuCount">0</span></b><small id="bmMenuSub">찜한 영상 모아 보기 · 이 브라우저 저장</small></span><span class="hchk"></span>
     </button>
@@ -1586,6 +1594,7 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 <button class="hbtn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="hMenu" title="메뉴"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
 <img class="brandbanner" src="assets/simhwa-header-logo.png" alt="심화꼬북 TREND RADAR" height="54">
 <div class="top-actions">
+<a class="top-pill strategy" href="strategy/" title="전략 · 영상별 체크리스트" aria-label="전략 화면 열기"><span aria-hidden="true">🧭</span><span class="lbl">전략</span></a>
 <button class="top-pill bm" id="topBmBtn" type="button" title="내 보관함">❤️ <span>보관함</span><span class="cnt" id="topBmCnt" hidden>0</span></button>
 <button class="top-pill auth" id="topAuthBtn" type="button" title="로그인 / 회원가입"><span id="topAuthIco" style="display:inline-flex;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span id="topAuthTxt">로그인</span></button>
 </div>
