@@ -77,7 +77,7 @@ h1 em{font-style:normal;color:var(--mint)}
   font-size:11.5px;border-radius:8px;padding:5px 9px;cursor:pointer}
 .search button#clear:hover{color:#fff;border-color:var(--line2)}
 .hitline{font-size:11px;color:var(--dim);margin-top:6px;min-height:14px}
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:1240px;margin:0 auto;padding:9px 20px}
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;max-width:1240px;margin:0 auto;padding:9px 20px}
 .tab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;cursor:pointer;
   background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;
   color:var(--tx2);font-family:inherit;transition:.15s}
@@ -1808,6 +1808,7 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 <div class="hitline" id="hitline"></div>
 </div></header>
 <div class="tabbar"><nav class="tabs" role="tablist" aria-label="보고서 탭">
+<button class="tab" role="tab" id="tb-first" data-pane="first" aria-controls="first" aria-selected="false" title="🎯 첫 영상 후보"><span class="tl"><b><span class="lg">🎯 첫 영상 후보</span><span class="sm">🎯 첫 영상</span></b><span class="n" id="n-first">—</span></span><span class="ts">고르기 기준 · 종합순</span></button>
 <button class="tab" role="tab" id="tb-dash" data-pane="dash" aria-controls="dash" aria-selected="true" title="📊 대시보드"><span class="tl"><b>📊 대시보드</b><span class="n" id="n-dash">—</span></span><span class="ts">누적</span></button>
 <button class="tab" role="tab" id="tb-tab1" data-pane="tab1" aria-controls="tab1" aria-selected="false" title="🎯 추천 영상"><span class="tl"><b>🎯 추천 영상</b><span class="n" id="n-tab1">—</span></span><span class="ts" id="ts-tab1">분야</span></button>
 <button class="tab" role="tab" id="tb-new5" data-pane="new5" aria-controls="new5" aria-selected="false" title="🌱 신생채널"><span class="tl"><b>🌱 신생채널</b><span class="n" id="n-new5">—</span></span><span class="ts">가입 3개월·구독 100~3,000명</span></button>
@@ -1816,6 +1817,7 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 <button class="tab" role="tab" id="tb-tab2" data-pane="tab2" aria-controls="tab2" aria-selected="false" title="🔥 이슈·검색어"><span class="tl"><b><span class="lg">🔥 이슈·검색어</span><span class="sm">🔥 이슈</span></b><span class="n" id="n-tab2">—</span></span><span class="ts">분야 시드</span></button>
 </nav></div>
 <main>
+<section class="pane" id="first" role="tabpanel" aria-labelledby="tb-first"></section>
 <section class="pane active" id="dash"></section>
 <section class="pane" id="tab1"></section>
 <section class="pane" id="new5"></section>
@@ -4736,6 +4738,93 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   });
 }
+</script>
+<script>
+/* 🎯 첫 영상 후보 — Supabase videos를 브라우저에서 직접 읽어 고르기 기준으로 거른다 (HANDOVER §6.0) */
+(function(){
+  var pane = document.getElementById('first'); if(!pane) return;
+  var COND = '수집 기준: ① 업로드 30일 이내 ② 조회수 10만+ ③ 채널 가입 365일 이내 ④ 구독자 1만명 이하 ⑤ 조회수가 구독자의 10배 이상 ⑥ 채널 총영상 50편 이하 · 채널당 1편(가장 앞선 것). 분야·언어·편수 배분은 두지 않고 통과한 만큼 모두 보여 줍니다. 순서는 종합순 — 구독자 적은 순·채널 영상 적은 순·조회수 높은 순·업로드 최신순·가입 최신순 다섯 가지의 평균 순위입니다. 얼굴·방송사 판독을 통과한 영상만 봅니다.';
+  var st = {form:'all', track:'all'}, ITEMS = [];
+  function h(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function kst(iso){ var t = Date.parse(iso); if(!isFinite(t)) return '모름'; var d = new Date(t + 9*36e5); return String(d.getUTCFullYear()).slice(2)+'.'+('0'+(d.getUTCMonth()+1)).slice(-2)+'.'+('0'+d.getUTCDate()).slice(-2); }
+  function secs(s){ var m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(s||''); return m ? (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0) : NaN; }
+  function lenTxt(s){ var t = secs(s); if(!isFinite(t)) return ''; return t < 60 ? t+'초' : t < 3600 ? Math.round(t/60)+'분' : Math.floor(t/3600)+'시간 '+Math.round(t%3600/60)+'분'; }
+  var SEL = 'vid,cat,title,form,track,channel_id,pub:card_json->api->snippet->>publishedAt,chid:card_json->api->snippet->>channelId,chn:card_json->api->snippet->>channelTitle,vc:card_json->api->statistics->>viewCount,dur:card_json->api->contentDetails->>duration,cj:card_json->channel->snippet->>publishedAt,sc:card_json->channel->statistics->>subscriberCount,cv:card_json->channel->statistics->>videoCount';
+  function fetchAll(){
+    var out = [];
+    function page(from){
+      return fetch(SB_URL+'/rest/v1/videos?select='+SEL+'&card_json->>pass_status=eq.pass&order=vid.asc', {
+        headers: {apikey: SB_KEY, Authorization: 'Bearer '+SB_KEY, Range: from+'-'+(from+999), 'Range-Unit': 'items'}
+      }).then(function(r){ if(!r.ok && r.status!==206) throw new Error('HTTP '+r.status); return r.json(); }).then(function(rows){
+        out = out.concat(rows); return rows.length === 1000 ? page(from+1000) : out;
+      });
+    }
+    return page(0);
+  }
+  var KEYS = [function(c){return c.subs;}, function(c){return c.chv;}, function(c){return -c.views;}, function(c){return -Date.parse(c.pub);}, function(c){return -Date.parse(c.joined);}];
+  function scoreOf(list){
+    var m = new Map(list.map(function(c){ return [c.vid, 0]; })), n = new Map(list.map(function(c){ return [c.vid, 0]; }));
+    KEYS.forEach(function(f){
+      var s = list.filter(function(c){ return isFinite(f(c)); }).sort(function(a,b){ return f(a)-f(b); });
+      s.forEach(function(c,i){ var j = i; while(j>0 && f(s[j-1])===f(c)) j--; m.set(c.vid, m.get(c.vid)+j/Math.max(1,s.length-1)); n.set(c.vid, n.get(c.vid)+1); });
+    });
+    var o = new Map(); list.forEach(function(c){ o.set(c.vid, n.get(c.vid) ? m.get(c.vid)/n.get(c.vid) : 1); }); return o;
+  }
+  function build(rows){
+    var now = Date.now();
+    var c = rows.map(function(r){ return {vid:r.vid, cat:r.cat||'', title:r.title||r.vid, form:r.form, track:r.track, ch:r.chn||'', chid:r.chid||r.channel_id||r.chn,
+      pub:r.pub, joined:r.cj, views:+r.vc, subs:r.sc==null?NaN:+r.sc, chv:r.cv==null?NaN:+r.cv, dur:r.dur}; })
+    .filter(function(x){ return isFinite(x.subs) && isFinite(x.chv) && isFinite(x.views) && Date.parse(x.pub) >= now-30*864e5 && x.views >= 1e5
+      && Date.parse(x.joined) >= now-365*864e5 && x.subs <= 1e4 && x.views >= 10*x.subs && x.chv <= 50; });
+    var p0 = scoreOf(c), best = {};
+    c.forEach(function(x){ var b = best[x.chid]; if(!b || p0.get(x.vid) < p0.get(b.vid)) best[x.chid] = x; });
+    c = c.filter(function(x){ return best[x.chid] === x; });
+    var p = scoreOf(c);
+    c.sort(function(a,b){ return p.get(a.vid)-p.get(b.vid); });
+    c.forEach(function(x,i){ x.rank = i+1; });
+    return c;
+  }
+  function card(x){
+    var v = h(x.vid), isShort = x.form === 'short', kr = x.track === 'kr';
+    var url = 'https://www.youtube.com/watch?v='+v;
+    return '<article class="gcard js-item" data-vid="'+v+'" data-form="'+(isShort?'short':'long')+'" data-track="'+(kr?'kr':'en')+'" data-cat="'+h(x.cat)+'" data-subs="'+x.subs+'" data-joined="'+h(String(x.joined).slice(0,10))+'" data-uploaded="'+h(String(x.pub).slice(0,10))+'">'+
+      '<a class="thumb" href="'+url+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+v+'/hqdefault.jpg" alt="" loading="lazy"><span class="playbtn">▶</span>'+
+      '<span class="bg tl mult" data-tip="구독자·채널 영상 수·조회수·업로드일·가입일 다섯 가지 순위의 평균으로 매긴 종합 순위">종합 '+x.rank+'위</span></a>'+
+      '<div class="ytbar"><a class="yt-btn" href="'+url+'" target="_blank" rel="noopener">▶ 유튜브에서 보기 ↗</a></div>'+
+      '<div class="gbody"><div class="chline"><span class="trk '+(kr?'kr':'en')+'">['+(isShort?'숏폼':'롱폼')+']</span><b>'+h(x.ch)+'</b><span class="subs">구독 '+nfmt(x.subs)+'</span></div>'+
+      '<div class="bgs"><span class="bg cat" data-tip="이 영상의 분야">'+h(x.cat)+'</span>'+
+      '<span class="bg '+(kr?'blue':'violet')+'" data-tip="'+(kr?'국내 크리에이터 채널':'해외 원본 채널')+'">'+(kr?'국내':'해외')+'</span>'+
+      '<span class="bg green" data-tip="채널 개설 1년 이내 · 구독자 1만명 이하 · 조회수가 구독자의 10배 이상">작은 신생 채널</span>'+
+      (lenTxt(x.dur)?'<span class="bg violet" data-tip="영상 길이">'+(isShort?'숏폼 ':'롱폼 ')+lenTxt(x.dur)+'</span>':'')+'</div>'+
+      '<h3 class="ctitle">'+h(x.title)+'</h3>'+
+      '<div class="stats3 s4"><div><b>'+nfmt(x.views)+'</b><span>조회수</span></div><div><b>'+nfmt(x.subs)+'</b><span>채널 구독자</span></div>'+
+      '<div><b>'+x.chv+'편</b><span>채널 총영상</span></div><div><b>'+(Math.round(x.views/Math.max(1,x.subs)*10)/10)+'배</b><span>조회/구독</span></div></div>'+
+      '<div class="facts"><div class="fact"><span>채널 가입</span><b>'+kst(x.joined)+'</b></div><div class="fact"><span>업로드</span><b>'+kst(x.pub)+'</b></div></div>'+
+      '</div></article>';
+  }
+  function draw(){
+    var list = ITEMS.filter(function(x){ return (st.form==='all'||x.form===st.form) && (st.track==='all'||x.track===st.track); });
+    var g = pane.querySelector('.fgrid'), c = pane.querySelector('.cnt');
+    if(c) c.textContent = (list.length===ITEMS.length ? list.length : list.length+' / '+ITEMS.length)+'편';
+    var tn = document.getElementById('n-first'); if(tn) tn.textContent = ITEMS.length;
+    g.innerHTML = list.length ? list.map(card).join('') : '<div class="empty show" style="grid-column:1/-1">지금 기준을 통과한 영상이 없습니다.</div>';
+  }
+  function chips(dim, label, opts){
+    return '<div class="frow" data-dim="'+dim+'"><span class="frowl">'+label+'</span>'+opts.map(function(o,i){ return '<button class="chip2'+(i?'':' on')+'" data-fd="'+dim+'" data-v="'+o[0]+'" type="button">'+o[1]+'</button>'; }).join('')+'</div>';
+  }
+  pane.innerHTML = '<div class="sec"><h2 class="sech">🎯 첫 영상 후보 <span class="cnt">…</span><button type="button" class="condbtn" data-tip="'+h(COND)+'">ⓘ 수집 기준</button></h2>'+
+    '<div style="display:flex;flex-direction:column;gap:7px;margin:8px 0 12px">'+
+    chips('form','포맷',[['all','전체'],['long','롱폼'],['short','숏폼']])+chips('track','트랙',[['all','전체'],['kr','국내'],['en','해외']])+'</div>'+
+    '<div class="grid fgrid"><div class="empty show" style="grid-column:1/-1">불러오는 중…</div></div></div>';
+  pane.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.chip2[data-fd]') : null; if(!b) return;
+    st[b.getAttribute('data-fd')] = b.getAttribute('data-v');
+    pane.querySelectorAll('.chip2[data-fd="'+b.getAttribute('data-fd')+'"]').forEach(function(x){ x.classList.toggle('on', x===b); });
+    draw();
+  });
+  fetchAll().then(function(rows){ ITEMS = build(rows); draw(); window.__firstItems = ITEMS; })
+  .catch(function(){ pane.querySelector('.fgrid').innerHTML = '<div class="empty show" style="grid-column:1/-1">후보를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div>'; var c = pane.querySelector('.cnt'); if(c) c.textContent=''; });
+})();
 </script>
 </body>
 </html>
