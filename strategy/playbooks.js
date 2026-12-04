@@ -799,7 +799,8 @@
 
       + '<section class="pb-sec" id="st-formats">'
       + '<div class="pb-sechd"><span class="pb-secnum">CHAPTER 02 // FORMAT TEMPLATES</span><h2>기존 3개 템플릿을 확장하는 스타 롱폼 포맷 5선</h2></div>'
-      + '<p class="pb-secsub">탭을 누르면 포맷별 분 단위 타임라인이 열립니다. v2 최신안을 먼저 보여주고, 접이식으로 v1 원본 타임라인과 연출 시크릿을 함께 남겼습니다.</p>'
+      + '<p class="pb-secsub">기존 3개 템플릿을 확장하는 5가지 스타 다큐 포맷 — 아래 탭을 눌러 각 스타일별 분 단위 타임라인과 편집 포인트를 확인하고, 현재 채널에 가장 잘 맞는 포맷을 추가해 보세요.</p>'
+      + '<p class="pb-secsub">아래 탭을 클릭하면 각 포맷의 분 단위 타임라인과 핵심 연출 공식을 바로 확인할 수 있습니다. v2 최신안을 먼저 보여주고, 접이식으로 v1 원본 타임라인과 연출 시크릿을 함께 남겼습니다.</p>'
       + '<div class="pb-tabs" role="tablist" aria-label="스타 롱폼 포맷">' + fmtTabs + '</div>'
       + fmtPanels
       + '</section>'
