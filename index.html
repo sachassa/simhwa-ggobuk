@@ -1323,6 +1323,25 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
   .afield textarea,.afield select{font-size:13px}
 }
 </style>
+<style>/* 3탭 개편 2026-12-04 — 분야 칩 슬라이드 · 소재 지도 */
+.cbar{display:flex;align-items:center;gap:6px;margin:8px 0 4px}
+.cchips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}
+.cchips::-webkit-scrollbar{display:none}
+.cchip{flex:0 0 auto;scroll-snap-align:center;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--tx2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.cchip.on{color:#04170d;background:var(--mint);border-color:var(--mint)}
+.cnav{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--tx2);font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
+.cnav:hover{border-color:var(--mint);color:#eafff3}
+.chint{font-size:10.5px;color:var(--dim);margin:2px 2px 8px}
+.cpanel{touch-action:pan-y;min-height:200px}
+.mapsec{margin-bottom:6px}
+#tab2 .sec.mapsec:first-of-type > .sech:first-child{display:flex!important}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.mrow{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.mh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.mh b{font-size:13px}
+.mbest{font-size:12px;font-weight:700;color:#d7e6dd;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mm{font-size:10.5px;color:var(--dim)}
+@media(max-width:720px){.mgrid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="loadwrap" id="loadwrap"><img class="loadgif" src="assets/marilyn-fullbody.png" alt="심화꼬북 큐레이터"><span>데이터 불러오는 중…</span></div>
@@ -1804,26 +1823,18 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 </div>
 <div class="chips" id="chips"></div>
 </div>
-<div class="searchrow"><div class="search"><span class="ico">🔎</span><input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="채널·소재·수치·검색어로 6개 탭 통합 검색" aria-label="통합 검색"><span class="hint">/</span><button id="clear" type="button">초기화</button></div></div>
+<div class="searchrow"><div class="search"><span class="ico">🔎</span><input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="채널·소재·수치·검색어로 3개 탭 통합 검색" aria-label="통합 검색"><span class="hint">/</span><button id="clear" type="button">초기화</button></div></div>
 <div class="hitline" id="hitline"></div>
 </div></header>
-<div class="tabbar"><nav class="tabs" role="tablist" aria-label="보고서 탭">
-<button class="tab" role="tab" id="tb-first" data-pane="first" aria-controls="first" aria-selected="false" title="🎯 첫 영상 후보"><span class="tl"><b><span class="lg">🎯 첫 영상 후보</span><span class="sm">🎯 첫 영상</span></b><span class="n" id="n-first">—</span></span><span class="ts">고르기 기준 · 종합순</span></button>
-<button class="tab" role="tab" id="tb-dash" data-pane="dash" aria-controls="dash" aria-selected="true" title="📊 대시보드"><span class="tl"><b>📊 대시보드</b><span class="n" id="n-dash">—</span></span><span class="ts">누적</span></button>
-<button class="tab" role="tab" id="tb-tab1" data-pane="tab1" aria-controls="tab1" aria-selected="false" title="🎯 추천 영상"><span class="tl"><b>🎯 추천 영상</b><span class="n" id="n-tab1">—</span></span><span class="ts" id="ts-tab1">분야</span></button>
-<button class="tab" role="tab" id="tb-new5" data-pane="new5" aria-controls="new5" aria-selected="false" title="🌱 신생채널"><span class="tl"><b>🌱 신생채널</b><span class="n" id="n-new5">—</span></span><span class="ts">가입 3개월·구독 100~3,000명</span></button>
-<button class="tab" role="tab" id="tb-vph" data-pane="vph" aria-controls="vph" aria-selected="false" title="⚡ 급상승 (VIDIO 등급)"><span class="tl"><b><span class="lg">⚡ 급상승 (VIDIO 등급)</span><span class="sm">⚡ 급상승</span></b><span class="n" id="n-vph">—</span></span><span class="ts">24시간 이내 · 롱폼/쇼츠 등급</span></button>
-<button class="tab" role="tab" id="tb-monster" data-pane="monster" aria-controls="monster" aria-selected="false" title="🦄 괴물신생"><span class="tl"><b>🦄 괴물신생</b><span class="n" id="n-monster">—</span></span><span class="ts">가입 1달·5편 미만·구독 1천 이하·10만+</span></button>
-<button class="tab" role="tab" id="tb-tab2" data-pane="tab2" aria-controls="tab2" aria-selected="false" title="🔥 이슈·검색어"><span class="tl"><b><span class="lg">🔥 이슈·검색어</span><span class="sm">🔥 이슈</span></b><span class="n" id="n-tab2">—</span></span><span class="ts">분야 시드</span></button>
+<div class="tabbar"><nav class="tabs" role="tablist" aria-label="탭">
+<button class="tab" role="tab" id="tb-cand" data-pane="cand" aria-controls="cand" aria-selected="true" title="🎯 오늘의 후보"><span class="tl"><b><span class="lg">🎯 오늘의 후보</span><span class="sm">🎯 후보</span></b><span class="n" id="n-cand">—</span></span><span class="ts">분야별 · 좌우로 밀기</span></button>
+<button class="tab" role="tab" id="tb-newch" data-pane="newch" aria-controls="newch" aria-selected="false" title="🌱 새 채널"><span class="tl"><b>🌱 새 채널</b><span class="n" id="n-newch">—</span></span><span class="ts">가입 90일 이내 · 상위 20</span></button>
+<button class="tab" role="tab" id="tb-tab2" data-pane="tab2" aria-controls="tab2" aria-selected="false" title="🔥 이슈·소재"><span class="tl"><b>🔥 이슈·소재</b><span class="n" id="n-tab2">—</span></span><span class="ts">소재 지도 · 검색어</span></button>
 </nav></div>
 <main>
-<section class="pane" id="first" role="tabpanel" aria-labelledby="tb-first"></section>
-<section class="pane active" id="dash"></section>
-<section class="pane" id="tab1"></section>
-<section class="pane" id="new5"></section>
-<section class="pane" id="vph"></section>
-<section class="pane" id="monster" role="tabpanel" aria-labelledby="tb-monster"></section>
-<section class="pane" id="tab2"></section>
+<section class="pane active" id="cand" role="tabpanel" aria-labelledby="tb-cand"></section>
+<section class="pane" id="newch" role="tabpanel" aria-labelledby="tb-newch"></section>
+<section class="pane" id="tab2" role="tabpanel" aria-labelledby="tb-tab2"></section>
 </main>
 <div class="toast" id="toast"></div>
 <div class="tip" id="tip"></div>
@@ -1901,164 +1912,28 @@ function groupsHtml(gs){
 
 function render(d){
   if(typeof stopAllVideos==='function') stopAllVideos();
-  DATA = d; var m = d.meta;
-  document.getElementById('ebrow').innerHTML = '<span class="dot"></span>'+m.label+' · 추천 '+m.total+'편('+m.cats.length+'개 분야) · 🤖 AI '+m.ai+'편 · 롱폼 1만·숏폼 2만 기준 · 방송사·공인 채널 제외';
+  DATA = d; var L = window.Live, date = CUR_PENDING || '';
+  var m = d && d.meta ? d.meta : null;
+  var label = m ? m.label : date;
+  var n1 = L && L.ok ? L.items1.filter(function(x){ return x.day===date; }).length : 0;
+  document.getElementById('ebrow').innerHTML = '<span class="dot"></span>'+label+' · 오늘의 후보 '+n1+'편 · 롱폼 1만·숏폼 2만 기준 · 방송사·공인 채널 제외';
   var h1d = document.getElementById('h1date');
-  if(h1d) h1d.textContent = m.label.replace('2026-','').replace(' (오늘)','');
-  document.getElementById('chips').innerHTML =
-    '<span class="chip">추천 <b>'+m.total+'편 · '+m.cats.length+'개 분야</b></span>'+
-    '<span class="chip">🤖 AI 제작 <b>'+m.ai+'편</b></span>'+
-    '<span class="chip">⚠ 몰림 <b>'+m.molim+'</b> · 비몰림 <b>'+m.non+'</b></span>'+
-    '<span class="chip">국내 검증 없음 <b>'+m.na+'</b></span>'+
-    '<span class="chip">🌱 신생채널 <b>'+m.new+'편</b></span>'+
-    '<span class="chip">⚡ 급상승 (VIDIO 등급) <b>'+((m.vph&&m.vph.count)||0)+'편</b></span>'+
-    '<span class="chip">🦄 괴물신생 <b>'+(m.monster||0)+'편</b></span>'+
-    '<span class="chip">롱폼 <b>'+m.long+'</b> · 숏폼 <b>'+m.short+'</b></span>';
-  document.getElementById('n-tab1').textContent = m.total;
-  document.getElementById('ts-tab1').textContent = m.cats.length+'개 분야 · AI '+m.ai;
-  document.getElementById('n-dash').textContent = m.dashboard_total;
-  document.getElementById('n-new5').textContent = m.new;
-  document.getElementById('n-vph').textContent = (m.vph && m.vph.count) || 0;
-  document.getElementById('n-monster').textContent = m.monster || 0;
-  document.getElementById('n-tab2').textContent = m.cats.length;
-
-  var COND = {
-    dash: '수집 기준: 11/30~당일 회차별 중복 제거 누적 집계 · 상단 KPI 4칸 + 분야별 분포/몰림 비율 그래프 + 역대 고배수 TOP·반복 흥행·비몰림 빈집 랭킹 3종',
-    tab1: '수집 기준: 최근 30일 이내 · 롱폼 1만+ / 숏폼 2만+ 조회수 · 순수 얼굴 없는 개인 크리에이터(방송사·언론사·배급사 제외) · 국내+해외 원본 2트랙 · 23개 분야(분야별 최대 30편) · ⚠ 몰림(30일 20편+)/비몰림(2~19편)/국내 검증 없음(0~1편) · 예외: 🤖 AI 리얼일상은 AI가 생성한 가상 인물이 화면에 나오는 영상만 담고, 본인 실제 얼굴이 출연하는 브이로그는 제외합니다(본편 프레임 판독)',
-    new5: '수집 기준: 추천 영상 전체 조건(최근 30일·롱폼 1만+/숏폼 2만+·얼굴 없음·방송사 제외) + 채널 개설 3개월 이내 & 구독자 100~3,000명(오차 허용 80~3,200명). 구독자 구간 필터로 100~300 / 300~500 / 500~1,000 / 1,000~3,000명+를 골라 볼 수 있습니다.',
-    tab2: '수집 기준: 유튜브 자동완성·영상 메타 태그 재검색 시드 + X·레딧·커뮤니티 실시간 선행 이슈를 23개 분야별로 정리 (검색어 클릭 시 복사)',
-    vph: '수집 기준: 2026-12-02 19:47 기준 업로드 24시간(1일) 이내 영상만. 🌱 신생채널 조건(채널 개설 2026-09-02 이후·구독자 100~3,000명 오차 허용 80~3,200명·순수 얼굴 없는 개인 크리에이터, 방송사·언론사·기관 제외)을 함께 통과해야 합니다. 조회수 기준: 업로드 1~24시간 영상은 롱폼 1만+/숏폼 2만+, 올린 지 1시간 이내 영상은 최소 조회수 하한을 적용하지 않고 급등 속도로만 판단합니다(🔥 1시간 이내 배지). VPH = 총 조회수 ÷ 업로드 후 경과 시간(시간당 조회수)을 19:47에 한 번 실측했고, 높은 순으로 배치했습니다. 같은 소재 30일 편수는 유튜브 검색 3페이지까지 세어 40편·60편은 수집 한도입니다. 3일·7일·30일 전 영상은 이 탭에서 빼고 🌱 신생채널 탭에만 남겼습니다.',
-    monster: '수집 기준: 2026-12-03 12:07 실측. 채널 가입 1달 이내(2026-11-03 이후) · 총 영상 5편 미만 · 구독자 1,000명 이하 · 최고 조회수 10만+ · 본인 얼굴 없는 개인 크리에이터. 21개 분야 시드 359개 + 괴물채널 태그 120개로 검색 2,726회, 후보 29,325건 → API 검증 영상 24,290편 · 채널 5,699개 → 채널 870개 전수 스캔. 4조건을 모두 넘은 채널은 0건이었고(조회수 10만+가 구독자를 100명 위로 끌어올려 구독 100명 미만과 구조적으로 상충), 구독자만 1,000명 이하로 넓혀 근접 17건을 담았습니다. 카드 수치는 12-03 12:07 스냅샷입니다.'
-  };
-  function addCond(pane, key){
-    var h = pane.querySelector('.sech'); if(!h || h.querySelector('.condbtn')) return;
-    var b = document.createElement('button'); b.type='button'; b.className='condbtn';
-    if(key==='vph'){
-      b.setAttribute('data-panel','gradeinfo'); b.setAttribute('aria-haspopup','dialog');
-      b.textContent='ⓘ 수집 기준 · VIDIO 등급표';
-      b.onclick = function(e){ e.preventDefault(); e.stopPropagation(); openGrade(); };
-    } else {
-      b.setAttribute('data-tip', COND[key]); b.textContent='ⓘ 수집 기준';
-    }
-    h.appendChild(b);
-  }
-  var dash = document.getElementById('dash');
-  dash.innerHTML = d.dash.html.replace(/^<section[^>]*>/, '').replace(/<\/section>$/, '');
-  (function unifyDashCards(){
-    var byVid = {};
-    (d.cards || []).forEach(function(c){ if(c && c.vid && c.html) byVid[c.vid] = c; });
-    dash.querySelectorAll('.tablewrap').forEach(function(tw){
-      var tb = tw.querySelector('tbody');
-      if(!tb) return;
-      var trs = Array.prototype.slice.call(tb.querySelectorAll('tr'));
-      if(!trs.length) return;
-      var grid = document.createElement('div');
-      grid.className = 'grid';
-      if(tb.id) grid.id = tb.id;
-      var converted = 0;
-      trs.forEach(function(tr){
-        var a = tr.querySelector('a[href*="youtu"]');
-        var m = a && String(a.getAttribute('href')||'').match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
-        var vid = m ? m[1] : '';
-        var c = vid && byVid[vid];
-        if(!c || !c.html) return;
-        var tmp = document.createElement('div');
-        tmp.innerHTML = c.html;
-        var card = tmp.firstElementChild;
-        if(!card) return;
-        ['mult','views','date'].forEach(function(k){
-          var v = tr.getAttribute('data-'+k);
-          if(v != null) card.setAttribute('data-'+k, v);
-          else if(c[k] != null) card.setAttribute('data-'+k, String(c[k]));
-        });
-        grid.appendChild(card);
-        converted++;
-      });
-      if(converted > 0){
-        tw.parentNode.replaceChild(grid, tw);
-      }
-    });
-  })();
-  var t1 = document.getElementById('tab1');
-  t1.innerHTML = '<div class="sec">'+
-    filterBar('tab1', m.cats, true)+groupsHtml(d.groups)+'<div class="empty">조건에 맞는 영상이 없습니다.</div></div>';
-  var n5 = document.getElementById('new5');
-  n5.innerHTML = '<div class="sec">'+
-    filterBar('new5', m.cats, true)+(d.new_groups.length? groupsHtml(d.new_groups) : '<div class="empty show">조건을 통과한 채널이 없습니다.</div>')+'</div>';
-  var vp = document.getElementById('vph');
-  var mv = m.vph || {count:0};
-  vp.innerHTML = '<div class="sec">'+
-    filterBar('vph', (mv.cats && mv.cats.length? mv.cats : m.cats), true)+(d.vph_groups && d.vph_groups.length? groupsHtml(d.vph_groups) : '<div class="empty show">집계된 VPH 영상이 없습니다.</div>')+'</div>';
-  var mo = document.getElementById('monster');
-  mo.innerHTML = '<div class="sec">'+
-    '<h2 class="sech">🦄 괴물신생 <span class="cnt">'+(m.monster||0)+'편</span></h2>'+
-    '<p class="secd">가입 1달 이내 · 총 영상 5편 미만 · 구독자 1,000명 이하 · 조회수 10만+ · 본인 얼굴 없는 채널. 21개 분야 전수(채널 870개 스캔)에서 4조건을 모두 넘은 채널이 0건이라, 구독자만 1,000명 이하로 넓혀 잡은 근접 채널입니다.</p>'+
-    filterBar('monster', m.cats, true)+(d.monster_groups && d.monster_groups.length? groupsHtml(d.monster_groups) : '<div class="empty show">조건을 통과한 채널이 없습니다.</div>')+'</div>';
+  if(h1d) h1d.textContent = String(date).replace('2026-','');
+  document.getElementById('chips').innerHTML = '';
+  if(L){ L.draw(date); }
+  var mol = {};
+  if(d && d.cards) d.cards.forEach(function(c){ var mm = c && c.html && /data-molim="([^"]*)"/.exec(c.html); if(mm && c.vid) mol[c.vid] = mm[1]; });
   var t2 = document.getElementById('tab2');
-  t2.innerHTML = d.issues.html.replace(/^<section[^>]*>/, '').replace(/<\/section>$/, '');
-  (function dedupeTabs(){
-    var seen = {};
-    var seenCh = {};
-    function getVid(card){
-      var a = card.querySelector('a.thumb[href*="youtu"], a[href*="youtu"]');
-      if(!a) return '';
-      var m = String(a.getAttribute('href')||'').match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
-      return m ? m[1] : '';
-    }
-    function getCh(card){
-      var b = card.querySelector('.chline b');
-      return b ? (b.textContent || '').trim().toLowerCase().replace(/\s+/g, '') : '';
-    }
-    function cleanPane(paneEl, countElId){
-      if(!paneEl) return 0;
-      var kept = 0;
-      paneEl.querySelectorAll('.gcard').forEach(function(card){
-        var vid = getVid(card);
-        var ch = getCh(card);
-        if((vid && seen[vid]) || (ch && seenCh[ch])){
-          card.remove();
-        } else {
-          if(vid) seen[vid] = true;
-          if(ch) seenCh[ch] = true;
-          kept++;
-        }
-      });
-      paneEl.querySelectorAll('.grp').forEach(function(grp){
-        var cs = grp.querySelectorAll('.gcard');
-        var n = cs.length, lg = 0, sh = 0, ai = 0;
-        cs.forEach(function(c){
-          if(c.getAttribute('data-form') === 'short') sh++; else lg++;
-          if(c.getAttribute('data-ai') === '1') ai++;
-        });
-        if(n === 0) grp.remove();
-        else {
-          var gc = grp.querySelector('.gcnt');
-          if(gc) gc.textContent = n + '편';
-          var gs = grp.querySelector('.gsub');
-          if(gs) gs.textContent = '롱폼 ' + lg + ' · 숏폼 ' + sh + ' · AI ' + ai;
-        }
-      });
-      if(paneEl.id === 'dash'){
-        paneEl.querySelectorAll('.sec').forEach(function(sec){
-          if(sec.querySelectorAll('.gcard, .js-item').length === 0) sec.remove();
-        });
-      }
-      var ce = document.getElementById(countElId);
-      if(ce) ce.textContent = kept;
-      return kept;
-    }
-    cleanPane(mo, 'n-monster');
-    cleanPane(vp, 'n-vph');
-    cleanPane(n5, 'n-new5');
-    cleanPane(dash, 'n-dash');
-    cleanPane(t1, 'n-tab1');
-  })();
+  var issues = d && d.issues && d.issues.html ? d.issues.html.replace(/^<section[^>]*>/, '').replace(/<\/section>$/, '') : '<div class="sec"><div class="empty show">이 날짜의 이슈·검색어 자료가 없습니다.</div></div>';
+  t2.innerHTML = (L && L.ok ? L.mapHtml(date, mol) : '') + issues;
+  document.getElementById('n-tab2').textContent = m && m.cats ? m.cats.length : '—';
   bindAll();
   applyAll();
 }
 
 function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,' '); }
 
+var CUR_PENDING = '';
 var state = {tab1:{cat:'all',form:'all',track:'all',molim:'all',ai:'all'}, new5:{cat:'all',form:'all',track:'all',molim:'all',ai:'all',subs:'all'}, vph:{grade:'all',cat:'all',form:'all',track:'all',molim:'all',ai:'all',subs:'all',fresh:'all'}, monster:{cat:'all',form:'all',track:'all',molim:'all',ai:'all',subs:'all'}};
 
 function subsOk(el, v){
@@ -2079,27 +1954,14 @@ function matchQ(el){
   return true;
 }
 function applyAll(){
-  ['tab1','new5','vph','monster'].forEach(function(pid){
+  ['cand','newch'].forEach(function(pid){
     var pane = document.getElementById(pid); if(!pane) return;
-    var st = state[pid];
     pane.querySelectorAll('.grp').forEach(function(g){
-      var shown = 0, all = 0;
-      g.querySelectorAll('.js-item').forEach(function(el){
-        all++;
-        var ok = (st.cat==='all'||el.getAttribute('data-cat')===st.cat)
-              && (!st.grade || st.grade==='all'||el.getAttribute('data-grade')===st.grade)
-              && (st.form==='all'||el.getAttribute('data-form')===st.form)
-              && (st.track==='all'||el.getAttribute('data-track')===st.track)
-              && (st.molim==='all'||el.getAttribute('data-molim')===st.molim)
-              && (st.ai==='all'||el.getAttribute('data-ai')==='1')
-              && subsOk(el, st.subs)
-              && (!st.fresh || st.fresh==='all' || el.getAttribute('data-fresh')==='1')
-              && matchQ(el);
-        el.style.display = ok ? '' : 'none'; if(ok) shown++;
-      });
+      var shown = 0;
+      g.querySelectorAll('.js-item').forEach(function(el){ var ok = matchQ(el); el.style.display = ok ? '' : 'none'; if(ok) shown++; });
       g.style.display = shown ? '' : 'none';
-      var c = g.querySelector('.gcnt'); if(c) c.textContent = (shown===all? all+'편' : shown+' / '+all+'편');
     });
+    if(pid==='newch') pane.querySelectorAll('.grid > .js-item').forEach(function(el){ el.style.display = matchQ(el) ? '' : 'none'; });
   });
   document.querySelectorAll('#tab2 .js-row').forEach(function(el){ el.style.display = matchQ(el) ? '' : 'none'; });
   var active = document.querySelector('.pane.active');
@@ -2610,17 +2472,17 @@ function loadDate(date){
     return fetch('data/'+date+'.json', {cache:'no-store'}).then(function(r){
       if(!r.ok) throw new Error('HTTP '+r.status);
       return r.json();
-    });
+    }).catch(function(){ return null; });
   });
 
   sbFetch.then(function(d){
-    render(d); CUR=date;
+    CUR_PENDING = date; render(d); CUR=date;
     var wait = Math.max(0, 600 - (Date.now() - _tStart));
     setTimeout(function(){ lw.classList.add('hide'); }, wait);
     try{ history.replaceState(null,'','?d='+date); }catch(e){}
   }).catch(function(err){
     lw.classList.add('hide');
-    document.getElementById('tab1').innerHTML = '<div class="errbox">데이터를 불러오지 못했습니다 ('+date+').<br>'+String(err.message||err)+'</div>';
+    document.getElementById('cand').innerHTML = '<div class="errbox">데이터를 불러오지 못했습니다 ('+date+').<br>'+String(err.message||err)+'</div>';
   });
 }
 
@@ -2636,14 +2498,26 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
 }).catch(function(){
   return fetch('data/dates.json', {cache:'no-store'}).then(function(r){ return r.json(); });
 }).then(function(list){
+  return (window.Live ? window.Live.ready : Promise.resolve()).then(function(){
+    var L = window.Live, have = {};
+    list.forEach(function(x){ have[x.date] = x; });
+    if(L && L.ok){
+      Object.keys(L.days).forEach(function(dd){ if(!have[dd]){ var o = {date:dd, label:dd, count:0}; list.push(o); have[dd] = o; } });
+      list.forEach(function(x){ x.count = L.days[x.date] ? L.days[x.date].n1 : 0; x.unit = '후보 '; });
+      list.sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+    }
+    return list;
+  });
+}).then(function(list){
   DATES = list;
   var sel = document.getElementById('dateSel');
   var calBtn = document.getElementById('calBtn');
   var calPop = document.getElementById('calPop');
   var dmsg = document.getElementById('dmsg');
-  sel.innerHTML = list.map(function(x){ return '<option value="'+x.date+'">'+x.label+' · '+x.count+'편</option>'; }).join('');
+  sel.innerHTML = list.map(function(x){ return '<option value="'+x.date+'">'+x.label+' · '+(x.unit||'')+x.count+'편</option>'; }).join('');
   var want = new URLSearchParams(location.search).get('d');
-  var pick = list.some(function(x){return x.date===want;}) ? want : list[0].date;
+  var lat = (window.Live && window.Live.ok) ? window.Live.latestDay() : '';
+  var pick = list.some(function(x){return x.date===want;}) ? want : (lat && list.some(function(x){return x.date===lat;}) ? lat : list[0].date);
   sel.value = pick;
   document.getElementById('dcount').textContent = '총 '+list.length+'회차';
 
@@ -4387,7 +4261,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
   }
 
   var obs = new MutationObserver(function(){ decorateCards(document); });
-  ['tab1','new5','vph','monster','bmList'].forEach(function(id){
+  ['cand','newch','bmList'].forEach(function(id){
     var el = $(id); if(el) obs.observe(el, {childList:true, subtree:true});
   });
   window.addEventListener('load', function(){ decorateCards(document); });
@@ -4615,7 +4489,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
   var observer = new MutationObserver(function(){
     attachAuditButtons();
   });
-  ['tab1', 'new5', 'vph', 'monster'].forEach(function(id){
+  ['cand', 'newch'].forEach(function(id){
     var el = document.getElementById(id);
     if(el) observer.observe(el, { childList: true, subtree: true });
   });
@@ -4717,7 +4591,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     };
   }
   var obs = new MutationObserver(function(){ enhanceFilterBars(); });
-  ["tab1", "new5", "vph", "monster"].forEach(function(id){
+  ["cand", "newch"].forEach(function(id){
     var el = document.getElementById(id);
     if(el) obs.observe(el, { childList: true, subtree: false });
   });
@@ -4740,90 +4614,225 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
 }
 </script>
 <script>
-/* 🎯 첫 영상 후보 — Supabase videos를 브라우저에서 직접 읽어 고르기 기준으로 거른다 (HANDOVER §6.0) */
+/* 🎯 오늘의 후보 · 🌱 새 채널 · 🔥 소재 지도 — Supabase videos를 브라우저에서 직접 읽어 계산한다 (HANDOVER §6) */
 (function(){
-  var pane = document.getElementById('first'); if(!pane) return;
-  var COND = '수집 기준: ① 업로드 30일 이내 ② 조회수 10만+ ③ 채널 가입 365일 이내 ④ 구독자 1만명 이하 ⑤ 조회수가 구독자의 10배 이상 ⑥ 채널 총영상 50편 이하 · 채널당 1편(가장 앞선 것). 분야·언어·편수 배분은 두지 않고 통과한 만큼 모두 보여 줍니다. 순서는 종합순 — 구독자 적은 순·채널 영상 적은 순·조회수 높은 순·업로드 최신순·가입 최신순 다섯 가지의 평균 순위입니다. 얼굴·방송사 판독을 통과한 영상만 봅니다.';
-  var st = {form:'all', track:'all'}, ITEMS = [];
+  var L = window.Live = {items1:[], items2:[], pool:[], days:{}, ok:false, ready:null};
+  var cand = document.getElementById('cand'), newp = document.getElementById('newch');
+  var COND1 = '수집 기준: ① 업로드 30일 이내 ② 조회수 롱폼 1만+ · 숏폼 2만+ ③ 채널 가입 365일 이내 ④ 평소 대비 3배 이상 ⑤ 채널당 1편. 순서는 점수 — 채널 비중(큰 순)·구독자 대비 조회(큰 순)·평소 대비(큰 순)·채널 영상 수(적은 순) 네 가지의 평균 순위. 전체 통과 영상 중 점수 상위 30%만 보여 주고, 그날(분석한 날) 것만 분야별로 나눕니다. 얼굴·방송사 판독을 통과한 영상만 봅니다.';
+  var COND2 = '수집 기준: 오늘의 후보와 같은 조건(30일 이내·조회수 롱폼 1만+/숏폼 2만+·평소 대비 3배+·채널당 1편)에 채널 가입 90일 이내를 더했고 구독자 범위는 두지 않습니다. 같은 점수로 그날 상위 20편.';
+  var st = {cat:'', form:'all', track:'all', day:''}, ST2 = {form:'all', track:'all'};
   function h(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function kst(iso){ var t = Date.parse(iso); if(!isFinite(t)) return '모름'; var d = new Date(t + 9*36e5); return String(d.getUTCFullYear()).slice(2)+'.'+('0'+(d.getUTCMonth()+1)).slice(-2)+'.'+('0'+d.getUTCDate()).slice(-2); }
+  function num(x){ return (x==null||x==='') ? NaN : +x; }
+  function ts(s){ if(!s) return NaN; s = String(s); if(/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?$/.test(s)) s += '+09:00'; return Date.parse(s); }
+  function dayOf(t){ var d = new Date(t + 9*36e5); return d.toISOString().slice(0,10); }
+  function kst(t){ if(!isFinite(t)) return '모름'; var d = new Date(t + 9*36e5); return String(d.getUTCFullYear()).slice(2)+'.'+('0'+(d.getUTCMonth()+1)).slice(-2)+'.'+('0'+d.getUTCDate()).slice(-2); }
   function secs(s){ var m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(s||''); return m ? (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0) : NaN; }
   function lenTxt(s){ var t = secs(s); if(!isFinite(t)) return ''; return t < 60 ? t+'초' : t < 3600 ? Math.round(t/60)+'분' : Math.floor(t/3600)+'시간 '+Math.round(t%3600/60)+'분'; }
-  var SEL = 'vid,cat,title,form,track,channel_id,pub:card_json->api->snippet->>publishedAt,chid:card_json->api->snippet->>channelId,chn:card_json->api->snippet->>channelTitle,vc:card_json->api->statistics->>viewCount,dur:card_json->api->contentDetails->>duration,cj:card_json->channel->snippet->>publishedAt,sc:card_json->channel->statistics->>subscriberCount,cv:card_json->channel->statistics->>videoCount';
+  function iso(t){ return isFinite(t) ? new Date(t).toISOString().slice(0,10) : ''; }
+  function r1(x){ return (Math.round(x*10)/10); }
+  var SEL = 'vid,cat,mult,title,form,track,channel_id,pub:card_json->api->snippet->>publishedAt,chid:card_json->api->snippet->>channelId,chn:card_json->api->snippet->>channelTitle,vc:card_json->api->statistics->>viewCount,dur:card_json->api->contentDetails->>duration,cj:card_json->channel->snippet->>publishedAt,sc:card_json->channel->statistics->>subscriberCount,cv:card_json->channel->statistics->>videoCount,chtot:card_json->channel->statistics->>viewCount,cc:card_json->analysis->>cat_content,vm:card_json->analysis->>views_mult,cm:card_json->>mult,sh:card_json->analysis->>ch_view_share,aa:card_json->>analyzed_at';
   function fetchAll(){
     var out = [];
     function page(from){
       return fetch(SB_URL+'/rest/v1/videos?select='+SEL+'&card_json->>pass_status=eq.pass&order=vid.asc', {
-        headers: {apikey: SB_KEY, Authorization: 'Bearer '+SB_KEY, Range: from+'-'+(from+999), 'Range-Unit': 'items'}
+        headers: {apikey: SB_KEY, Authorization: 'Bearer '+SB_KEY, Range: from+'-'+(from+999), 'Range-Unit': 'items'}, cache: 'no-store'
       }).then(function(r){ if(!r.ok && r.status!==206) throw new Error('HTTP '+r.status); return r.json(); }).then(function(rows){
         out = out.concat(rows); return rows.length === 1000 ? page(from+1000) : out;
       });
     }
     return page(0);
   }
-  var KEYS = [function(c){return c.subs;}, function(c){return c.chv;}, function(c){return -c.views;}, function(c){return -Date.parse(c.pub);}, function(c){return -Date.parse(c.joined);}];
+  /* 점수 = 네 기준 백분위 순위의 평균(작을수록 좋음). 같은 값은 앞 순위로 묶는다. */
+  var KEYS = [function(c){return -c.share;}, function(c){return -c.vs;}, function(c){return -c.mult;}, function(c){return c.chv;}];
   function scoreOf(list){
-    var m = new Map(list.map(function(c){ return [c.vid, 0]; })), n = new Map(list.map(function(c){ return [c.vid, 0]; }));
+    var m = new Map(), n = new Map();
+    list.forEach(function(c){ m.set(c.vid, 0); n.set(c.vid, 0); });
     KEYS.forEach(function(f){
       var s = list.filter(function(c){ return isFinite(f(c)); }).sort(function(a,b){ return f(a)-f(b); });
       s.forEach(function(c,i){ var j = i; while(j>0 && f(s[j-1])===f(c)) j--; m.set(c.vid, m.get(c.vid)+j/Math.max(1,s.length-1)); n.set(c.vid, n.get(c.vid)+1); });
     });
     var o = new Map(); list.forEach(function(c){ o.set(c.vid, n.get(c.vid) ? m.get(c.vid)/n.get(c.vid) : 1); }); return o;
   }
-  function build(rows){
-    var now = Date.now();
-    var c = rows.map(function(r){ return {vid:r.vid, cat:r.cat||'', title:r.title||r.vid, form:r.form, track:r.track, ch:r.chn||'', chid:r.chid||r.channel_id||r.chn,
-      pub:r.pub, joined:r.cj, views:+r.vc, subs:r.sc==null?NaN:+r.sc, chv:r.cv==null?NaN:+r.cv, dur:r.dur}; })
-    .filter(function(x){ return isFinite(x.subs) && isFinite(x.chv) && isFinite(x.views) && Date.parse(x.pub) >= now-30*864e5 && x.views >= 1e5
-      && Date.parse(x.joined) >= now-365*864e5 && x.subs <= 1e4 && x.views >= 10*x.subs && x.chv <= 50; });
-    var p0 = scoreOf(c), best = {};
-    c.forEach(function(x){ var b = best[x.chid]; if(!b || p0.get(x.vid) < p0.get(b.vid)) best[x.chid] = x; });
-    c = c.filter(function(x){ return best[x.chid] === x; });
-    var p = scoreOf(c);
-    c.sort(function(a,b){ return p.get(a.vid)-p.get(b.vid); });
-    c.forEach(function(x,i){ x.rank = i+1; });
-    return c;
+  function pipeline(list){
+    var p0 = scoreOf(list), best = {};
+    list.forEach(function(x){ var b = best[x.chid]; if(!b || p0.get(x.vid) < p0.get(b.vid)) best[x.chid] = x; });
+    var d = list.filter(function(x){ return best[x.chid] === x; });
+    var p = scoreOf(d);
+    d.forEach(function(x){ x.score = p.get(x.vid); });
+    d.sort(function(a,b){ return a.score-b.score || (a.vid<b.vid?-1:1); });
+    return d;
   }
-  function card(x){
-    var v = h(x.vid), isShort = x.form === 'short', kr = x.track === 'kr';
-    var url = 'https://www.youtube.com/watch?v='+v;
-    return '<article class="gcard js-item" data-vid="'+v+'" data-form="'+(isShort?'short':'long')+'" data-track="'+(kr?'kr':'en')+'" data-cat="'+h(x.cat)+'" data-subs="'+x.subs+'" data-joined="'+h(String(x.joined).slice(0,10))+'" data-uploaded="'+h(String(x.pub).slice(0,10))+'">'+
+  function build(rows){
+    var all = rows.map(function(r){
+      var T = ts(r.aa), views = num(r.vc), subs = num(r.sc), chtot = num(r.chtot);
+      var mult = num(r.mult)>0 ? num(r.mult) : num(r.vm)>0 ? num(r.vm) : num(r.cm)>0 ? num(r.cm) : NaN;
+      var share = num(r.sh)>0 ? num(r.sh) : (chtot>0 ? views/chtot : NaN);
+      if(share>1) share = share/100;
+      var sec = secs(r.dur), isShort = isFinite(sec) ? sec <= 90 : r.form === 'short';
+      return {vid:r.vid, cat:(r.cc||r.cat||'기타'), title:r.title||r.vid, track:r.track, short:isShort, ch:r.chn||'', chid:r.chid||r.channel_id||r.chn||r.vid,
+        T:T, day:isFinite(T)?dayOf(T):'', pub:ts(r.pub), joined:ts(r.cj), views:views, subs:subs, chv:num(r.cv), dur:r.dur, mult:mult, share:share,
+        vs:views/Math.max(1,subs)};
+    });
+    var E1 = all.filter(function(x){
+      return isFinite(x.T) && (x.track==='kr'||x.track==='en') && isFinite(x.subs) && isFinite(x.chv) && isFinite(x.views) && isFinite(x.pub) && isFinite(x.joined)
+        && x.pub >= x.T-30*864e5 && x.views >= (x.short?2e4:1e4) && x.joined >= x.T-365*864e5 && x.mult >= 3;
+    });
+    L.pool = pipeline(E1);                       /* 조건 통과 · 채널당 1편 · 점수순 */
+    var K = Math.ceil(L.pool.length*3/10), thr = K ? L.pool[K-1].score : -1;
+    L.items1 = L.pool.filter(function(x){ return x.score <= thr; });
+    var E2 = E1.filter(function(x){ return x.joined >= x.T-90*864e5; });
+    L.items2 = pipeline(E2);
+    var days = {};
+    all.forEach(function(x){ if(x.day){ (days[x.day] = days[x.day] || {n1:0, n2:0}); } });
+    L.items1.forEach(function(x){ days[x.day].n1++; });
+    L.items2.forEach(function(x){ days[x.day].n2++; });
+    L.days = days;
+  }
+  L.ready = fetchAll().then(function(rows){ build(rows); L.ok = true; }).catch(function(e){ L.ok = false; L.err = e; });
+  L.latestDay = function(){ var k = Object.keys(L.days).filter(function(d){ return L.days[d].n1>0; }).sort(); return k.length ? k[k.length-1] : ''; };
+
+  /* ---------- 카드 ---------- */
+  function monster(x){ return x.joined >= x.T-30*864e5 && x.chv < 5 && x.subs <= 1000 && x.views >= 1e5; }
+  function card(x, rankTxt){
+    var v = h(x.vid), kr = x.track === 'kr', url = 'https://www.youtube.com/watch?v='+v;
+    var mon = monster(x);
+    return '<article class="gcard js-item" data-vid="'+v+'" data-form="'+(x.short?'short':'long')+'" data-track="'+(kr?'kr':'en')+'" data-cat="'+h(x.cat)+'" data-subs="'+x.subs+'" data-joined="'+iso(x.joined)+'" data-uploaded="'+iso(x.pub)+'">'+
       '<a class="thumb" href="'+url+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+v+'/hqdefault.jpg" alt="" loading="lazy"><span class="playbtn">▶</span>'+
-      '<span class="bg tl mult" data-tip="구독자·채널 영상 수·조회수·업로드일·가입일 다섯 가지 순위의 평균으로 매긴 종합 순위">종합 '+x.rank+'위</span></a>'+
+      '<span class="bg tl mult" data-tip="'+rankTxt+' · 채널의 평소 조회수 대비 이 영상 조회수 배수">'+rankTxt+' · 평소 '+r1(x.mult)+'배</span></a>'+
       '<div class="ytbar"><a class="yt-btn" href="'+url+'" target="_blank" rel="noopener">▶ 유튜브에서 보기 ↗</a></div>'+
-      '<div class="gbody"><div class="chline"><span class="trk '+(kr?'kr':'en')+'">['+(isShort?'숏폼':'롱폼')+']</span><b>'+h(x.ch)+'</b><span class="subs">구독 '+nfmt(x.subs)+'</span></div>'+
+      '<div class="gbody"><div class="chline"><span class="trk '+(kr?'kr':'en')+'">['+(x.short?'숏폼':'롱폼')+']</span><b>'+h(x.ch)+'</b><span class="subs">구독 '+nfmt(x.subs)+'</span></div>'+
       '<div class="bgs"><span class="bg cat" data-tip="이 영상의 분야">'+h(x.cat)+'</span>'+
       '<span class="bg '+(kr?'blue':'violet')+'" data-tip="'+(kr?'국내 크리에이터 채널':'해외 원본 채널')+'">'+(kr?'국내':'해외')+'</span>'+
-      '<span class="bg green" data-tip="채널 개설 1년 이내 · 구독자 1만명 이하 · 조회수가 구독자의 10배 이상">작은 신생 채널</span>'+
-      (lenTxt(x.dur)?'<span class="bg violet" data-tip="영상 길이">'+(isShort?'숏폼 ':'롱폼 ')+lenTxt(x.dur)+'</span>':'')+'</div>'+
+      (mon?'<span class="bg unicorn" data-tip="채널 가입 30일 이내 · 총영상 5편 미만 · 구독자 1,000명 이하 · 조회수 10만+">🦄 괴물</span>':'')+
+      (lenTxt(x.dur)?'<span class="bg violet" data-tip="영상 길이">'+(x.short?'숏폼 ':'롱폼 ')+lenTxt(x.dur)+'</span>':'')+'</div>'+
       '<h3 class="ctitle">'+h(x.title)+'</h3>'+
-      '<div class="stats3 s4"><div><b>'+nfmt(x.views)+'</b><span>조회수</span></div><div><b>'+nfmt(x.subs)+'</b><span>채널 구독자</span></div>'+
-      '<div><b>'+x.chv+'편</b><span>채널 총영상</span></div><div><b>'+(Math.round(x.views/Math.max(1,x.subs)*10)/10)+'배</b><span>조회/구독</span></div></div>'+
+      '<div class="stats3 s4"><div><b>'+nfmt(x.subs)+'</b><span>구독자</span></div><div><b>'+nfmt(x.views)+'</b><span>조회수</span></div><div><b>'+x.chv+'편</b><span>채널 영상</span></div><div><b>'+r1(x.mult)+'배</b><span>평소 대비</span></div></div>'+
+      '<div class="stats3" style="grid-template-columns:repeat(2,1fr)"><div><b>'+r1(x.vs)+'배</b><span>구독자 대비</span></div><div><b>'+(isFinite(x.share)?r1(x.share*100)+'%':'—')+'</b><span>채널 비중</span></div></div>'+
       '<div class="facts"><div class="fact"><span>채널 가입</span><b>'+kst(x.joined)+'</b></div><div class="fact"><span>업로드</span><b>'+kst(x.pub)+'</b></div></div>'+
       '</div></article>';
   }
-  function draw(){
-    var list = ITEMS.filter(function(x){ return (st.form==='all'||x.form===st.form) && (st.track==='all'||x.track===st.track); });
-    var g = pane.querySelector('.fgrid'), c = pane.querySelector('.cnt');
-    if(c) c.textContent = (list.length===ITEMS.length ? list.length : list.length+' / '+ITEMS.length)+'편';
-    var tn = document.getElementById('n-first'); if(tn) tn.textContent = ITEMS.length;
-    g.innerHTML = list.length ? list.map(card).join('') : '<div class="empty show" style="grid-column:1/-1">지금 기준을 통과한 영상이 없습니다.</div>';
+  /* ---------- 오늘의 후보 ---------- */
+  var GROUPS = [['en',false,'해외 · 롱폼'],['kr',false,'국내 · 롱폼'],['en',true,'해외 · 숏폼'],['kr',true,'국내 · 숏폼']];
+  function dayCats(day){
+    var by = {};
+    L.items1.forEach(function(x){ if(x.day!==day) return; var b = by[x.cat]; if(!b || x.score < b) by[x.cat] = x.score; });
+    return Object.keys(by).sort(function(a,b){ return by[a]-by[b] || (a<b?-1:1); });
   }
-  function chips(dim, label, opts){
-    return '<div class="frow" data-dim="'+dim+'"><span class="frowl">'+label+'</span>'+opts.map(function(o,i){ return '<button class="chip2'+(i?'':' on')+'" data-fd="'+dim+'" data-v="'+o[0]+'" type="button">'+o[1]+'</button>'; }).join('')+'</div>';
+  L.groupsOf = function(day, cat){
+    return GROUPS.map(function(g){
+      return {name:g[2], items:L.items1.filter(function(x){ return x.day===day && x.cat===cat && x.track===g[0] && x.short===g[1]; }).slice(0,3)};
+    }).filter(function(g){ return g.items.length; });
+  };
+  function stop(){ if(typeof stopAllVideos==='function') stopAllVideos(); }
+  function drawPanel(){
+    var cats = dayCats(st.day), idx = cats.indexOf(st.cat);
+    var panel = cand.querySelector('.cpanel'); if(!panel) return;
+    if(idx < 0){ panel.innerHTML = ''; return; }
+    panel.innerHTML = L.groupsOf(st.day, st.cat).map(function(g){
+      return '<div class="grp"><h3 class="grph">'+g.name+' <span class="gcnt">'+g.items.length+'편</span></h3><div class="grid">'+g.items.map(function(x,i){ return card(x, (i+1)+'위'); }).join('')+'</div></div>';
+    }).join('');
+    cand.querySelectorAll('.cchip').forEach(function(b){ var on = b.getAttribute('data-c')===st.cat; b.classList.toggle('on', on); b.setAttribute('aria-selected', on?'true':'false'); });
+    var pos = cand.querySelector('.cpos'); if(pos) pos.textContent = (idx+1)+' / '+cats.length;
+    if(typeof applyAll==='function') applyAll();
   }
-  pane.innerHTML = '<div class="sec"><h2 class="sech">🎯 첫 영상 후보 <span class="cnt">…</span><button type="button" class="condbtn" data-tip="'+h(COND)+'">ⓘ 수집 기준</button></h2>'+
-    '<div style="display:flex;flex-direction:column;gap:7px;margin:8px 0 12px">'+
-    chips('form','포맷',[['all','전체'],['long','롱폼'],['short','숏폼']])+chips('track','트랙',[['all','전체'],['kr','국내'],['en','해외']])+'</div>'+
-    '<div class="grid fgrid"><div class="empty show" style="grid-column:1/-1">불러오는 중…</div></div></div>';
-  pane.addEventListener('click', function(e){
-    var b = e.target.closest ? e.target.closest('.chip2[data-fd]') : null; if(!b) return;
-    st[b.getAttribute('data-fd')] = b.getAttribute('data-v');
-    pane.querySelectorAll('.chip2[data-fd="'+b.getAttribute('data-fd')+'"]').forEach(function(x){ x.classList.toggle('on', x===b); });
-    draw();
+  L.go = function(delta){
+    var cats = dayCats(st.day); if(!cats.length) return;
+    var i = cats.indexOf(st.cat), n = Math.max(0, Math.min(cats.length-1, i+delta));
+    if(n === i) return;
+    L.setCat(cats[n], true);
+  };
+  L.setCat = function(cat, scrollChip){
+    stop(); st.cat = cat; drawPanel();
+    var b = cand.querySelector('.cchip.on');
+    if(b && scrollChip){ try{ b.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'}); }catch(e){} }
+  };
+  function drawCand(day){
+    st.day = day;
+    var cats = dayCats(day), n = L.items1.filter(function(x){ return x.day===day; }).length;
+    var tn = document.getElementById('n-cand'); if(tn) tn.textContent = n;
+    if(!L.ok){ cand.innerHTML = '<div class="sec"><div class="empty show">후보를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div></div>'; return; }
+    if(cats.indexOf(st.cat) < 0) st.cat = cats[0] || '';
+    cand.innerHTML = '<div class="sec"><h2 class="sech">🎯 오늘의 후보 <span class="cnt">'+n+'편 · '+cats.length+'개 분야</span><button type="button" class="condbtn" data-tip="'+h(COND1)+'">ⓘ 수집 기준</button></h2>'+
+      (cats.length ? '<div class="cbar"><button type="button" class="cnav" data-d="-1" aria-label="이전 분야">‹</button><div class="cchips" role="tablist" aria-label="분야">'+
+        cats.map(function(c){ return '<button type="button" class="cchip" role="tab" data-c="'+h(c)+'">'+h(c)+'</button>'; }).join('')+
+        '</div><button type="button" class="cnav" data-d="1" aria-label="다음 분야">›</button></div>'+
+        '<div class="chint"><span class="cpos"></span> · 좌우로 밀면 다음 분야</div>'+
+        '<div class="cpanel"></div>'
+      : '<div class="empty show">이 날짜에 조건을 통과한 후보가 없습니다.</div>')+'</div>';
+    if(cats.length) drawPanel();
+  }
+  /* 가로 밀기 + 키보드 + 칩 */
+  (function(){
+    var t0 = null;
+    cand.addEventListener('touchstart', function(e){
+      if(e.touches.length !== 1 || !e.target.closest || !e.target.closest('.cpanel') || e.target.closest('.embed')){ t0 = null; return; }
+      var t = e.touches[0]; t0 = {x:t.clientX, y:t.clientY};
+    }, {passive:true});
+    cand.addEventListener('touchend', function(e){
+      if(!t0) return; var t = e.changedTouches[0], dx = t.clientX-t0.x, dy = t.clientY-t0.y; t0 = null;
+      if(Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy)*1.5) L.go(dx < 0 ? 1 : -1);
+    }, {passive:true});
+    cand.addEventListener('touchcancel', function(){ t0 = null; }, {passive:true});
+    cand.addEventListener('click', function(e){
+      var c = e.target.closest ? e.target.closest('.cchip') : null;
+      if(c){ L.setCat(c.getAttribute('data-c'), true); return; }
+      var n = e.target.closest ? e.target.closest('.cnav') : null;
+      if(n) L.go(+n.getAttribute('data-d'));
+    });
+    document.addEventListener('keydown', function(e){
+      if(!cand.classList.contains('active')) return;
+      var a = document.activeElement; if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+      if(document.body.style.overflow === 'hidden') return;
+      if(e.key === 'ArrowRight') L.go(1); else if(e.key === 'ArrowLeft') L.go(-1);
+    });
+  })();
+  /* ---------- 새 채널 ---------- */
+  function chipRow(dim, label, opts, cur){
+    return '<div class="frow" data-dim="'+dim+'"><span class="frowl">'+label+'</span>'+opts.map(function(o){ return '<button class="chip2'+(o[0]===cur?' on':'')+'" data-nd="'+dim+'" data-v="'+o[0]+'" type="button">'+o[1]+'</button>'; }).join('')+'</div>';
+  }
+  function drawNew(day){
+    var tn = document.getElementById('n-newch');
+    var list = L.items2.filter(function(x){ return x.day===day; }).slice(0,20);
+    if(tn) tn.textContent = list.length;
+    if(!L.ok){ newp.innerHTML = '<div class="sec"><div class="empty show">새 채널 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div></div>'; return; }
+    var shown = list.filter(function(x){ return (ST2.form==='all' || (ST2.form==='short')===x.short) && (ST2.track==='all' || x.track===ST2.track); });
+    newp.innerHTML = '<div class="sec"><h2 class="sech">🌱 새 채널 <span class="cnt">'+(shown.length===list.length?list.length:shown.length+' / '+list.length)+'편</span><button type="button" class="condbtn" data-tip="'+h(COND2)+'">ⓘ 수집 기준</button></h2>'+
+      '<div class="nfil" style="display:flex;flex-direction:column;gap:7px;margin:8px 0 12px">'+chipRow('form','포맷',[['all','전체'],['long','롱폼'],['short','숏폼']],ST2.form)+chipRow('track','트랙',[['all','전체'],['kr','국내'],['en','해외']],ST2.track)+'</div>'+
+      '<div class="grid">'+(shown.length ? shown.map(function(x){ return card(x, (list.indexOf(x)+1)+'위'); }).join('') : '<div class="empty show" style="grid-column:1/-1">이 날짜에 조건을 통과한 새 채널 영상이 없습니다.</div>')+'</div></div>';
+    if(typeof applyAll==='function') applyAll();
+  }
+  newp.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.chip2[data-nd]') : null; if(!b) return;
+    stop(); ST2[b.getAttribute('data-nd')] = b.getAttribute('data-v'); drawNew(st.day);
   });
-  fetchAll().then(function(rows){ ITEMS = build(rows); draw(); window.__firstItems = ITEMS; })
-  .catch(function(){ pane.querySelector('.fgrid').innerHTML = '<div class="empty show" style="grid-column:1/-1">후보를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div>'; var c = pane.querySelector('.cnt'); if(c) c.textContent=''; });
+  /* ---------- 소재 지도 (이슈 탭 위) ---------- */
+  /* 같은 제목 틀: 제목에서 #태그·괄호·특수문자를 빼고 숫자는 #로 바꾼 뒤, 앞 3낱말이 같은 영상이 서로 다른 채널 2곳 이상이면 한 틀로 센다. */
+  function tkey(t){
+    var s = String(t).toLowerCase().replace(/#\S+/g,' ').replace(/[\[\(【].*?[\]\)】]/g,' ').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\d+/g,'#').trim().split(/\s+/);
+    return s.length >= 3 ? s.slice(0,3).join(' ') : '';
+  }
+  L.mapHtml = function(day, molimByVid){
+    if(!L.ok) return '';
+    var t1 = Date.parse(day+'T00:00:00+09:00') + 864e5, t0 = t1 - 7*864e5;
+    var by = {};
+    L.pool.forEach(function(x){ var t = Date.parse(x.day+'T00:00:00+09:00'); if(t < t0 || t >= t1) return; (by[x.cat] = by[x.cat] || []).push(x); });
+    var cats = Object.keys(by).sort(function(a,b){ return by[b].length-by[a].length || by[a][0].score-by[b][0].score; });
+    var rows = cats.map(function(c){
+      var list = by[c], best = list[0], keys = {};
+      list.forEach(function(x){ var k = tkey(x.title); if(k){ (keys[k] = keys[k] || {}); keys[k][x.chid] = 1; } });
+      var rep = 0, ex = '';
+      Object.keys(keys).forEach(function(k){ var n = Object.keys(keys[k]).length; if(n >= 2 && n > rep){ rep = n; ex = k; } });
+      var ml = molimByVid && molimByVid[best.vid];
+      return '<div class="mrow"><div class="mh"><b>'+h(c)+'</b><span class="gcnt">통과 '+list.length+'편</span>'+
+        (ml==='molim'?'<span class="bg warn" data-tip="같은 소재 국내 30일 20편 이상">⚠ 몰림</span>':ml==='na'?'<span class="bg na" data-tip="같은 소재 국내 0~1편 — 국내 빈집">빈집</span>':'')+
+        (rep?'<span class="bg violet" data-tip="제목 앞 3낱말이 같은 영상: 「'+h(ex)+'」 · 서로 다른 채널 '+rep+'곳">같은 제목 틀 '+rep+'곳</span>':'')+'</div>'+
+        '<a class="mbest" href="https://www.youtube.com/watch?v='+h(best.vid)+'" target="_blank" rel="noopener">'+h(best.title)+'</a>'+
+        '<div class="mm">'+h(best.ch)+' · 조회 '+nfmt(best.views)+' · 평소 '+r1(best.mult)+'배 · '+(best.track==='kr'?'국내':'해외')+(best.short?' 숏폼':' 롱폼')+'</div></div>';
+    }).join('');
+    return '<div class="sec mapsec"><h2 class="sech">🗺️ 소재 지도 <span class="cnt">최근 7일 · '+cats.length+'개 분야</span><button type="button" class="condbtn" data-tip="최근 7일(고른 날 포함) 동안 분석한 영상 중 오늘의 후보 조건(30일·조회수·가입 1년·평소 3배·채널당 1편)을 통과한 영상을 분야별로 센 것입니다. 같은 제목 틀 = 제목 앞 3낱말이 같은 서로 다른 채널 수(어림 계산). 몰림·빈집은 그날 JSON 카드에 표시가 있을 때만 붙습니다.">ⓘ 보는 법</button></h2>'+
+      (rows ? '<div class="mgrid">'+rows+'</div>' : '<div class="empty show">최근 7일에 조건을 통과한 영상이 없습니다.</div>')+'</div>';
+  };
+  L.draw = function(day){ st.day = day; drawCand(day); drawNew(day); };
 })();
 </script>
 </body>
