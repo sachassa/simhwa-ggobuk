@@ -3118,7 +3118,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     var vid = esc(x.vid);
     return '<article class="gcard js-item" data-cat="'+esc(x.cat)+'"><a class="thumb" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">'+
       '<img src="https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg" alt="" loading="lazy"><span class="playbtn">▶</span></a>'+
-      '<div class="ytbar"><a class="yt-btn" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">▶ 유튜브에서 보기 ↗</a></div>'+
+      '<div class="ytbar"><a class="yt-btn" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener">▶ 유튜브 ↗</a></div>'+
       '<div class="gbody"><div class="chline"><b>'+esc(x.ch||'')+'</b></div><h3 class="ctitle">'+esc(x.title||x.vid)+'</h3></div></article>';
   }
   function bindToggles(root){
@@ -3132,6 +3132,69 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
       };
     });
   }
+  /* 보관함 카드 모양 맞추기 — 저장 당시 값은 그대로, 겉모양만 다른 탭 카드(큰 카드)와 같게.
+     떡상 이유·댓글 분석·같은 소재(보관함에만 있는 칸)는 그대로 아래에 둔다. */
+  function yymmdd(t){
+    t = String(t||'').trim();
+    var m = t.match(/^(?:20)?(\d{2})-(\d{2})-(\d{2})/); if(m) return m[1]+'.'+m[2]+'.'+m[3];
+    m = t.match(/^\d{2}\.\d{2}\.\d{2}$/); return m ? t : '';
+  }
+  function reskin(x){
+    var raw = x.html || '';
+    if(!raw) raw = '<article class="gcard"></article>';
+    var tp = document.createElement('template'); tp.innerHTML = raw;
+    var old = tp.content.querySelector('article.gcard');
+    if(!old || old.querySelector('.cmain')) return raw;
+    if(old.querySelector('.cinfo2')){            // 이미 새 큰 카드 모양으로 저장된 것
+      old.classList.remove('why-open'); old.classList.remove('has-playing');
+      var wb = old.querySelector('.why-btn'); if(wb){ wb.classList.remove('on'); wb.setAttribute('aria-pressed','false'); }
+      var yb = old.querySelector('.yt-btn'); if(yb) yb.textContent = '▶ 유튜브 ↗';
+      return old.outerHTML;
+    }
+    function q(sel){ return old.querySelector(sel); }
+    function txt(sel){ var e = q(sel); return e ? e.textContent.trim() : ''; }
+    var vid = esc(x.vid), url = 'https://www.youtube.com/watch?v='+vid;
+    var kr = (old.getAttribute('data-track') || x.track || 'kr') === 'kr';
+    var short = old.getAttribute('data-form') ? old.getAttribute('data-form') === 'short' : !!x.short;
+    var cat = old.getAttribute('data-cat') || x.cat || '';
+    var ch = txt('.chline b') || x.ch || '';
+    var stat = {};
+    old.querySelectorAll('.stats3 > div').forEach(function(d){
+      var b = d.querySelector('b'), l = d.querySelector('span');
+      if(b && l) stat[l.textContent.trim()] = b.textContent.trim();
+    });
+    var subsTxt = txt('.chline .subs').replace(/^구독\s*/,'') || stat['채널 구독자'] || '';
+    var subsAttr = old.getAttribute('data-subs');
+    if(!subsTxt) subsTxt = nfmtLocal(Number(subsAttr || x.subs));
+    var joined = yymmdd(old.getAttribute('data-joined')) || '';
+    if(!joined){ var jm = txt('.ch-joined').match(/가입\s*(\d{2}\.\d{2}\.\d{2})/); if(jm) joined = jm[1]; }
+    var upl = yymmdd(old.getAttribute('data-uploaded')) || '';
+    var fl = {}; old.querySelectorAll('.facts .fact').forEach(function(f){ var k = f.querySelector('span'), v = f.querySelector('b'); if(k && v) fl[k.textContent.trim()] = v.textContent.trim(); });
+    if(!upl) upl = fl['업로드'] ? fl['업로드'].replace(/\s*\(.*\)\s*$/,'') : yymmdd(x.pub);
+    var mon = q('.bgs .bg.unicorn');
+    var len = '';
+    if(fl['길이']){ var lm = fl['길이'].match(/^(?:(\d+):)?(\d+):(\d+)$/); if(lm){ var sec = (+lm[1]||0)*3600+(+lm[2])*60+(+lm[3]); len = sec<60 ? sec+'초' : sec<3600 ? Math.round(sec/60)+'분' : Math.floor(sec/3600)+'시간 '+Math.round(sec%3600/60)+'분'; } }
+    var chv = stat['채널 총영상'] || stat['채널 영상'] || '';
+    if(!chv){ var wbx = q('.whybox'); var mm = wbx && wbx.textContent.match(/총\s*영상\s*([\d,]+)편/); if(mm) chv = mm[1]+'편'; }
+    var badge = q('.thumb .bg.tl'); var badgeTxt = badge ? badge.textContent.trim() : '';
+    var badgeTip = badge ? (badge.getAttribute('data-tip')||'') : '';
+    function cell(v, l){ return '<div><b>'+esc(v||'–')+'</b><span>'+l+'</span></div>'; }
+    var head = '<article class="gcard js-item" data-vid="'+vid+'" data-form="'+(short?'short':'long')+'" data-track="'+(kr?'kr':'en')+'" data-cat="'+esc(cat)+'"'+(subsAttr?' data-subs="'+esc(subsAttr)+'"':'')+'>'+
+      '<a class="thumb" href="'+url+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg" alt="" loading="lazy"><span class="playbtn">▶</span>'+
+      (badgeTxt ? '<span class="bg tl mult" data-tip="'+esc(badgeTip)+'">'+esc(badgeTxt)+'</span>' : '')+'</a>'+
+      '<div class="ytbar"><a class="yt-btn" href="'+url+'" target="_blank" rel="noopener">▶ 유튜브 ↗</a></div>'+
+      '<div class="gbody"><div class="chline"><span class="trk '+(kr?'kr':'en')+'">['+(short?'숏폼':'롱폼')+']</span><b>'+esc(ch)+'</b></div>'+
+      '<div class="cinfo2">구독 '+esc(subsTxt||'모름')+' · 가입 '+esc(joined||'모름')+' · 업로드 '+esc(upl||'모름')+'</div>'+
+      '<div class="bgs"><span class="bg cat">'+esc(cat)+'</span><span class="bg '+(kr?'blue':'violet')+'">'+(kr?'국내':'해외')+'</span>'+
+      (mon ? '<span class="bg unicorn" data-tip="'+esc(mon.getAttribute('data-tip')||'')+'">🦄 괴물</span>' : '')+
+      (len ? '<span class="bg violet" data-tip="영상 길이">'+esc(len)+'</span>' : '')+'</div>'+
+      '<h3 class="ctitle">'+esc(txt('.ctitle') || x.title || x.vid)+'</h3>'+
+      '<div class="stats3 s4 s5">'+cell(stat['조회수'],'조회수')+cell(stat['구독자 대비'],'구독자 대비')+cell(stat['평소 대비'],'평소 대비')+cell(stat['채널 비중'],'채널 비중')+cell(chv,'채널 영상')+'</div>';
+    var keep = '';
+    old.querySelectorAll('.whyline, .same, button.tog, .togpane').forEach(function(e){ keep += e.outerHTML; });
+    return head + keep + '</div></article>';
+  }
+  function nfmtLocal(n){ if(!isFinite(n)||n<=0) return ''; if(n>=100000000) return (n/100000000).toFixed(1)+'억'; if(n>=10000) return (n/10000).toFixed(1)+'만'; if(n>=1000) return (n/1000).toFixed(1)+'천'; return String(n); }
   function renderBookmarks(){
     var list = $('bmList'); if(!list) return;
     updateCounts(); renderSyncBar();
@@ -3147,7 +3210,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
       return '<div class="bmitem" data-vid="'+esc(x.vid)+'">'+
         '<div class="bmsaved">❤️ <b>'+fmtSaved(x.savedAt)+'</b> 저장 · 저장 당시 카드 스냅샷'+(x.ch?' · '+esc(x.ch):'')+'</div>'+
         planBarHTML(x)+
-        (x.html || fallbackCard(x))+'</div>';
+        reskin(x)+'</div>';
     }).join('');
     decorateCards(list);
     bindToggles(list);
@@ -4774,7 +4837,7 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
     return '<article class="gcard js-item" data-vid="'+v+'" data-rk="'+rankTxt+'" data-form="'+(x.short?'short':'long')+'" data-track="'+(kr?'kr':'en')+'" data-cat="'+h(x.cat)+'" data-subs="'+x.subs+'" data-joined="'+iso(x.joined)+'" data-uploaded="'+iso(x.pub)+'">'+
       '<a class="thumb" href="'+url+'" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/'+v+'/hqdefault.jpg" alt="" loading="lazy"><span class="playbtn">▶</span>'+
       '<span class="bg tl mult" data-tip="'+rankTxt+' · 채널의 평소 조회수 대비 이 영상 조회수 배수">'+rankTxt+' · 평소 '+r1(x.mult)+'배</span></a>'+
-      '<div class="ytbar">'+(why ? '<button type="button" class="why-btn" aria-pressed="false"><span class="lg">🔥 왜 떴나</span><span class="sm">🔥 왜</span></button>' : '')+'<a class="yt-btn" href="'+url+'" target="_blank" rel="noopener">▶ 유튜브에서 보기 ↗</a></div>'+
+      '<div class="ytbar">'+(why ? '<button type="button" class="why-btn" aria-pressed="false"><span class="lg">🔥 왜 떴나</span><span class="sm">🔥 왜</span></button>' : '')+'<a class="yt-btn" href="'+url+'" target="_blank" rel="noopener">▶ 유튜브 ↗</a></div>'+
       '<div class="gbody"><div class="chline"><span class="trk '+(kr?'kr':'en')+'">['+(x.short?'숏폼':'롱폼')+']</span><b>'+h(x.ch)+'</b></div>'+
       '<div class="cinfo2">구독 '+nfmt(x.subs)+' · 가입 '+kst(x.joined)+' · 업로드 '+kst(x.pub)+'</div>'+
       '<div class="bgs"><span class="bg cat" data-tip="이 영상의 분야">'+h(x.cat)+'</span>'+
