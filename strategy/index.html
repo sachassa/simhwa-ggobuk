@@ -547,6 +547,14 @@ filtersEl.addEventListener('click', function(e){
   });
 });
 
+/* 필터 바가 상단 바에 정확히 붙도록 높이 동기화 */
+var sheadEl = document.querySelector('.shead'), fbarEl = document.querySelector('.filters');
+function syncTop(){ if(sheadEl && fbarEl){ fbarEl.style.top = sheadEl.offsetHeight + 'px'; } }
+syncTop();
+window.addEventListener('resize', syncTop);
+window.addEventListener('orientationchange', syncTop);
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(syncTop).catch(function(){}); }
+
 /* 필터 숫자 = 카테고리별 체크 진행률로 갱신 */
 STRATS.forEach(refreshCard);
 refreshAll();
