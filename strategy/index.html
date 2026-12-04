@@ -1274,12 +1274,13 @@ window.addEventListener('storage', function(e){
   /* 딥링크: strategy/#longform · #star · #star-v1 */
   var HASH_TO_CAT = { '#longform':'playbook-longform', '#star':'playbook-star', '#star-v1':'playbook-star' };
   function route(){
-    var cat = HASH_TO_CAT[location.hash];
+    var h = location.hash;                      /* onTab 이 해시를 #star 로 바꾸므로 먼저 잡아 둔다 */
+    var cat = HASH_TO_CAT[h];
     if(!cat) return;
     var chip = document.querySelector('.f[data-cat="' + cat + '"]');
     if(chip && chip.getAttribute('aria-selected') !== 'true') chip.click();
     else openFrame(VIEWS[cat].frame);
-    if(location.hash === '#star-v1') setStarVersion('v1');
+    if(h === '#star-v1') setStarVersion('v1');
   }
   window.addEventListener('hashchange', route);
 
