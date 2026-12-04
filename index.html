@@ -1280,6 +1280,13 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 .afield textarea:focus,.afield select:focus{border-color:rgba(62,224,139,.62);box-shadow:0 0 0 3px rgba(62,224,139,.12)}
 .afield textarea::placeholder{color:#5d6b63;font-weight:600}
 .pph{margin:0;font-size:10.5px;color:#7f9a8c;line-height:1.6}
+.pgroup{display:flex;align-items:baseline;gap:6px;margin:3px 0 -3px;padding-top:2px}
+.pgroup b{font-size:11px;font-weight:900;color:#a9e5c8;letter-spacing:-.1px}
+.pgroup span{font-size:10px;font-weight:700;color:#6f8a7c}
+.bmplandela{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 auto;
+  border-radius:999px;background:rgba(255,96,96,.1);border:1px solid rgba(255,96,96,.42);color:#ffc7c7;
+  font:inherit;font-size:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bmplandela:hover,.bmplandela:focus-visible{background:rgba(255,96,96,.24);color:#fff;border-color:#ff8a8a}
 .pactions{display:flex;gap:7px;flex-wrap:wrap}
 .pbtn{flex:1 1 30%;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:42px;padding:0 10px;
   border-radius:11px;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer;border:1px solid;
@@ -1682,12 +1689,14 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
         <button type="button" class="atab" data-pt="star">🌟 스타·셀럽 대본</button>
       </div>
       <div class="ppane on" id="ppane-longform">
+        <div class="pgroup"><b>① 기본 정보</b><span>템플릿 이름 · 참고 레퍼런스</span></div>
         <label class="afield"><span>새 템플릿 이름</span>
           <input id="plfName" type="text" maxlength="60" autocomplete="off" placeholder="예: [템플릿 #04] 데이터 역설 추적형">
         </label>
         <label class="afield"><span>참고 레퍼런스</span>
           <input id="plfRef" type="text" maxlength="140" autocomplete="off" placeholder="예: OOO 채널의 미스터리 다큐 전개 방식">
         </label>
+        <div class="pgroup"><b>② 설계 3칸</b><span>후킹 · 본론 뼈대 · 편집 규칙</span></div>
         <label class="afield"><span>초반 30초 후킹 (00:00 ~ 00:30)</span>
           <textarea id="plfHook" rows="3" maxlength="600" placeholder="인사 없이 바로 던질 질문이나 선공개할 결정적 장면"></textarea>
         </label>
@@ -1700,6 +1709,7 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
         <p class="pph">💡 원문 워크시트와 같은 문구로 설계서가 만들어집니다. 비워 둔 칸은 원문대로 ‘미정’·‘작성 필요’로 채워집니다.</p>
       </div>
       <div class="ppane" id="ppane-star">
+        <div class="pgroup"><b>① 기본 정보</b><span>주인공 · 포맷 · 핵심 키워드</span></div>
         <label class="afield"><span>주인공 스타 · 셀럽 이름</span>
           <input id="plsName" type="text" maxlength="40" autocomplete="off" placeholder="예: 아이유, 김태리, 제니, 변우석 등">
         </label>
@@ -1715,6 +1725,7 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
         <label class="afield"><span>핵심 갈등 · 반전 키워드</span>
           <input id="plsKw" type="text" maxlength="90" autocomplete="off" placeholder="예: 20번의 오디션 탈락, 무대 공포증 극복">
         </label>
+        <div class="pgroup"><b>② 선택 입력</b><span>비우면 결과에 붙지 않습니다</span></div>
         <label class="afield"><span>오프닝 후킹 장면 (선택)</span>
           <textarea id="plsHook" rows="2" maxlength="300" placeholder="예: 데뷔 첫 무대에서 손이 떨리던 3초"></textarea>
         </label>
@@ -3714,12 +3725,30 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     var sums = PLAN_TYPES.map(function(k){
       var p = ps[k]; if(!p) return '';
       return '<button type="button" class="bmplansum" data-plan-open="' + esc(e.vid) + '" data-plan-type="' + k + '" ' +
-        'title="' + esc(PLAN_LABEL[k] + ' · 저장 ' + fmtSaved(p.updatedAt) + ' · 눌러서 열기') + '">' +
+        'title="' + esc(PLAN_LABEL[k] + ' · 저장 ' + fmtSaved(p.updatedAt) + ' · 눌러서 열기·수정') + '">' +
         PLAN_ICON[k] + ' ' + esc(p.title || PLAN_LABEL[k]) + (p.updatedAt ? ' · ' + fmtSaved(p.updatedAt) : '') + '</button>';
     }).join('');
     return '<div class="bmplanbar">' +
       '<button type="button" class="bmplan-btn' + (has ? ' on' : '') + '" data-plan-open="' + esc(e.vid) + '" ' +
-      'title="이 영상으로 기획·대본 만들기 (롱폼·스타)">📝 기획·대본' + (has ? ' (저장됨)' : '') + '</button>' + sums + '</div>';
+      'title="이 영상으로 기획·대본 만들기 (롱폼·스타)">📝 기획·대본' + (has ? ' (저장됨)' : '') + '</button>' + sums +
+      (has ? ('<button type="button" class="bmplandela" data-plan-del="' + esc(e.vid) + '" title="이 영상에 저장된 기획 모두 삭제">🗑️</button>') : '') +
+      '</div>';
+  }
+  function doDeleteAllPlans(vid){
+    var i = find(vid); if(i < 0) return;
+    var e = store[i], ps = plansOf(e);
+    var kinds = PLAN_TYPES.filter(function(k){ return !!ps[k]; });
+    if(!kinds.length) return;
+    var names = kinds.map(function(k){ return PLAN_LABEL[k]; }).join(' · ');
+    if(!window.confirm('이 영상에 저장된 기획 ' + kinds.length + '개(' + names + ')를 모두 삭제할까요? 되돌릴 수 없습니다.')) return;
+    kinds.forEach(function(k){ delete ps[k]; });
+    e.plans = ps;
+    writeStore();
+    planDraft = {};
+    repaintPlanBar(vid);
+    if(planVid === vid) setPlanTab(planType);
+    toast('🗑 저장된 기획을 삭제했습니다.');
+    if(auth) kinds.forEach(function(k){ deletePlanRemote(vid, k); });
   }
   function bindPlanButtons(root){
     (root || document).querySelectorAll('[data-plan-open]').forEach(function(b){
@@ -3728,6 +3757,14 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
       b.addEventListener('click', function(ev){
         ev.preventDefault(); ev.stopPropagation();
         openPlan(b.getAttribute('data-plan-open'), b.getAttribute('data-plan-type') || '');
+      });
+    });
+    (root || document).querySelectorAll('[data-plan-del]').forEach(function(b){
+      if(b._planDelBound) return;
+      b._planDelBound = true;
+      b.addEventListener('click', function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        doDeleteAllPlans(b.getAttribute('data-plan-del'));
       });
     });
   }
@@ -3804,12 +3841,18 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
       planOutput = saved.output || '';
       planResult(planOutput, saved.updatedAt);
       if(badge){ badge.textContent = '저장됨 · ' + fmtSaved(saved.updatedAt); badge.className = 'ambdg safe'; }
-      var del = $('planDelete'); if(del) del.hidden = false;
-    } else {
-      if(badge){ badge.textContent = '새로 작성'; badge.className = 'ambdg warn'; }
-      var del2 = $('planDelete'); if(del2) del2.hidden = true;
-    }
+    } else if(badge){ badge.textContent = '새로 작성'; badge.className = 'ambdg warn'; }
+    paintPlanActions(!!saved);
     planMsg('', '');
+  }
+  /* 저장 버튼은 신규=💾 저장 / 저장본 있음=💾 수정 저장, 삭제 버튼은 저장본이 있을 때만 */
+  function paintPlanActions(saved){
+    var save = $('planSave'), del = $('planDelete');
+    if(save) save.textContent = saved ? '💾 수정 저장' : '💾 저장';
+    if(del){
+      del.hidden = !saved;
+      if(saved) del.textContent = '🗑️ 삭제 (' + PLAN_LABEL[planType] + ')';
+    }
   }
   function openPlan(vid, type){
     var i = find(vid);
@@ -3874,19 +3917,20 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
       inputs: inp, output: planOutput, updatedAt: new Date().toISOString() };
     var e = store[i];
     var ps = plansOf(e);
+    var wasSaved = !!ps[planType];
     ps[planType] = p;
     e.plans = ps;
     if(!writeStore()) return;
     var badge = $('planStateBadge');
     if(badge){ badge.textContent = '저장됨 · ' + fmtSaved(p.updatedAt); badge.className = 'ambdg safe'; }
-    var del = $('planDelete'); if(del) del.hidden = false;
+    paintPlanActions(true);
     planResult(planOutput, p.updatedAt);
     repaintPlanBar(planVid);
-    toast('💾 기획·대본을 저장했습니다.');
+    toast(wasSaved ? '💾 기획·대본을 수정 저장했습니다.' : '💾 기획·대본을 저장했습니다.');
     if(auth){
-      planMsg('💾 저장했습니다. ☁️ 내 계정에도 올리는 중…', 'ok');
+      planMsg((wasSaved ? '💾 수정 저장 중…' : '💾 저장 중…') + ' ☁️ 내 계정에도 올리는 중…', 'ok');
       savePlanRemote(planVid, p).then(function(ok){
-        planMsg(ok ? '💾 저장 완료 — 내 계정에도 저장되어 다른 기기에서도 이어집니다.'
+        planMsg(ok ? ('💾 ' + (wasSaved ? '수정 저장 완료' : '저장 완료') + ' — 내 계정에도 저장되어 다른 기기에서도 이어집니다.')
                   : '💾 이 브라우저에는 저장됨 · 계정 서버 저장은 실패했습니다. 잠시 후 다시 시도해 주세요.', ok ? 'ok' : 'err');
         if(ok){ updateCounts(); }
       });
@@ -3908,7 +3952,8 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     planResult('', '');
     var badge = $('planStateBadge');
     if(badge){ badge.textContent = '새로 작성'; badge.className = 'ambdg warn'; }
-    $('planDelete').hidden = true;
+    paintPlanActions(false);
+    planDraft = {};
     if(auth){
       planMsg('🗑 저장된 기획을 삭제하는 중…', 'ok');
       deletePlanRemote(planVid, planType).then(function(ok){
