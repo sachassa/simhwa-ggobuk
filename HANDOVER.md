@@ -814,7 +814,7 @@ SBS 뉴스 · KBS · MBC · JTBC · YTN · 연합뉴스 · 서울경제TV · KTV
 
 ## 8. DB 스키마 & 데이터 적재
 
-Supabase 프로젝트 테이블 10개(2026-12-04 OpenAPI 실측, `daily_rankings`·`sync_status`·`strategies` 추가). 컬럼은 **실제 타입 그대로**다.
+Supabase 프로젝트 테이블 11개(2026-12-04 OpenAPI 실측, `daily_rankings`·`sync_status`·`strategies`·`bookmark_plans` 추가). 컬럼은 **실제 타입 그대로**다.
 
 ### 8.1 테이블
 
@@ -857,6 +857,14 @@ crawl_snapshots(id bigint, vid text, views int64, ts bigint, iso timestamptz)
 bookmarks(
   vid text, status text, memo text,
   created_at timestamptz, updated_at timestamptz, user_id uuid, payload jsonb
+)
+
+-- 📝 보관함 영상별 기획·대본 작성 내역 (2026-12-04 추가, §8.10)
+bookmark_plans(
+  id uuid, user_id uuid, vid text, plan_type text,   -- plan_type: longform | star
+  title text, inputs jsonb, output_text text,
+  created_at timestamptz, updated_at timestamptz
+  -- PK id · UNIQUE (user_id, vid, plan_type) · FK user_id → auth.users(id) on delete cascade
 )
 
 -- 톡방 회원 명단(가입 닉네임 1회 사용)
@@ -1138,6 +1146,40 @@ grant all on public.strategies to service_role;
 - 화면 연동(`strategy/index.html`): 내장 `STRATS`로 **즉시 렌더** → 뒤에서 `strategies`를 publishable 키로 조회 → 행이 내장보다 적으면(DB가 뒤처짐) 내장 유지, 내용이 다르면 DB 최신본으로 다시 렌더. 푸터 `.dbsync`에 `🗄️ Supabase DB · 전략 23개 · 플레이북 2개 · MM.DD HH:MM KST 갱신`을 표시하고, 조회 실패 시 줄을 숨긴다.
 - `h1`의 `전략 N가지`는 `STRATS.length + 플레이북 탭 수`(현재 23+2=25), 히어로의 `N개 카드 · M개 체크 · 플레이북 K`도 데이터에서 매번 다시 센다(하드코딩 없음).
 - 새 전략을 추가하는 순서: ① `strategy/index.html`에 카드 추가 → ② `python3 scripts/sync_strategies.py` → ③ 커밋·푸시 → ④ 라이브에서 푸터 DB 줄이 새 숫자로 바뀌는지 확인.
+
+---
+
+### 8.10 `bookmark_plans` — 📝 보관함 영상별 기획·대본 (2026-12-04 구축)
+
+`⭐ 내 보관함`의 영상 카드에서 `📝 기획·대본` 팝업(🎬 롱폼 포맷 확장 / 🌟 스타·셀럽 대본 2탭)으로 만든 기획·대본을 **계정·영상에 묶어** 저장하는 표다. 팝업 문구·생성 로직은 원문 HTML 2종(`longform_template_guide-v2`, `star_celeb_longform_playbook-v2`)과 같다.
+
+```sql
+create table public.bookmark_plans (
+  id          uuid        primary key default gen_random_uuid(),
+  user_id     uuid        not null references auth.users(id) on delete cascade,
+  vid         text        not null,                             -- bookmarks.vid 와 같은 유튜브 영상 ID
+  plan_type   text        not null check (plan_type in ('longform','star')),
+  title       text                 default '',                  -- 카드 배지 요약(템플릿명 / 주인공+포맷)
+  inputs      jsonb       not null default '{}'::jsonb,         -- 팝업 입력값 원본(다시 열 때 복원)
+  output_text text        not null default '',                  -- 생성 결과 전문(복사·미리보기)
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now(),
+  unique (user_id, vid, plan_type)
+);
+```
+
+- DDL 원본: `scripts/sql/create_bookmark_plans.sql` (`if not exists` · 2026-12-04 SQL Editor 실행 완료). `updated_at` 자동 갱신 트리거 `bookmark_plans_touch` + 함수 `touch_bookmark_plans()` 포함.
+- 인덱스: `bookmark_plans_user_vid (user_id, vid)`.
+- **RLS(필수)**: `bookmark_plans_own` 하나 — `for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id)`. anon(비로그인)은 정책·권한 모두 없어 읽기·쓰기 불가, 쓰기는 `authenticated`에 select/insert/update/delete, `service_role` 전체.
+  - 2026-12-04 실측(임시 계정 2개): 본인 insert 201 → 본인 select 1건 / **다른 계정 select 0건·update 0행** / anon select 401(`42501`) / 같은 키 upsert 200(`created_at` 유지, `updated_at`만 갱신). 테스트 계정·행은 전부 삭제.
+- 화면 연동(`index.html` §📝 보관함 영상별 기획·대본 블록):
+  - 조회 `GET bookmark_plans?select=…&user_id=eq.{uid}` — 보관함을 열 때·로그인 직후 `syncPlans()`가 1회. RLS가 본인 행만 돌려준다.
+  - 저장 `POST bookmark_plans?on_conflict=user_id,vid,plan_type` + `Prefer: resolution=merge-duplicates` (한 영상·한 종류당 1건 덮어쓰기).
+  - 삭제 `DELETE bookmark_plans?vid=eq.{vid}&plan_type=eq.{type}&user_id=eq.{uid}`.
+  - **비로그인**은 `localStorage`의 보관함 엔트리(`simhwa_bookmarks_v1[].plans`)에 같은 모양(`{longform:{title,inputs,output,updatedAt}, star:{…}}`)으로 저장하고, 로그인/보관함 열기 때 `syncPlans()`가 양쪽을 합친다 — 같은 종류는 `updatedAt`이 **최신인 쪽**을 남기고, 로컬이 더 새로우면 표로 올린다.
+  - `bookmarks`(찜) 행이 지워져도 `bookmark_plans` 행은 **지우지 않는다**(같은 vid를 다시 찜하면 기획이 다시 붙는다). 지우는 것은 팝업의 `🗑 이 탭에 저장된 기획 삭제`뿐.
+  - 보관함 카드에는 `📝 기획·대본`(저장된 기획이 있으면 `(저장됨)`) 버튼과 `🎬 템플릿명 · MM/DD HH:MM` / `🌟 주인공 · 포맷 · MM/DD HH:MM` 배지가 붙고, 배지를 누르면 그 탭으로 팝업이 다시 열린다(수정·복사·삭제).
+- 결과 문구는 원문과 동일: 롱폼은 `## 🎬 신규 롱폼 템플릿 설계서: …` 마크다운, 스타는 원문 v2의 5개 포맷(docu/behind/rival/reval/style) 4단계 타임라인. 선택 입력(오프닝 후킹 장면·핵심 메시지)은 입력한 경우에만 `■ 보조 설정`으로 결과 끝에 붙는다.
 
 ## 9. 배포·검증 런북
 
