@@ -1104,7 +1104,7 @@ grant all on public.strategies to service_role;
 ```
 
 - DDL 원본: `scripts/sql/create_strategies.sql` (`if not exists` — 다시 실행해도 안전).
-- 적재: **`python3 scripts/sync_strategies.py`** — 화면 데이터를 고친 **뒤에** 매번 돌린다.
+- 적재: **`python3 scripts/sync_strategies.py`** — 화면 데이터를 고친 **뒤에** 매번 돌린다. JS 리터럴 파싱에 `esprima`를 쓰므로 없으면 `pip install esprima`.
   - `--dry-run` 추출 결과 표만, `--check` DB와 비교만, `--prune` 화면에서 빠진 id를 DB에서도 삭제.
   - **멱등**: 내용이 같은 행은 건드리지 않고 바뀐 행만 `updated_at = now()`로 덮는다(재실행 시 `새로·변경 0행`).
   - 끝나면 `sync_status`에 `sync_strategies` 하트비트(`{rows, changed, categories}`)를 남긴다.
