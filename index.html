@@ -3063,11 +3063,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
   function toggleRow(tr, vid){
     var i = find(vid);
     if(i >= 0){
-      var removed = store.splice(i,1)[0];
-      if(!writeStore()){ store.splice(i,0,removed); return; }
-      toast('찜을 해제했습니다.');
-      if(auth) deleteRemote(vid);
-      syncHearts();
+      releaseBookmark(vid);
       return;
     }
     var base = (typeof cardMap !== 'undefined' && cardMap[vid]) ? cardMap[vid] : null;
@@ -3132,11 +3128,7 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
     if(!vid){ toast('영상 ID를 찾지 못했습니다.'); return; }
     var i = find(vid);
     if(i >= 0){
-      var removed = store.splice(i,1)[0];
-      if(!writeStore()){ store.splice(i,0,removed); return; }
-      toast('찜을 해제했습니다.');
-      if(auth) deleteRemote(vid);
-      syncHearts();
+      if(!releaseBookmark(vid)) return;
       var wrap = card.closest('.bmitem');
       if(wrap){
         wrap.classList.add('bmout');
@@ -3769,6 +3761,41 @@ fetch(SB_URL+'/rest/v1/daily_reports?select=report_date,label,total_count&order=
         doDeleteAllPlans(b.getAttribute('data-plan-del'));
       });
     });
+  }
+  /* --- 찜 해제 = 연결된 기획·대본도 함께 삭제 (2026-12-04 다워니님 확정) --- */
+  function deleteAllPlansRemoteForVid(vid, retried){
+    if(!auth || !auth.access_token) return Promise.resolve(true);
+    var uidf = auth.user_id ? ('&user_id=eq.' + encodeURIComponent(auth.user_id)) : '';
+    return apiFetch('bookmark_plans?vid=eq.' + encodeURIComponent(vid) + uidf, { method: 'DELETE' }).then(function(r){
+      if(r.ok || r.status === 204) return true;
+      if(r.status === 401 && !retried) return refreshAuth().then(function(ok){ return ok ? deleteAllPlansRemoteForVid(vid, true) : false; });
+      r.text().then(function(t){ console.warn('[simhwa plans] delete-by-vid failed', r.status, String(t).slice(0, 200)); });
+      return false;
+    }, function(){ return false; });
+  }
+  /* 보관함에서 영상 하나를 뺀다. 저장된 기획이 있으면 확인창 뒤 로컬+DB에서 함께 삭제한다.
+     해제했으면 true, 취소·저장 실패면 false(찜 유지). */
+  function releaseBookmark(vid){
+    var i = find(vid);
+    if(i < 0) return false;
+    var ps = plansOf(store[i]);
+    var kinds = PLAN_TYPES.filter(function(k){ return !!ps[k]; });
+    if(kinds.length){
+      var names = kinds.map(function(k){ return PLAN_LABEL[k]; }).join(' · ');
+      if(!window.confirm('찜을 해제하면 연결된 기획·대본 ' + kinds.length + '개(' + names + ')도 함께 삭제됩니다. 계속할까요?')) return false;
+    }
+    var removed = store.splice(i, 1)[0];
+    if(!writeStore()){ store.splice(i, 0, removed); return false; }
+    if(planVid === vid) closePlan();
+    toast(kinds.length ? ('찜을 해제하고 기획·대본 ' + kinds.length + '개도 함께 삭제했습니다.') : '찜을 해제했습니다.');
+    if(auth){
+      deleteRemote(vid);
+      if(kinds.length) deleteAllPlansRemoteForVid(vid).then(function(ok){
+        if(!ok) toast('찜은 해제됨 · 계정 서버의 기획 삭제는 실패했습니다. 잠시 후 다시 시도해 주세요.');
+      });
+    }
+    syncHearts();
+    return true;
   }
   function repaintPlanBar(vid){
     var i = find(vid); if(i < 0) return;

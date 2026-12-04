@@ -1177,7 +1177,8 @@ create table public.bookmark_plans (
   - 저장 `POST bookmark_plans?on_conflict=user_id,vid,plan_type` + `Prefer: resolution=merge-duplicates` (한 영상·한 종류당 1건 덮어쓰기).
   - 삭제 `DELETE bookmark_plans?vid=eq.{vid}&plan_type=eq.{type}&user_id=eq.{uid}`.
   - **비로그인**은 `localStorage`의 보관함 엔트리(`simhwa_bookmarks_v1[].plans`)에 같은 모양(`{longform:{title,inputs,output,updatedAt}, star:{…}}`)으로 저장하고, 로그인/보관함 열기 때 `syncPlans()`가 양쪽을 합친다 — 같은 종류는 `updatedAt`이 **최신인 쪽**을 남기고, 로컬이 더 새로우면 표로 올린다.
-  - `bookmarks`(찜) 행이 지워져도 `bookmark_plans` 행은 **지우지 않는다**(같은 vid를 다시 찜하면 기획이 다시 붙는다). 지우는 것은 팝업의 `🗑 이 탭에 저장된 기획 삭제`뿐.
+  - **찜 해제 = 연결된 기획·대본도 함께 삭제**(2026-12-04 다워니님 확정). 보관함 카드·표의 `❤️ 찜됨`(=`toggleCard`/`toggleRow` → `releaseBookmark(vid)`)을 누를 때 그 영상에 저장된 기획이 있으면 `찜을 해제하면 연결된 기획·대본 N개(롱폼 포맷 확장 · 스타·셀럽 대본)도 함께 삭제됩니다. 계속할까요?` 확인창을 띄우고, 확인 시 ① `bookmarks` 해제(로컬 `simhwa_bookmarks_v1` + `DELETE bookmarks?vid=eq.{vid}`) ② 로컬 엔트리의 `plans` 제거 ③ `DELETE bookmark_plans?vid=eq.{vid}&user_id=eq.{uid}`(그 영상의 모든 종류 행)를 함께 실행한다. 기획이 없는 영상은 확인창 없이 기존처럼 바로 찜만 해제한다. 취소하면 찜·기획 모두 그대로다. 팝업이 그 영상으로 열려 있으면 함께 닫고, 보관함 목록·하트·편수 배지를 즉시 갱신한다. DB 삭제가 실패하면 토스트로 `찜은 해제됨 · 계정 서버의 기획 삭제는 실패했습니다`를 알린다.
+  - 기획만 지우는 길은 따로 있다 — 팝업의 `🗑️ 삭제 (탭별)`과 카드의 `🗑️`(그 영상 기획 모두 삭제, 찜은 유지).
   - 보관함 카드에는 `📝 기획·대본`(저장된 기획이 있으면 `(저장됨)`) 버튼·`🎬 템플릿명 · MM/DD HH:MM` / `🌟 주인공 · 포맷 · MM/DD HH:MM` 배지·`🗑️`(그 영상의 기획 모두 삭제)가 붙고, 배지를 누르면 그 탭으로 팝업이 다시 열린다.
   - 팝업 버튼은 상태에 따라 바뀐다 — 저장본이 없으면 `💾 저장`, 있으면 `💾 수정 저장` + `🗑️ 삭제 (롱폼 포맷 확장 / 스타·셀럽 대본)`. 삭제는 확인창 뒤 DB 행(`DELETE`)과 화면 배지·입력칸을 함께 되돌린다(비로그인은 localStorage만).
 - 결과 문구는 원문과 동일: 롱폼은 `## 🎬 신규 롱폼 템플릿 설계서: …` 마크다운, 스타는 원문 v2의 5개 포맷(docu/behind/rival/reval/style) 4단계 타임라인. 선택 입력(오프닝 후킹 장면·핵심 메시지)은 입력한 경우에만 `■ 보조 설정`으로 결과 끝에 붙는다.
