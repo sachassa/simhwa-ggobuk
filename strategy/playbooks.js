@@ -747,7 +747,7 @@
         + '<h3>' + e(d.h) + '</h3>'
         + '<p style="color:#8ff0bd;font-weight:800;font-size:11.5px">' + e(d.v2h) + '</p>'
         + (items ? '<ul class="pb-alist">' + items + '</ul>' : '')
-        + '<ul class="pb-alist"><li><b>v2</b> · ' + e(d.v2) + '</li></ul>'
+        + '<p class="pb-v2note"><b>v2 심화</b> · ' + e(d.v2) + '</p>'
         + '<p class="pb-note">' + e(d.note) + '</p>'
         + '</div>';
     }).join('');
