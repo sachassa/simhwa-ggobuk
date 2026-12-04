@@ -38,6 +38,7 @@ jobs:
           else
             git commit -m "Auto-crawl: update 72h tracking & candidate pool [skip ci]"
             # 세션이 그사이 올린 커밋과 부딪히지 않게 먼저 당겨 온다(2026-12-04)
-            git pull --rebase origin main
+            # 데이터 두 파일은 회차마다 통째로 다시 쓴다. 겹치면 이번 회차 것을 남긴다(rebase 때 -X theirs = 다시 얹는 이번 커밋)
+            git pull --rebase -X theirs origin main
             git push
           fi
