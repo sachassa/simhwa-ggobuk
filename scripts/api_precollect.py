@@ -77,11 +77,13 @@ UNICORN_MAX_VIDEOS = 5
 UNICORN_MAX_SUBS = 1_000
 
 # 1차 제외: 방송사·언론사·공공기관·공식 미디어 (개인 크리에이터가 아니면 제외)
+# 2026-12-04: 채널명에만 건다(제목에 걸면 'documentary'·'다큐' 시드로 찾은 개인 영상까지 버렸다 — 후보 5,000편 중 205편).
+#   영문 약자는 앞뒤가 영문자가 아닐 때만(NOOBS·OBSESSED 같은 낱말에 걸리지 않게). 한글 붙은 'SBS뉴스'는 그대로 걸린다.
+_ABBR = r"SBS|KBS|MBC|JTBC|YTN|MBN|EBS|KTV|OBS|BBC|CNN|NHK"
 BROADCASTER_RE = re.compile(
-    r"(SBS|KBS|MBC|JTBC|YTN|MBN|TV조선|채널A|연합뉴스|뉴시스|뉴스1|서울신문|조선일보|중앙일보|"
-    r"한겨레|경향신문|한국경제|매일경제|머니투데이|이데일리|EBS|KTV|OBS|국회방송|KBS WORLD|"
-    r"BBC|CNN|NHK|CNA Insider|Al Jazeera|Reuters|Associated Press|ABC News|NBC News|CBS News|"
-    r"Bloomberg|Forbes|The New York Times|The Guardian|DW News|France 24|Sky News|"
+    r"((?<![A-Za-z])(" + _ABBR + r")(?![A-Za-z])|TV조선|채널A|연합뉴스|뉴시스|뉴스1|서울신문|조선일보|중앙일보|"
+    r"한겨레|경향신문|한국경제|매일경제|머니투데이|이데일리|국회방송|"
+    r"CNA Insider|Al Jazeera|Reuters|Associated Press|ABC News|NBC News|CBS News|DW News|Bloomberg|Forbes|The New York Times|The Guardian|France 24|Sky News|"
     r"뉴스|\bNews\b|다큐|\bDocumentary\b)",
     re.IGNORECASE,
 )
@@ -433,7 +435,7 @@ def main():
 
     candidates = []
     for vid, meta in discovered.items():
-        if BROADCASTER_RE.search(meta["channel_name"] or "") or BROADCASTER_RE.search(meta["title"] or ""):
+        if BROADCASTER_RE.search(meta["channel_name"] or ""):
             continue
         candidates.append(dict(vid=vid, **meta))
     for it in pool_candidates:
@@ -522,7 +524,7 @@ def main():
         cid = sn.get("channelId", "")
         ch = channels.get(cid)
         age = channel_age_days(ch) if ch else None
-        if BROADCASTER_RE.search(sn.get("channelTitle", "")) or BROADCASTER_RE.search(sn.get("title", "")):
+        if BROADCASTER_RE.search(sn.get("channelTitle", "")):
             skipped_broadcaster += 1
             continue
         if age is None or age > MAX_CHANNEL_AGE_DAYS:

@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# 한 번에 하나만 돈다(2026-12-04). 겹치면 뒤 회차가 기다린다
+concurrency:
+  group: crawl-24h
+  cancel-in-progress: false
+
 jobs:
   crawl:
     runs-on: ubuntu-latest
@@ -32,5 +37,7 @@ jobs:
             echo "No crawl changes to commit."
           else
             git commit -m "Auto-crawl: update 72h tracking & candidate pool [skip ci]"
+            # 세션이 그사이 올린 커밋과 부딪히지 않게 먼저 당겨 온다(2026-12-04)
+            git pull --rebase origin main
             git push
           fi

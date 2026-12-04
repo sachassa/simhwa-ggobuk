@@ -280,9 +280,28 @@ SEED_QUERIES = [
     ("지리·지도", "why borders look like this"),
 ]
 
-# sp=EgQIAxAB -> This week (이번 주), sp=EgQIBBAB -> This month (이번 달), sp=EgIYAQ -> Shorts
+# sp=EgQIAxAB -> This week (이번 주), sp=EgQIBBAB -> This month (이번 달)
+# sp=EgQIAxgB -> 이번 주 + 4분 미만(쇼츠 선반). 2026-12-04: 예전 EgIYAQ는 기간 조건이 없어
+#   몇 년 전 쇼츠가 후보의 9%를 차지하고 올린 때가 비어 있었다(시험: EgQIAxgB는 19편 전부 1주 안).
 SP_THIS_WEEK = "EgQIAxAB"
-SP_SHORTS = "EgIYAQ"
+SP_SHORTS = "EgQIAxgB"
+MAX_AGE_DAYS = 30  # 후보 풀에 남길 최대 경과일(HANDOVER 5.1 #1)
+
+
+def pub_age_days(text):
+    """'3일 전', '2 weeks ago' 같은 글에서 경과일. 모르면 None"""
+    m = re.search(r"(\d+)\s*(초|분|시간|일|주|개월|년|second|minute|hour|day|week|month|year)", text or "", re.I)
+    if not m:
+        return None
+    unit = m.group(2).lower()
+    mult = {"초": 0, "분": 0, "시간": 0, "일": 1, "주": 7, "개월": 30, "년": 365,
+            "second": 0, "minute": 0, "hour": 0, "day": 1, "week": 7, "month": 30, "year": 365}[unit]
+    return int(m.group(1)) * mult
+
+
+def is_live_replay(text):
+    t = (text or "").lower()
+    return "스트리밍" in t or "streamed" in t
 
 # 쇼츠 전용 시드(2026-12-04 추가) — 분야별 국내/해외 #shorts. 매 크롤 회차 함께 돌려
 # 쇼츠 후보를 계속 쌓는다(API 0유닛). 90초 이하 영상만 수집·수록 대상.
@@ -471,6 +490,16 @@ def run():
                     new_count += 1
                 it["crawled_at"] = now_iso
                 all_items[vid] = it
+
+    # 30일 넘은 후보·라이브 다시보기는 풀에서 뺀다(2026-12-04). 올린 때를 모르는 것은 남겨 API가 판정
+    dropped = 0
+    for vid in list(all_items):
+        pub = all_items[vid].get("published_text", "")
+        age = pub_age_days(pub)
+        if is_live_replay(pub) or (age is not None and age > MAX_AGE_DAYS):
+            del all_items[vid]
+            dropped += 1
+    print(f"Dropped {dropped} stale/live-replay candidates")
 
     # Keep top 5,000 most recent/highest-view candidates
     sorted_items = sorted(
