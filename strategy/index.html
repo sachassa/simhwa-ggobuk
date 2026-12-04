@@ -217,8 +217,25 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+
+/* ── 플레이북 원문 페이지 (pages/*.html 을 iframe 으로 그대로 띄운다) ── */
+body.pb-mode .filters{position:sticky}
+body.pb-mode .sprog{display:none}
+body.pb-mode .wrap{max-width:none;padding:0}
+body.pb-mode .sfoot{padding:16px 16px 0;margin-top:18px}
+body.pb-mode .hero,body.pb-mode #cards{display:none}
+.pbx{display:block;position:relative;z-index:1;margin:0;background:#0b0b0c}
+.pbx[hidden]{display:none}
+.pbx-bar{display:flex;align-items:center;gap:7px;padding:7px 14px;background:#0d1210;
+  border-bottom:1px solid var(--line);position:relative;z-index:2}
+.pbx-lbl{font-size:10.5px;font-weight:900;letter-spacing:.05em;color:#6fe0a4;margin-right:2px}
+.pbx-v{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;
+  border:1px solid var(--line2);background:var(--card);color:#cfe6da;font-size:11.5px;font-weight:800;
+  -webkit-tap-highlight-color:transparent;transition:.15s}
+.pbx-v[aria-current="true"]{background:rgba(62,224,139,.16);border-color:#3f8d63;color:#eafff3}
+.pbx-v:hover,.pbx-v:focus-visible{border-color:#3f8d63}
+.pbx-frame{display:block;width:100%;border:0;margin:0;background:#0b0b0c;min-height:70vh;color-scheme:dark}
 </style>
-<link rel="stylesheet" href="playbooks.css?v=20261204">
 </head>
 <body>
 
@@ -257,8 +274,20 @@ a{color:inherit;text-decoration:none}
 
   <main class="grid" id="cards"></main>
 
-  <section class="pb" id="pb-longform" hidden aria-label="롱폼 포맷 확장"></section>
-  <section class="pb" id="pb-star" hidden aria-label="스타·셀럽 플레이북"></section>
+  <section class="pbx" id="pb-longform" hidden aria-label="롱폼 포맷 확장">
+    <iframe class="pbx-frame" id="fr-longform" title="롱폼 포맷 확장 — LONG-FORM ARCHITECTURE 원문"
+      data-src="pages/longform.html"></iframe>
+  </section>
+
+  <section class="pbx" id="pb-star" hidden aria-label="스타·셀럽 플레이북">
+    <div class="pbx-bar">
+      <span class="pbx-lbl">원문판</span>
+      <a class="pbx-v" href="#star" data-pbv="v2" aria-current="true">v2 마스터</a>
+      <a class="pbx-v" href="#star-v1" data-pbv="v1">v1 원본</a>
+    </div>
+    <iframe class="pbx-frame" id="fr-star" title="스타·셀럽 롱폼 플레이북 원문"
+      data-src="pages/star.html"></iframe>
+  </section>
 
   <div class="sfoot">
     <b>심화꼬북</b> · 유튜브 소재 트렌드 통합 보고의 전략 노트<br>
@@ -976,7 +1005,7 @@ filtersEl.addEventListener('click', function(e){
     var show = (cat === 'all') || (c.getAttribute('data-cat') === cat);
     c.style.display = show ? '' : 'none';
   });
-  if(window.SGPlaybooks && window.SGPlaybooks.onTab) window.SGPlaybooks.onTab(cat);
+  if(window.SGPBX && window.SGPBX.onTab) window.SGPBX.onTab(cat);
 });
 
 /* 필터 바가 상단 바에 정확히 붙도록 높이 동기화 */
@@ -1081,6 +1110,176 @@ window.addEventListener('storage', function(e){
 });
 })();
 </script>
-<script src="playbooks.js?v=20261204c"></script>
+<script>
+/* ────────── 플레이북 원문 페이지 (strategy/pages/*.html) ──────────
+   원문 파일은 손대지 않고 그대로 pages/ 에 두고, 이 화면이 iframe 으로 띄운다.
+   · 높이 = 원문 문서 전체 높이 (같은 출처라 직접 잰다 → 이중 스크롤 없음)
+   · 원문 안의 #앵커 링크는 부모 화면 스크롤로 옮겨 준다 (iframe 높이가 내용과 같아
+     안쪽에서 스크롤할 수 없기 때문) */
+(function(){
+  'use strict';
+
+  var VIEWS = {
+    'playbook-longform': { box:'pb-longform', frame:'fr-longform', hash:'longform' },
+    'playbook-star':     { box:'pb-star',     frame:'fr-star',     hash:'star' }
+  };
+  var STAR_SRC = { v2:'pages/star.html', v1:'pages/star-v1.html' };
+
+  function el(id){ return document.getElementById(id); }
+
+  function hashSet(h){
+    try { history.replaceState(null, '', h); } catch(err){}
+  }
+
+  function stickyOffset(){
+    var a = document.querySelector('.shead'), b = document.querySelector('.filters');
+    return (a ? a.offsetHeight : 0) + (b ? b.offsetHeight : 0) + 6;
+  }
+
+  /* 원문 문서 전체 높이로 iframe 높이 맞추기
+     body 의 실제 높이를 재므로 iframe 을 줄였다 늘리지 않아도 되고(깜빡임 없음),
+     원문 안에서 탭·아코디언·입력이 일어나 높이가 변해도 그대로 따라간다. */
+  function fit(fr){
+    if(!fr) return;
+    var d = null;
+    try { d = fr.contentDocument; } catch(err){ d = null; }
+    if(!d || !d.documentElement) return;
+    var h = 0;
+    if(d.body){
+      var r = d.body.getBoundingClientRect();
+      h = r.height || r.bottom || 0;
+    }
+    if(!h) h = d.documentElement.scrollHeight || 0;
+    if(h < 120) return;                            /* 아직 그리는 중 */
+    h = Math.ceil(h) + 1;
+    if(fr.getAttribute('data-h') === String(h)) return;
+    fr.setAttribute('data-h', String(h));
+    fr.style.height = h + 'px';
+  }
+
+  /* 보이는 원문 프레임 높이를 주기적으로 맞춘다 (원문 내부 변화 감지) */
+  function fitVisible(){
+    Object.keys(VIEWS).forEach(function(k){
+      var b = el(VIEWS[k].box);
+      if(b && !b.hidden) fit(el(VIEWS[k].frame));
+    });
+  }
+  setInterval(fitVisible, 700);
+
+  function bindInner(fr){
+    var d = null;
+    try { d = fr.contentDocument; } catch(err){ d = null; }
+    if(!d) return;
+
+    /* 원문 안 #앵커 → 부모 창 스크롤 */
+    if(!d.__anchorBound){
+      d.__anchorBound = true;
+      d.addEventListener('click', function(ev){
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+        if(!a) return;
+        var id = (a.getAttribute('href') || '').slice(1);
+        if(!id) return;
+        var t = d.getElementById(id) || (d.getElementsByName(id)[0]);
+        if(!t) return;
+        ev.preventDefault();
+        var top = t.getBoundingClientRect().top + fr.getBoundingClientRect().top + window.pageYOffset - stickyOffset();
+        try { window.scrollTo({ top: top, behavior: 'smooth' }); } catch(err2){ window.scrollTo(0, top); }
+      }, true);
+    }
+
+    if(window.ResizeObserver && !fr.__ro){
+      try {
+        fr.__ro = new ResizeObserver(function(){ fit(fr); });
+        fr.__ro.observe(d.documentElement);
+        if(d.body) fr.__ro.observe(d.body);
+      } catch(err3){}
+    }
+  }
+
+  function watch(fr){
+    if(!fr || fr.__watched) return;
+    fr.__watched = true;
+    fr.addEventListener('load', function(){
+      fr.removeAttribute('data-h');
+      fit(fr);
+      bindInner(fr);
+      var n = 0;
+      (function tick(){ n++; fit(fr); if(n < 20) setTimeout(tick, 200); })();
+    });
+  }
+
+  function openFrame(id){
+    var fr = el(id);
+    if(!fr) return fr;
+    if(!fr.getAttribute('src')) fr.setAttribute('src', fr.getAttribute('data-src'));
+    watch(fr);
+    fit(fr);
+    return fr;
+  }
+
+  function onTab(cat){
+    var isPb = Object.prototype.hasOwnProperty.call(VIEWS, cat);
+    var hero = el('hero'), cards = el('cards');
+    if(hero) hero.style.display = isPb ? 'none' : '';
+    if(cards) cards.style.display = isPb ? 'none' : '';
+    document.body.classList.toggle('pb-mode', isPb);
+
+    Object.keys(VIEWS).forEach(function(k){
+      var b = el(VIEWS[k].box);
+      if(b) b.hidden = (k !== cat);
+    });
+
+    if(isPb){
+      var v = VIEWS[cat];
+      openFrame(v.frame);
+      hashSet('#' + v.hash);
+      requestAnimationFrame(function(){ fit(el(v.frame)); });
+      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch(err){ window.scrollTo(0, 0); }
+    } else if(/^#(longform|star|star-v1)$/.test(location.hash)){
+      hashSet(location.pathname + location.search);
+    }
+  }
+
+  /* 스타 플레이북 v2 마스터 ↔ v1 원본 */
+  function setStarVersion(v){
+    var fr = el('fr-star');
+    if(!fr) return;
+    var src = STAR_SRC[v] || STAR_SRC.v2;
+    fr.__ro = null; fr.__watched = false;
+    fr.removeAttribute('data-h');
+    fr.setAttribute('data-src', src);
+    fr.style.height = '70vh';
+    fr.setAttribute('src', src);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pbv]'), function(a){
+      a.setAttribute('aria-current', a.getAttribute('data-pbv') === v ? 'true' : 'false');
+    });
+    hashSet(v === 'v1' ? '#star-v1' : '#star');
+  }
+
+  document.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('[data-pbv]') : null;
+    if(!a) return;
+    ev.preventDefault();
+    setStarVersion(a.getAttribute('data-pbv'));
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch(err){ window.scrollTo(0, 0); }
+  });
+
+  window.addEventListener('resize', fitVisible);
+
+  window.SGPBX = { onTab: onTab, fit: fit };
+
+  /* 딥링크: strategy/#longform · #star · #star-v1 */
+  function boot(){
+    var map = { '#longform':'playbook-longform', '#star':'playbook-star', '#star-v1':'playbook-star' };
+    var cat = map[location.hash];
+    if(!cat) return;
+    var chip = document.querySelector('.f[data-cat="' + cat + '"]');
+    if(chip) chip.click();
+    if(location.hash === '#star-v1') setStarVersion('v1');
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
 </body>
 </html>

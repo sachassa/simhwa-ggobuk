@@ -146,7 +146,7 @@ simhwa-ggobuk/
 │   ├─ api_precollect.py       2시간마다 search.list 발굴 + videos/channels 실측 → Supabase
 │   ├─ track_72h.py            72시간 추적 + VPH 꺾임 자동 제외
 │   ├─ save_daily_rankings.py  회차 JSON → Supabase daily_rankings (날짜별·탭별 순위 + 전일 순위 변동)
-│   ├─ sync_strategies.py      strategy/index.html·playbooks.js → Supabase strategies (전략·플레이북 멱등 upsert)
+│   ├─ sync_strategies.py      strategy/index.html → Supabase strategies (전략 카드 멱등 upsert)
 │   ├─ db_heartbeat.py         스크립트 완료 시각을 Supabase sync_status 에 기록(화면 상단 `🔄 DB 갱신`)
 │   ├─ sql/create_sync_status.sql      sync_status 생성 DDL(1회 실행용)
 │   ├─ sql/create_daily_rankings.sql   daily_rankings 생성 DDL(1회 실행용)
@@ -154,8 +154,11 @@ simhwa-ggobuk/
 │   └─ sql/create_strategies.sql       strategies 생성 DDL(1회 실행용)
 ├─ strategy/                   `🧭 전략` 화면 (별도 페이지)
 │   ├─ index.html              전략 카드(방구석 17 · 해외 6)·체크리스트·탭·진행률, 뒤에서 Supabase strategies 반영
-│   ├─ playbooks.js            롱폼 포맷 확장·스타·셀럽 플레이북 데이터/렌더 (LF·STAR·STAR_TPL·STAR_FMT_OPTS)
-│   └─ playbooks.css           플레이북 탭 전용 스타일
+│   │                          플레이북 두 탭은 pages/*.html 을 iframe 으로 그대로 띄운다(높이 자동 동기화)
+│   └─ pages/                  다워니님이 준 플레이북 **원문 HTML 무수정 사본**
+│       ├─ longform.html       🎬 롱폼 포맷 확장 (LONG-FORM ARCHITECTURE, v2 원문 그대로)
+│       ├─ star.html           🌟 스타·셀럽 플레이북 (STARLIGHT EDITION, v2 원문 그대로)
+│       └─ star-v1.html        🌟 v1 원문(STAR ARCHIVE STUDIO) — 화면 상단 `v1 원본` 링크로 전환
 └─ .github/workflows/crawl-24h.yml
 ```
 
@@ -179,6 +182,14 @@ Supabase 접속 정보는 **`index.html` 안에 publishable 키로 인라인**�
 - 이미지(png/jpg/gif/svg/ico/webp) → cache-first. mp4는 브라우저 기본.
 - 캐시 이름: `simhwa-ggobuk-shell-v1`.
 - 햄버거 메뉴의 `🔄 새 버전 받기`는 `registration.update()` 후 `?v=timestamp`로 리로드.
+
+### 2.6 `🧭 전략` 화면의 플레이북 두 탭 — 원문 HTML 그대로 (2026-12-04 변경)
+
+- `strategy/index.html`의 `🎬 롱폼 포맷 확장`(`#longform`)·`🌟 스타·셀럽 플레이북`(`#star`) 탭은 **원문 HTML을 재디자인하지 않는다.** `strategy/pages/longform.html`·`star.html`(스타 v2)·`star-v1.html`(스타 v1)을 `<iframe>`으로 띄운다. 세 파일은 다워니님이 준 첨부와 **바이트 단위로 동일**한 사본(`sha256` 일치)이라 원문의 CSS·색·레이아웃·스크립트가 그대로 동작한다.
+- iframe 높이 = 원문 `body`의 실제 높이(같은 출처라 부모가 직접 잰다). 700ms 주기 + `load` + `resize` + `ResizeObserver`로 다시 맞춰 이중 스크롤·잘림이 없다.
+- 원문 안의 `#앵커`(롱폼 상단 내비, 스타 `#top`)는 부모 창 스크립트가 가로채 부모 화면을 스크롤한다(높이가 내용과 같아 iframe 안에서는 스크롤할 수 없기 때문).
+- 스타 탭 위 얇은 `원문판` 줄에 `v2 마스터`·`v1 원본` 전환 링크 — v1은 따로 파일로 두어 **원문을 고치지 않고** 볼 수 있게 했다. 해시는 `#star`·`#star-v1`.
+- 변환판이던 `strategy/playbooks.js`·`playbooks.css`와 `?v=` 캐시 쿼리는 삭제(깃 이력에 남아 있음). `.filters` 탭 바는 플레이북 화면에서도 sticky로 남아 어디서든 `전체`로 돌아올 수 있다.
 
 ---
 
@@ -1085,7 +1096,9 @@ grant all on public.daily_rankings to service_role;   -- 없으면 REST가 403(4
 
 ### 8.9 `strategies` — `🧭 전략` 화면 데이터 (2026-12-04 구축)
 
-`🧭 전략` 화면의 전략 카드와 플레이북을 **카테고리별로 구분해** 담는 표다. 원본은 저장소의 `strategy/index.html`(`var STRATS`)·`strategy/playbooks.js`(`var LF`·`STAR`·`STAR_TPL`·`STAR_FMT_OPTS`)이고, 스크립트가 그 리터럴을 그대로 읽어 올리므로 **화면과 DB가 같은 한 벌의 데이터**를 쓴다.
+`🧭 전략` 화면의 전략 카드를 **카테고리별로 구분해** 담는 표다. 원본은 저장소의 `strategy/index.html`(`var STRATS`)이고, 스크립트가 그 리터럴을 그대로 읽어 올리므로 **화면과 DB가 같은 한 벌의 데이터**를 쓴다.
+
+> 2026-12-04 변경: 플레이북 두 탭(`playbook_longform`·`playbook_star`)은 원문 HTML(`strategy/pages/*.html`)을 iframe으로 띄우는 방식으로 바뀌어(§2.6) **DB 행을 더 만들지 않는다.** DB 에 이미 있는 `pb_longform`·`pb_star` 두 행은 화면이 쓰지 않으므로 `sync_strategies.py`가 `LEGACY_PLAYBOOK_IDS`로 보고에서만 빼고 **삭제하지 않는다(보관용)**. 따라서 지금 싱크 결과는 `카드 23행 / DB 25행 · 새로·변경 0행 · DB에만 있음 0행`이 정상이다.
 
 ```sql
 create table if not exists public.strategies (
@@ -1120,11 +1133,11 @@ grant all on public.strategies to service_role;
 
 - `payload` 구조
   - 카드: `{catCls, badges[{t,cls}], kv[[라벨, HTML값]…], ck[체크문구…], linkLabel, origin}`
-  - 플레이북: `{playbook, var, sections(원본 데이터 전체), extras{STAR_TPL, STAR_FMT_OPTS}, origin}` — `STAR_TPL`의 `${star}`·`${kw}`는 생성기 자리표시자 그대로 보존한다.
+  - 플레이북(보관용, 화면 미사용): `{playbook, var, sections(원본 데이터 전체), extras{STAR_TPL, STAR_FMT_OPTS}, origin}` — `STAR_TPL`의 `${star}`·`${kw}`는 생성기 자리표시자 그대로 보존한다.
 - 권한: **공개 읽기**(anon·authenticated SELECT), 쓰기는 `service_role`. 2026-12-04 실측 — publishable 키 GET 200, POST 401(`42501`), secret 키 upsert 정상.
 - 화면 연동(`strategy/index.html`): 내장 `STRATS`로 **즉시 렌더** → 뒤에서 `strategies`를 publishable 키로 조회 → 행이 내장보다 적으면(DB가 뒤처짐) 내장 유지, 내용이 다르면 DB 최신본으로 다시 렌더. 푸터 `.dbsync`에 `🗄️ Supabase DB · 전략 23개 · 플레이북 2개 · MM.DD HH:MM KST 갱신`을 표시하고, 조회 실패 시 줄을 숨긴다.
 - `h1`의 `전략 N가지`는 `STRATS.length + 플레이북 탭 수`(현재 23+2=25), 히어로의 `N개 카드 · M개 체크 · 플레이북 K`도 데이터에서 매번 다시 센다(하드코딩 없음).
-- 새 전략을 추가하는 순서: ① `strategy/index.html`(또는 `playbooks.js`)에 카드/플레이북 추가 → ② `python3 scripts/sync_strategies.py` → ③ 커밋·푸시 → ④ 라이브에서 푸터 DB 줄이 새 숫자로 바뀌는지 확인.
+- 새 전략을 추가하는 순서: ① `strategy/index.html`에 카드 추가 → ② `python3 scripts/sync_strategies.py` → ③ 커밋·푸시 → ④ 라이브에서 푸터 DB 줄이 새 숫자로 바뀌는지 확인.
 
 ## 9. 배포·검증 런북
 
@@ -1338,6 +1351,7 @@ PY
 | 12-04 | **`🧭 전략` 메뉴 + `strategy/` 화면 신설** — 실전 판독 기준·발굴 루틴·크리에이터 사례(백 투 더 AI·도감) 7카드 · 영상별 체크리스트 31개(localStorage 저장·카드별 초기화·진행률) | "전략메뉴에 추가해죠 … 체크리스트도 같이 넣어줘 각 영상별로" |
 | 12-04 | **`🧭 전략` 화면 재구성 — 방구석 크리에이터 17 · 🌍 해외 크리에이터 6 · 🎬 롱폼 포맷 확장 · 🌟 스타·셀럽 플레이북(탭)**. `실전 판독 기준`(b1·b2)은 화면에서 제외 | 다워니님 지시 — 실전 판독 기준은 빼라는 지시 |
 | 12-04 | **Supabase `strategies` 테이블 + `scripts/sync_strategies.py`** — 전략·플레이북을 카테고리별로 구분 저장(공개 읽기). 적재 대상은 `bang` 17 · `global` 6 · `playbook_longform` 1 · `playbook_star` 1 = 25행, `rule` 은 넣지 않는다 | "전략 데이터 DB 구분 저장 및 연동" |
+| 12-04 | **플레이북 두 탭을 원문 HTML 그대로 되돌림** — `strategy/pages/{longform,star,star-v1}.html`(첨부 원본과 sha256 동일) + iframe 높이 자동 동기화, 스타 v1/v2 전환 링크. 변환판 `playbooks.js`·`playbooks.css` 삭제 | "그냥 이건 원문 html 스타일대로 넣어줘 기능도 똑같이 유지되게" |
 
 ---
 

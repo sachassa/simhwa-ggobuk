@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LONG-FORM ARCHITECTURE — 크리에이터를 위한 롱폼 포맷 확장 플레이북</title>
+<style>
+  :root {
+    --bg: #0b0b0c;
+    --surface: #141416;
+    --surface-hover: #1b1b1f;
+    --border: #26262b;
+    --border-light: #383842;
+    --text-primary: #f4f4f6;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --accent: #d4ff00; /* 에디토리얼 네온 라임 포인트 */
+    --accent-dim: rgba(212, 255, 0, 0.12);
+    --font-display: 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+  }
+
+  /* 상단 내비게이션 바 */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11, 11, 12, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .brand {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  nav {
+    display: flex;
+    gap: 28px;
+  }
+
+  nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  /* 메인 컨테이너 */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* 히어로 섹션 (강렬한 타이포그래피) */
+  .hero {
+    padding: 100px 0 90px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-kicker {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: inline-block;
+    border: 1px solid rgba(212, 255, 0, 0.3);
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 6.2vw, 76px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    margin-bottom: 28px;
+    color: #ffffff;
+  }
+
+  .hero-title span {
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-desc {
+    max-width: 680px;
+    font-size: 18px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 44px;
+  }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding-top: 36px;
+    border-top: 1px solid var(--border);
+  }
+
+  .meta-item span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+
+  .meta-item strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  /* 섹션 공통 */
+  section {
+    padding: 96px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 52px;
+    gap: 24px;
+  }
+
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 3.8vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    max-width: 440px;
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  /* 01. 4단계 해체 프레임워크 (Bento Grid) */
+  .step-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 36px;
+    transition: border-color 0.25s, transform 0.25s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .step-card:hover {
+    border-color: var(--border-light);
+    background: var(--surface-hover);
+  }
+
+  .step-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .step-badge {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 3px 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .step-time {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .step-card h3 {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+  }
+
+  .step-card p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+
+  .action-list {
+    list-style: none;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  .action-list li {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .action-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+
+  .action-list li span {
+    color: var(--text-secondary);
+  }
+
+  /* 02. 실전 롱폼 아키타입 5종 (탭 + 상세 카드) */
+  .archetype-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .tab-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 12px 20px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn:hover {
+    border-color: var(--text-muted);
+    color: var(--text-primary);
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .archetype-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 44px;
+  }
+
+  .archetype-panel.active {
+    display: block;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 28px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .panel-title h3 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .panel-title p {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  .panel-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 5px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border-light);
+    color: var(--text-secondary);
+  }
+
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .time-block {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+
+  .time-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .time-block h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .time-block p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .panel-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    background: rgba(212, 255, 0, 0.04);
+    border: 1px solid rgba(212, 255, 0, 0.2);
+    padding: 24px;
+  }
+
+  .footer-box strong {
+    display: block;
+    font-size: 13px;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-box p {
+    font-size: 14px;
+    color: var(--text-primary);
+  }
+
+  /* 03. 리스크 제로 변주 매트릭스 */
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .matrix-table th,
+  .matrix-table td {
+    padding: 20px 24px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 14.5px;
+  }
+
+  .matrix-table th {
+    background: #101012;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .matrix-table tr:hover td {
+    background: var(--surface-hover);
+  }
+
+  .level-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border: 1px solid var(--border-light);
+    color: var(--accent);
+  }
+
+  /* 04. 인터랙티브 템플릿 빌더 (직접 기획서 작성) */
+  .builder-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 40px;
+  }
+
+  .builder-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field-group.full {
+    grid-column: 1 / -1;
+  }
+
+  .field-group label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .field-group input,
+  .field-group textarea {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 14px 16px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .field-group input:focus,
+  .field-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .field-group textarea {
+    min-height: 90px;
+    resize: vertical;
+  }
+
+  .builder-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border: none;
+    padding: 14px 28px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover {
+    opacity: 0.9;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-light);
+    padding: 14px 24px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+  }
+
+  .copy-status {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+  }
+
+  footer {
+    padding: 48px 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 900px) {
+    .step-grid, .timeline-grid, .panel-footer, .builder-grid, .hero-meta {
+      grid-template-columns: 1fr;
+    }
+    header {
+      padding: 16px 20px;
+    }
+    nav {
+      display: none;
+    }
+    .container {
+      padding: 0 20px;
+    }
+    .archetype-panel, .builder-box {
+      padding: 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-dot"></span>
+    FORMAT LAB // LONG-FORM PLAYBOOK
+  </div>
+  <nav>
+    <a href="#deconstruct">01. 역설계 프로세스</a>
+    <a href="#archetypes">02. 롱폼 포맷 5종</a>
+    <a href="#mutation">03. 변주 매트릭스</a>
+    <a href="#builder">04. 템플릿 빌더</a>
+  </nav>
+</header>
+
+<div class="container">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-kicker">CREATOR SYSTEM // 03 → 08 FORMAT EXPANSION</div>
+    <h1 class="hero-title">
+      템플릿 3개의 한계를 깨는
+      <span>롱폼 포맷 확장 설계도</span>
+    </h1>
+    <p class="hero-desc">
+      새로운 스타일은 감각으로 짜는 것이 아니라, 검증된 타 장르 영상의 시간대별 밀도와 텐션 곡선을 해체해 내 채널의 기존 골격에 이식하는 엔지니어링 과정입니다.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span>CORE PRINCIPLE</span>
+        <strong>전면 개편 금지, 단일 변수만 교체</strong>
+      </div>
+      <div class="meta-item">
+        <span>TARGET RETENTION</span>
+        <strong>초반 30초 이탈 방어 + 중반 리텐션 훅</strong>
+      </div>
+      <div class="meta-item">
+        <span>EXECUTION UNIT</span>
+        <strong>레퍼런스 3편 해체 → 1개 포맷 프로토타입</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01. 역설계 프로세스 -->
+  <section id="deconstruct">
+    <div class="section-header">
+      <div>
+        <span class="section-num">01 // REVERSE ENGINEERING</span>
+        <h2 class="section-title">타 장르 레퍼런스 잡도리 4단계</h2>
+      </div>
+      <p class="section-sub">
+        무작정 따라 만들면 내 채널 톤과 충돌합니다. 아래 4단계 기준으로 레퍼런스의 '뼈대'만 발라내세요.
+      </p>
+    </div>
+
+    <div class="step-grid">
+      <div class="step-card">
+        <div>
+          <div class="step-top">
+            <span class="step-badge">PHASE 01</span>
+            <span class="step-time">CROSS-GENRE SOURCING</span>
+          </div>
+          <h3>이종(異種) 분야 아웃라이어 수집</h3>
+          <p>내 카테고리와 겹치지 않으면서, 채널 평균 조회수 대비 3배 이상 터진 영상(Outlier) 3편을 고릅니다.</p>
+        </div>
+        <ul class="action-list">
+          <li><strong>정보형 채널이라면:</strong> <span>범죄 다큐, 과학 미스터리, 스포츠 하이라이트 분석 채널 참고</span></li>
+          <li><strong>브이로그/일상이라면:</strong> <span>1인 제작 르포, 미니멀리즘 실험, 건축/공간 투어 채널 참고</span></li>
+          <li><strong>선별 기준:</strong> <span>구독자 수보다 최근 6개월 내 조회수 급등 그래프 확인</span></li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <div>
+          <div class="step-top">
+            <span class="step-badge">PHASE 02</span>
+            <span class="step-time">BEAT SHEET MAPPING</span>
+          </div>
+          <h3>무음(Mute) 상태로 컷 전환과 시각 리듬 해체</h3>
+          <p>소리를 끄고 영상을 재생하며 화면이 바뀌는 주기(Pacing)와 시각 자료의 비율을 초 단위로 기록합니다.</p>
+        </div>
+        <ul class="action-list">
+          <li><strong>00:00 ~ 00:30 (후킹):</strong> <span>질문 던지기 / 결말 선공개 / 위기 상황 직격 중 무엇인지 체크</span></li>
+          <li><strong>컷 호흡 측정:</strong> <span>화자 단독 샷(A-Roll)과 자료 화면(B-Roll)이 몇 초마다 교차하는지 기록</span></li>
+          <li><strong>리텐션 리셋 지점:</strong> <span>영상이 지루해질 타이밍(보통 3분, 6분대)에 어떤 장치를 쓰는지 메모</span></li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <div>
+          <div class="step-top">
+            <span class="step-badge">PHASE 03</span>
+            <span class="step-time">STRUCTURAL TRANSPLANT</span>
+          </div>
+          <h3>내 핵심 주제에 타 장르 뼈대 이식</h3>
+          <p>기존에 내가 다루던 소재는 그대로 두고, 서술 순서(시퀀스)만 레퍼런스의 방식으로 재배치합니다.</p>
+        </div>
+        <ul class="action-list">
+          <li><strong>기존 방식:</strong> <span>"오늘은 A를 잘하는 3가지 방법을 알려드리겠습니다" (나열식)</span></li>
+          <li><strong>이식 후 방식:</strong> <span>"A를 잘못해서 망한 실제 사례에서 발견한 단 하나의 규칙" (추적식)</span></li>
+          <li><strong>핵심 체크:</strong> <span>대본의 첫 문장에서 '정보'가 아니라 '궁금증(Open Loop)'을 열었는가</span></li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <div>
+          <div class="step-top">
+            <span class="step-badge">PHASE 04</span>
+            <span class="step-time">CONTROLLED A/B TEST</span>
+          </div>
+          <h3>기존 템플릿 기반 '단일 변수' 실험</h3>
+          <p>템플릿 3개를 버리지 마세요. 가장 성적이 안정적인 1번 템플릿에서 딱 한 구간만 새 포맷으로 교체합니다.</p>
+        </div>
+        <ul class="action-list">
+          <li><strong>1회차 실험:</strong> <span>본론과 편집은 그대로 두고 <strong>초반 45초 오프닝 구조</strong>만 변경</span></li>
+          <li><strong>2회차 실험:</strong> <span>오프닝이 검증되면 <strong>중반부 전개 방식(비교/실험/스토리)</strong> 확장</span></li>
+          <li><strong>데이터 판독:</strong> <span>유튜브 스튜디오 '시청 지속 시간' 그래프의 초반 30초 잔존율 비교</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. 실전 롱폼 아키타입 5종 -->
+  <section id="archetypes">
+    <div class="section-header">
+      <div>
+        <span class="section-num">02 // 5 NEW ARCHETYPES</span>
+        <h2 class="section-title">바로 꺼내 쓰는 확장 롱폼 포맷 5선</h2>
+      </div>
+      <p class="section-sub">
+        기존 3개 템플릿 외에 채널 스펙트럼을 넓혀줄 검증된 5가지 구조입니다. 탭을 눌러 타임라인 설계를 확인하세요.
+      </p>
+    </div>
+
+    <div class="archetype-tabs">
+      <button class="tab-btn active" onclick="openTab(event, 'type1')">01. 미스터리 추적형 (Deep-Dive)</button>
+      <button class="tab-btn" onclick="openTab(event, 'type2')">02. 극한 실험/검증형 (Challenge)</button>
+      <button class="tab-btn" onclick="openTab(event, 'type3')">03. 실패 해부/역설형 (Post-Mortem)</button>
+      <button class="tab-btn" onclick="openTab(event, 'type4')">04. vs 대결/비교 검증형 (Showdown)</button>
+      <button class="tab-btn" onclick="openTab(event, 'type5')">05. 1인칭 밀착 르포형 (Immersion)</button>
+    </div>
+
+    <!-- TYPE 1 -->
+    <div id="type1" class="archetype-panel active">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h3>01. 미스터리 추적형 (Investigative Deep-Dive)</h3>
+          <p>정답을 먼저 알려주지 않고, 단서를 하나씩 공개하며 시청자가 끝까지 추리하게 만드는 몰입형 구조</p>
+        </div>
+        <div class="panel-tags">
+          <span class="tag">평균 시청시간 극대화</span>
+          <span class="tag">자료화면 비중 60%+</span>
+          <span class="tag">권장 길이: 12~18분</span>
+        </div>
+      </div>
+      <div class="timeline-grid">
+        <div class="time-block">
+          <span class="time-label">00:00 — 00:45 // HOOK</span>
+          <h4>이상 현상 & 모순 제시</h4>
+          <p>상식적으로 이해되지 않는 결과나 기이한 현상을 먼저 던지고 "왜 이런 일이 벌어졌을까?"로 질문 고정</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">00:45 — 04:00 // CLUE 1</span>
+          <h4>표면적 원인과 1차 가설</h4>
+          <p>대중이 흔히 믿는 첫 번째 이유를 설명한 뒤, 결정적 반증 데이터를 꺼내 가설을 뒤집음</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">04:00 — 09:00 // CLUE 2</span>
+          <h4>결정적 전환점 & 숨겨진 맥락</h4>
+          <p>사건의 판도를 바꾼 핵심 변수, 인터뷰, 문헌, 혹은 비하인드 스토리를 타임라인 순으로 추적</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">09:00 — END // PAYOFF</span>
+          <h4>진실 공개 & 현재의 의미</h4>
+          <p>모든 퍼즐을 맞춘 최종 결론을 제시하고, 이 사건이 현재 시청자에게 주는 시사점으로 마무리</p>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <div class="footer-box">
+          <strong>BEST FOR (추천 채널)</strong>
+          <p>비즈니스, 역사, IT/테크, 심리, 트렌드 분석 등 '원인 규명'이 가능한 모든 정보성 채널</p>
+        </div>
+        <div class="footer-box">
+          <strong>EDITING KEY (편집 포인트)</strong>
+          <p>문서/기사 하이라이트 줌인, 지도/타임라인 그래픽, 챕터 전환 시 짧은 사운드 이펙트(Riser) 활용</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TYPE 2 -->
+    <div id="type2" class="archetype-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h3>02. 극한 실험/검증형 (Hypothesis & Test)</h3>
+          <p>가설을 세우고 직접 시간·비용·몸을 투입해 결과를 증명하는 과정 중심의 고자극 포맷</p>
+        </div>
+        <div class="panel-tags">
+          <span class="tag">클릭률(CTR) 강점</span>
+          <span class="tag">서사적 긴장감</span>
+          <span class="tag">권장 길이: 10~15분</span>
+        </div>
+      </div>
+      <div class="timeline-grid">
+        <div class="time-block">
+          <span class="time-label">00:00 — 00:40 // STAKES</span>
+          <h4>가설 선언 & 판돈 설정</h4>
+          <p>"진짜 ~하면 ~될까?" 명확한 규칙과 제한 조건(기간, 예산)을 선언하고 실패 시 페널티 명시</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">00:40 — 03:30 // SETUP</span>
+          <h4>기준점(Baseline) 측정</h4>
+          <p>실험 전 초기 상태를 수치로 명확히 기록하여 나중에 변화 폭을 직관적으로 비교할 수 있게 세팅</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">03:30 — 08:30 // FRICTION</span>
+          <h4>예상치 못한 변수와 위기</h4>
+          <p>순조롭던 실험 중 터지는 돌발 변수, 포기하고 싶은 순간, 중간 점검 수치를 가감 없이 노출</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">08:30 — END // RESULT</span>
+          <h4>최종 수치 공개 & 결론</h4>
+          <p>Before & After 데이터를 나란히 비교하고, 이 실험을 통해 얻은 현실적 효용과 한계 정리</p>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <div class="footer-box">
+          <strong>BEST FOR (추천 채널)</strong>
+          <p>자기계발, 재테크, 운동/건강, 요리, 생산성 툴, 라이프스타일 전반</p>
+        </div>
+        <div class="footer-box">
+          <strong>EDITING KEY (편집 포인트)</strong>
+          <p>화면 상단 고정 진행률 바(Day 1 → Day 30), 중간 수치 팝업 그래픽, 빠른 배속 몽타주</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TYPE 3 -->
+    <div id="type3" class="archetype-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h3>03. 실패 해부/역설형 (Failure Post-Mortem)</h3>
+          <p>"성공하는 법" 대신 "절대 망하는 법"을 해부하여 시청자의 손실 회피 심리를 자극하는 포맷</p>
+        </div>
+        <div class="panel-tags">
+          <span class="tag">저장/공유율 높음</span>
+          <span class="tag">제작 난이도 하</span>
+          <span class="tag">권장 길이: 8~12분</span>
+        </div>
+      </div>
+      <div class="timeline-grid">
+        <div class="time-block">
+          <span class="time-label">00:00 — 00:35 // WARNING</span>
+          <h4>치명적 손실 장면 선공개</h4>
+          <p>가장 뼈아픈 실패 결과나 잘못된 통념을 먼저 보여주고 "당신도 이 함정에 빠지고 있다"고 경고</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">00:35 — 03:30 // TRAP 1</span>
+          <h4>가장 흔한 착각 (초보자 함정)</h4>
+          <p>겉보기에 그럴듯해서 모두가 따라 하지만 실제로는 독이 되는 첫 번째 행동 패턴 분석</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">03:30 — 07:30 // TRAP 2</span>
+          <h4>결정적 붕괴 원인 (구조적 결함)</h4>
+          <p>실패가 확정되는 결정적 순간과 그 이면의 메커니즘을 구체적 사례/데이터로 해부</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">07:30 — END // PIVOT</span>
+          <h4>역설적 해법 & 체크리스트</h4>
+          <p>실패 요소를 정반대로 뒤집은 실행 기준 2~3가지를 제시하며 즉시 적용 가능하게 정리</p>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <div class="footer-box">
+          <strong>BEST FOR (추천 채널)</strong>
+          <p>기존 정보 전달형 템플릿에서 가장 적은 리소스로 즉시 전환 가능한 고효율 포맷</p>
+        </div>
+        <div class="footer-box">
+          <strong>EDITING KEY (편집 포인트)</strong>
+          <p>붉은색 경고 타이포그래피, 잘못된 예시 vs 올바른 예시 화면 분할(Split Screen) 비교</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TYPE 4 -->
+    <div id="type4" class="archetype-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h3>04. vs 대결/비교 검증형 (Tier & Showdown)</h3>
+          <p>두 가지 이상의 선택지, 가격대, 방식의 우열을 명확한 기준으로 가려내어 결정 장애를 해결하는 포맷</p>
+        </div>
+        <div class="panel-tags">
+          <span class="tag">검색 유입 최적화</span>
+          <span class="tag">댓글 논쟁 유도</span>
+          <span class="tag">권장 길이: 10~16분</span>
+        </div>
+      </div>
+      <div class="timeline-grid">
+        <div class="time-block">
+          <span class="time-label">00:00 — 00:40 // MATCHUP</span>
+          <h4>대결 구도 & 평가 기준 선언</h4>
+          <p>비교 대상(예: 3만 원 vs 30만 원, A방식 vs B방식)을 소개하고 승패를 가를 3가지 평가 기준 공개</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">00:40 — 04:30 // ROUND 1</span>
+          <h4>기본기 및 접근성 테스트</h4>
+          <p>첫 번째 기준(비용, 난이도, 스펙 등)에서 양쪽의 실제 퍼포먼스를 동일 조건으로 테스트</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">04:30 — 08:30 // ROUND 2</span>
+          <h4>극한 상황/실전 테스트</h4>
+          <p>결정적 차이가 드러나는 스트레스 테스트를 진행해 의외의 반전 포인트 도출</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">08:30 — END // VERDICT</span>
+          <h4>상황별 최종 승자 판정</h4>
+          <p>단순 1등 발표가 아니라 "A유형 시청자는 이것, B유형 시청자는 저것"으로 명확히 교통정리</p>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <div class="footer-box">
+          <strong>BEST FOR (추천 채널)</strong>
+          <p>제품 리뷰, IT, 패션, 여행, 공부법, 자산 배분 전략 등 선택지가 나뉘는 분야</p>
+        </div>
+        <div class="footer-box">
+          <strong>EDITING KEY (편집 포인트)</strong>
+          <p>라운드별 스코어보드 그래픽, 동일 프레임 동시 비교 영상, 최종 요약 매트릭스 표</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TYPE 5 -->
+    <div id="type5" class="archetype-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <h3>05. 1인칭 밀착 르포형 (Immersive Field Note)</h3>
+          <p>화자의 내레이션과 현장감 있는 사운드를 중심으로, 시청자가 그 공간과 시간에 함께 있는 듯한 경험 제공</p>
+        </div>
+        <div class="panel-tags">
+          <span class="tag">팬덤 충성도 강화</span>
+          <span class="tag">사운드 디자인 핵심</span>
+          <span class="tag">권장 길이: 15~25분</span>
+        </div>
+      </div>
+      <div class="timeline-grid">
+        <div class="time-block">
+          <span class="time-label">00:00 — 00:50 // ATMOSPHERE</span>
+          <h4>현장 앰비언스 & 내레이션 독백</h4>
+          <p>배경음악 없이 현장 소음(빗소리, 키보드, 발소리)과 짧은 독백으로 시작해 순식간에 분위기 장악</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">00:50 — 05:00 // JOURNEY</span>
+          <h4>목적지와 결핍의 공유</h4>
+          <p>오늘 이곳에 온 이유, 혹은 지금 해결하려는 내면의 고민을 솔직하게 털어놓으며 정서적 동기화</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">05:00 — 12:00 // OBSERVATION</span>
+          <h4>디테일 관찰과 만남</h4>
+          <p>사건이나 공간을 디테일하게 관찰하고, 현장에서 마주친 인물이나 예상치 못한 장면 기록</p>
+        </div>
+        <div class="time-block">
+          <span class="time-label">12:00 — END // REFLECTION</span>
+          <h4>여운을 남기는 통찰</h4>
+          <p>억지 교훈을 강요하지 않고, 하루/여정을 마치며 바뀐 시선 하나를 담담하게 건네며 종료</p>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <div class="footer-box">
+          <strong>BEST FOR (추천 채널)</strong>
+          <p>크리에이터의 캐릭터와 시선이 중요한 브이로그, 작업기, 여행, 다큐멘터리 에세이</p>
+        </div>
+        <div class="footer-box">
+          <strong>EDITING KEY (편집 포인트)</strong>
+          <p>자막 최소화(영화 자막 스타일), 호흡이 긴 와이드 샷과 극단적 클로즈업(인서트)의 대비</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. 리스크 제로 변주 매트릭스 -->
+  <section id="mutation">
+    <div class="section-header">
+      <div>
+        <span class="section-num">03 // LOW-RISK MUTATION</span>
+        <h2 class="section-title">기존 템플릿 3개에서 안전하게 넘어가는 변주 공식</h2>
+      </div>
+      <p class="section-sub">
+        구독자 이탈과 제작 번아웃을 막기 위해, 현재 가진 템플릿의 어느 부품을 교체할지 난이도별로 선택하세요.
+      </p>
+    </div>
+
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th style="width: 14%;">난이도</th>
+          <th style="width: 24%;">교체할 단일 변수</th>
+          <th style="width: 31%;">기존 방식 (Before)</th>
+          <th style="width: 31%;">변주 적용 (After)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="level-pill">LV.1 즉시 적용</span></td>
+          <td><strong>오프닝 30초 훅 구조</strong></td>
+          <td>인사 + 오늘 다룰 주제 3가지 요약 안내</td>
+          <td>인사 생략 + 가장 충격적인 결과물/실패 장면부터 15초 재생</td>
+        </tr>
+        <tr>
+          <td><span class="level-pill">LV.1 즉시 적용</span></td>
+          <td><strong>서술 시점과 프레이밍</strong></td>
+          <td>"~하는 법 5가지" (정답 나열형)</td>
+          <td>"~하면 100% 망하는 이유 5가지" (위기 경고형)</td>
+        </tr>
+        <tr>
+          <td><span class="level-pill">LV.2 중급 변주</span></td>
+          <td><strong>비주얼 리듬 (A/B Roll)</strong></td>
+          <td>화자 말하는 얼굴 80% + 간단한 자막</td>
+          <td>화자 40% + 관련 기사/데이터/현장 인서트 60% 교차 편집</td>
+        </tr>
+        <tr>
+          <td><span class="level-pill">LV.2 중급 변주</span></td>
+          <td><strong>중반부 리텐션 장치</strong></td>
+          <td>단조로운 설명이 5분 이상 지속</td>
+          <td>4분 지점에 중간 결론(1차 반전) 배치 후 2막 질문 새로 열기</td>
+        </tr>
+        <tr>
+          <td><span class="level-pill">LV.3 포맷 확장</span></td>
+          <td><strong>기획 단위의 전환</strong></td>
+          <td>책상 앞에서 자료 조사 후 말로 설명</td>
+          <td>직접 7일간 실행/비교 테스트한 기록물을 근거로 해설</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 04. 인터랙티브 템플릿 빌더 -->
+  <section id="builder" style="border-bottom: none;">
+    <div class="section-header">
+      <div>
+        <span class="section-num">04 // PROTOTYPE BUILDER</span>
+        <h2 class="section-title">신규 4번째 롱폼 템플릿 설계 워크시트</h2>
+      </div>
+      <p class="section-sub">
+        참고한 레퍼런스와 내 채널의 변수를 아래에 입력한 뒤, 마크다운 기획안으로 복사해 노션이나 대본 시트에 바로 붙여넣으세요.
+      </p>
+    </div>
+
+    <div class="builder-box">
+      <div class="builder-grid">
+        <div class="field-group">
+          <label>NEW FORMAT NAME // 새로운 템플릿 이름</label>
+          <input type="text" id="f_name" placeholder="예: [템플릿 #04] 데이터 역설 추적형">
+        </div>
+        <div class="field-group">
+          <label>REFERENCE BENCHMARK // 참고한 타 장르 채널 & 영상</label>
+          <input type="text" id="f_ref" placeholder="예: OOO 채널의 미스터리 다큐 전개 방식">
+        </div>
+        <div class="field-group">
+          <label>00:00 - 00:30 HOOK // 초반 30초 후킹 장치</label>
+          <textarea id="f_hook" placeholder="인사 없이 바로 던질 질문이나 선공개할 결정적 장면"></textarea>
+        </div>
+        <div class="field-group">
+          <label>BODY SEQUENCE // 본론 전개 3단계 뼈대</label>
+          <textarea id="f_body" placeholder="1막(통념 제시) → 2막(반전 데이터/변수) → 3막(핵심 해법)"></textarea>
+        </div>
+        <div class="field-group full">
+          <label>VISUAL & EDITING RULE // 시각 연출 및 편집 규칙 (기존과 달라지는 점 1가지)</label>
+          <input type="text" id="f_edit" placeholder="예: 화자 단독 샷 5초 이상 금지, 모든 근거는 실제 화면 캡처/그래프로 시각화">
+        </div>
+      </div>
+
+      <div class="builder-actions">
+        <div style="display: flex; gap: 12px;">
+          <button class="btn-primary" onclick="copyTemplate()">기획안 클립보드 복사 (Notion용)</button>
+          <button class="btn-secondary" onclick="resetTemplate()">초기화</button>
+        </div>
+        <span class="copy-status" id="copyStatus"></span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    LONG-FORM ARCHITECTURE SYSTEM — DESIGNED FOR CREATOR WORKFLOW
+  </footer>
+</div>
+
+<script>
+  function openTab(evt, tabId) {
+    const panels = document.querySelectorAll('.archetype-panel');
+    panels.forEach(p => p.classList.remove('active'));
+
+    const buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(b => b.classList.remove('active'));
+
+    document.getElementById(tabId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+  }
+
+  function copyTemplate() {
+    const name = document.getElementById('f_name').value || '미정';
+    const ref = document.getElementById('f_ref').value || '미정';
+    const hook = document.getElementById('f_hook').value || '작성 필요';
+    const body = document.getElementById('f_body').value || '작성 필요';
+    const edit = document.getElementById('f_edit').value || '작성 필요';
+
+    const text = `## 🎬 신규 롱폼 템플릿 설계서: ${name}
+- **참고 레퍼런스:** ${ref}
+- **편집/연출 핵심 규칙:** ${edit}
+
+### 1. 초반 30초 후킹 (00:00 ~ 00:30)
+${hook}
+
+### 2. 본론 전개 시퀀스
+${body}
+`;
+
+    navigator.clipboard.writeText(text).then(() => {
+      const status = document.getElementById('copyStatus');
+      status.textContent = '✓ 기획안이 복사되었습니다. 노션이나 메모장에 붙여넣으세요.';
+      setTimeout(() => { status.textContent = ''; }, 4000);
+    });
+  }
+
+  function resetTemplate() {
+    document.getElementById('f_name').value = '';
+    document.getElementById('f_ref').value = '';
+    document.getElementById('f_hook').value = '';
+    document.getElementById('f_body').value = '';
+    document.getElementById('f_edit').value = '';
+    document.getElementById('copyStatus').textContent = '';
+  }
+</script>
+
+</body>
+</html>

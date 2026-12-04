@@ -2,10 +2,14 @@
 """
 🧭 전략 화면 데이터 → Supabase `public.strategies` 동기화.
 
-원본은 저장소의 두 파일이다. 화면이 실제로 그리는 데이터를 그대로 읽어서 올린다.
-  · strategy/index.html  → `var STRATS = [...]` (전략 카드: 방구석·해외 …)
-  · strategy/playbooks.js → `var LF = {...}` (롱폼 포맷 확장), `var STAR = {...}` (스타·셀럽)
-                            + STAR_TPL / STAR_FMT_OPTS (대본 뼈대 생성기 데이터)
+원본은 저장소의 `strategy/index.html` 이다. 화면이 실제로 그리는 데이터를 그대로 읽어서 올린다.
+  · `var STRATS = [...]` (전략 카드: 방구석·해외 …)
+
+플레이북 두 탭(`🎬 롱폼 포맷 확장`·`🌟 스타·셀럽 플레이북`)은 2026-12-04 다워니님 지시로
+원문 HTML 을 그대로 띄우는 방식(strategy/pages/longform.html·star.html·star-v1.html)으로
+바뀌었다. 변환판 데이터/렌더 파일이던 `strategy/playbooks.js` 는 화면에서 빠졌으므로 이 스크립트도
+더 이상 플레이북을 추출하지 않는다. DB 에 남아 있는 pb_longform·pb_star 두 행은 지우지 않고
+보관용으로 그대로 둔다(아래 LEGACY_PLAYBOOK_IDS: 'DB에만 있음' 보고에서 제외).
 
 규칙
 - 멱등 upsert (`on_conflict=id`). 내용이 그대로인 행은 건드리지 않고, 바뀐 행만
@@ -35,7 +39,6 @@ import esprima
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HTML_FILE = os.path.join(REPO_ROOT, "strategy", "index.html")
-PB_FILE = os.path.join(REPO_ROOT, "strategy", "playbooks.js")
 CONFIG_FILE = os.path.abspath(os.path.join(REPO_ROOT, "..", "..", "config", "supabase.json"))
 TABLE = "strategies"
 TIMEOUT = 20
@@ -43,15 +46,8 @@ TIMEOUT = 20
 # DB에 넣지 않는 카테고리 (2026-12-04 지시: rule=실전 판독 기준 제외)
 EXCLUDE_CATS = {"rule"}
 
-# 플레이북 정의: (row id, category, category_label, JS 변수, 제목, 부제)
-PLAYBOOKS = [
-    ("pb_longform", "playbook_longform", "🎬 롱폼 포맷 확장", "LF",
-     "롱폼 포맷 확장 설계도", "타 장르 역설계 4단계 · 확장 포맷 5선 · 변주 매트릭스 · 4번째 템플릿 워크시트"),
-    ("pb_star", "playbook_star", "🌟 스타·셀럽 플레이북", "STAR",
-     "스타·셀럽 롱폼 플레이북", "4단계 서사 공식 · 포맷 5선 · 클릭률/편집/오디오 디테일 · 대본 뼈대 생성기"),
-]
-# pb_star payload 에 함께 담는 생성기 데이터
-STAR_EXTRAS = ["STAR_TPL", "STAR_FMT_OPTS"]
+# 화면에서는 빠졌지만 DB 에는 보관용으로 남겨 두는 플레이북 행
+LEGACY_PLAYBOOK_IDS = {"pb_longform", "pb_star"}
 
 CAT_ORDER = {"bang": 0, "rule": 1, "global": 2, "playbook_longform": 3, "playbook_star": 4}
 
@@ -184,31 +180,6 @@ def build_rows():
             "payload": payload,
         })
 
-    if os.path.exists(PB_FILE):
-        pb_src = open(PB_FILE, encoding="utf-8").read()
-        for rid, cat, label, var, title, subtitle in PLAYBOOKS:
-            data = js_literal(pb_src, var, "strategy/playbooks.js")
-            payload = {"playbook": rid, "var": var, "sections": data, "origin": "strategy/playbooks.js"}
-            extras = {}
-            for ev in (STAR_EXTRAS if rid == "pb_star" else []):
-                try:
-                    extras[ev] = js_literal(pb_src, ev, "strategy/playbooks.js")
-                except SystemExit:
-                    pass  # 생성기 데이터가 없으면 payload 만 올린다
-            if extras:
-                payload["extras"] = extras
-            rows.append({
-                "id": rid,
-                "category": cat,
-                "category_label": label,
-                "sort_order": 0,
-                "title": title,
-                "subtitle": subtitle,
-                "video_id": None,
-                "video_url": None,
-                "payload": payload,
-            })
-
     # 정렬: 카테고리 등장 순서 그대로, 그 안에서는 카드 배열 순서
     rows.sort(key=lambda r: (CAT_ORDER.get(r["category"], 99), 0))
     for i, r in enumerate(rows, start=1):
@@ -274,7 +245,7 @@ def sync(rows, dry_run=False, check=False, prune=False):
 
     local = {r["id"]: r for r in rows}
     changed = [r for r in rows if r["id"] not in existing or norm(existing[r["id"]]) != norm(r)]
-    stale = [i for i in existing if i not in local]
+    stale = [i for i in existing if i not in local and i not in LEGACY_PLAYBOOK_IDS]
 
     print(f"· 원본 {len(rows)}행 / DB {len(existing)}행 → 새로·변경 {len(changed)}행, "
           f"DB에만 있음 {len(stale)}행")

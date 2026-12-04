@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STARLIGHT EDITION — 스타·셀럽 롱폼 다큐 마스터 플레이북</title>
+<style>
+  :root {
+    --bg-velvet: #120912;
+    --bg-card: #1d101d;
+    --bg-card-hover: #281628;
+    --rose-hot: #ff3b8d;
+    --rose-soft: #ff85b8;
+    --blush-cream: #fff2f7;
+    --champagne: #f6d594;
+    --champagne-dim: rgba(246, 213, 148, 0.25);
+    --text-main: #fff5f9;
+    --text-muted: #cbb3c2;
+    --border-glam: rgba(255, 133, 184, 0.22);
+    --font-display: 'Didot', 'Bodoni MT', 'Playfair Display', 'Times New Roman', serif;
+    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-velvet);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255, 59, 141, 0.16), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(246, 213, 148, 0.12), transparent 45%),
+      radial-gradient(circle at 50% 80%, rgba(255, 133, 184, 0.12), transparent 50%),
+      var(--bg-velvet);
+    line-height: 1.65;
+    position: relative;
+  }
+
+  /* Custom Spotlight & Sparkle Cursor Canvas */
+  #cursor-spotlight {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 59, 141, 0.16) 0%, rgba(246, 213, 148, 0.08) 40%, transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    transition: width 0.3s ease, height 0.3s ease;
+  }
+
+  #cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid var(--champagne);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 0 14px rgba(246, 213, 148, 0.45);
+  }
+
+  #cursor-ring.active-hover {
+    width: 56px;
+    height: 56px;
+    background-color: rgba(255, 59, 141, 0.16);
+    border-color: var(--rose-hot);
+  }
+
+  .sparkle-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    font-size: 12px;
+    color: var(--champagne);
+    text-shadow: 0 0 8px var(--rose-hot);
+    animation: sparkleFade 0.85s ease-out forwards;
+  }
+
+  @keyframes sparkleFade {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(-50%, -120%) scale(0.2) rotate(90deg); }
+  }
+
+  /* Navigation */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(18, 9, 18, 0.82);
+    border-bottom: 1px solid var(--border-glam);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand-logo {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    background: linear-gradient(120deg, #fff5f9, var(--champagne), var(--rose-soft));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    color: #fff;
+    border-color: var(--rose-soft);
+    background: rgba(255, 59, 141, 0.16);
+    box-shadow: 0 0 15px rgba(255, 59, 141, 0.25);
+  }
+
+  /* Container */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Hero Section */
+  .hero {
+    padding: 86px 0 64px;
+    text-align: center;
+    position: relative;
+  }
+
+  .magazine-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--champagne-dim);
+    background: rgba(246, 213, 148, 0.08);
+    color: var(--champagne);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin-bottom: 22px;
+    background: linear-gradient(135deg, #ffffff 15%, #ffd1e6 50%, var(--champagne) 85%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 40px rgba(255, 59, 141, 0.25);
+  }
+
+  .hero-sub {
+    max-width: 680px;
+    margin: 0 auto 38px;
+    color: var(--text-muted);
+    font-size: 1.08rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-glam {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose-hot), #ff6ea9);
+    color: #fff;
+    box-shadow: 0 8px 28px rgba(255, 59, 141, 0.42);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 34px rgba(255, 59, 141, 0.62);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--champagne);
+    border: 1px solid var(--champagne-dim);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(246, 213, 148, 0.12);
+    transform: translateY(-2px);
+  }
+
+  /* Marquee Ticker */
+  .ticker-wrap {
+    margin: 24px 0 64px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border-glam);
+    border-bottom: 1px solid var(--border-glam);
+    overflow: hidden;
+    background: rgba(255, 59, 141, 0.05);
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 28s linear infinite;
+    gap: 42px;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.16em;
+    color: var(--champagne);
+  }
+
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Section Headings */
+  section {
+    margin-bottom: 88px;
+    scroll-margin-top: 86px;
+  }
+
+  .sec-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 34px;
+    border-left: 3px solid var(--rose-hot);
+    padding-left: 18px;
+  }
+
+  .sec-kicker {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.22em;
+    color: var(--champagne);
+    text-transform: uppercase;
+  }
+
+  .sec-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .sec-desc {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+
+  /* 3D Tilt Cards */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 20px;
+  }
+
+  .tilt-card {
+    background: linear-gradient(160deg, var(--bg-card), rgba(29, 16, 29, 0.72));
+    border: 1px solid var(--border-glam);
+    border-radius: 20px;
+    padding: 26px;
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.15s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+  }
+
+  .tilt-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 133, 184, 0.22), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+  }
+
+  .tilt-card:hover::before {
+    opacity: 1;
+  }
+
+  .tilt-card:hover {
+    border-color: var(--rose-soft);
+    box-shadow: 0 14px 36px rgba(255, 59, 141, 0.22);
+  }
+
+  .card-num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--champagne);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .tilt-card h3 {
+    font-size: 1.16rem;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+
+  .tilt-card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .tag-pill {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    background: rgba(255, 59, 141, 0.15);
+    color: var(--rose-soft);
+    border: 1px solid rgba(255, 133, 184, 0.3);
+  }
+
+  /* Interactive Format Tabs (Guaranteed Clickable) */
+  .tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .format-tab {
+    padding: 11px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--border-glam);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    position: relative;
+    z-index: 5;
+  }
+
+  .format-tab:hover {
+    border-color: var(--rose-soft);
+    color: #fff;
+  }
+
+  .format-tab.active {
+    background: linear-gradient(135deg, var(--rose-hot), #ff7eb3);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 6px 22px rgba(255, 59, 141, 0.42);
+  }
+
+  .format-panel {
+    display: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border-glam);
+    border-radius: 24px;
+    padding: 32px;
+    animation: panelFade 0.35s ease;
+  }
+
+  .format-panel.active {
+    display: block;
+  }
+
+  @keyframes panelFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-glam);
+  }
+
+  .panel-top h3 {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    color: var(--champagne);
+  }
+
+  .timeline-list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 115px 1fr;
+    gap: 16px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 133, 184, 0.12);
+  }
+
+  .tl-time {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--rose-soft);
+    font-size: 0.95rem;
+  }
+
+  .tl-body strong {
+    display: block;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .tl-body span {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  /* Interactive Accordion for Directing & Editing Secrets */
+  .accordion-list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .acc-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glam);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+  }
+
+  .acc-item.open {
+    border-color: var(--champagne);
+  }
+
+  .acc-header {
+    width: 100%;
+    padding: 20px 24px;
+    background: transparent;
+    border: none;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+    font-size: 1.06rem;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    z-index: 5;
+  }
+
+  .acc-icon {
+    font-size: 1.3rem;
+    color: var(--champagne);
+    transition: transform 0.25s ease;
+  }
+
+  .acc-item.open .acc-icon {
+    transform: rotate(45deg);
+    color: var(--rose-hot);
+  }
+
+  .acc-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+    padding: 0 24px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .acc-item.open .acc-content {
+    max-height: 360px;
+    padding: 0 24px 22px;
+  }
+
+  /* Copyright Safety Table */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 20px;
+    border: 1px solid var(--border-glam);
+    background: var(--bg-card);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  th, td {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 133, 184, 0.12);
+    font-size: 0.92rem;
+  }
+
+  th {
+    background: rgba(255, 59, 141, 0.12);
+    color: var(--champagne);
+    font-weight: 700;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .badge-safe {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: rgba(114, 241, 184, 0.16);
+    color: #72f1b8;
+  }
+
+  .badge-warn {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    background: rgba(255, 184, 108, 0.18);
+    color: #ffb86c;
+  }
+
+  /* Interactive Script & Checklist Studio */
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 860px) {
+    .studio-grid {
+      grid-template-columns: 1fr;
+    }
+    .tl-item {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+
+  .studio-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glam);
+    border-radius: 22px;
+    padding: 28px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--champagne);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-glam);
+    background: rgba(18, 9, 18, 0.85);
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+  }
+
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--rose-hot);
+  }
+
+  .check-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s ease;
+  }
+
+  .check-item:hover {
+    background: rgba(255, 59, 141, 0.1);
+  }
+
+  .check-item input[type="checkbox"] {
+    accent-color: var(--rose-hot);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+
+  .check-item.checked span {
+    text-decoration: line-through;
+    color: var(--text-muted);
+  }
+
+  .output-area {
+    width: 100%;
+    min-height: 270px;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid var(--border-glam);
+    background: #100710;
+    color: #ffe3f0;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    resize: vertical;
+    margin-bottom: 14px;
+  }
+
+  .toast-msg {
+    display: inline-block;
+    margin-left: 12px;
+    color: #72f1b8;
+    font-size: 0.88rem;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .toast-msg.show {
+    opacity: 1;
+  }
+
+  footer {
+    text-align: center;
+    padding: 36px 20px;
+    border-top: 1px solid var(--border-glam);
+    color: var(--text-muted);
+    font-size: 0.86rem;
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor-spotlight"></div>
+<div id="cursor-ring"></div>
+
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="brand-logo magnetic">✦ STARLIGHT PLAYBOOK</a>
+    <nav class="nav-links">
+      <a href="#narrative" class="nav-btn magnetic">4단계 서사 공식</a>
+      <a href="#formats" class="nav-btn magnetic">롱폼 포맷 5선</a>
+      <a href="#directing" class="nav-btn magnetic">편집·썸네일 비법</a>
+      <a href="#copyright" class="nav-btn magnetic">저작권 가이드</a>
+      <a href="#studio" class="nav-btn magnetic">대본 생성기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="magazine-badge">✦ Celebrity &amp; Star Documentary Edition</div>
+    <h1>THE ART OF<br>STAR STORYTELLING</h1>
+    <p class="hero-sub">
+      단순 나무위키 줄글 낭독에서 벗어나, 시청자가 20분 내내 눈을 떼지 못하는<br>
+      매혹적인 <strong>스타·셀럽 롱폼 다큐멘터리</strong> 제작 전략과 실전 템플릿 플레이북입니다.
+    </p>
+    <div class="hero-actions">
+      <a href="#formats" class="btn-glam btn-primary magnetic">✦ 5가지 스타 롱폼 포맷 보기</a>
+      <a href="#studio" class="btn-glam btn-secondary magnetic">대본 뼈대 바로 생성하기</a>
+    </div>
+  </section>
+
+  <!-- Glamorous Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>✦ ICONIC ARCHIVE</span>
+      <span>✦ EMOTIONAL HOOK</span>
+      <span>✦ CINEMATIC PACING</span>
+      <span>✦ BEHIND THE SPOTLIGHT</span>
+      <span>✦ PARALLEL THEORY</span>
+      <span>✦ VIRAL THUMBNAIL</span>
+      <span>✦ ICONIC ARCHIVE</span>
+      <span>✦ EMOTIONAL HOOK</span>
+      <span>✦ CINEMATIC PACING</span>
+      <span>✦ BEHIND THE SPOTLIGHT</span>
+      <span>✦ PARALLEL THEORY</span>
+      <span>✦ VIRAL THUMBNAIL</span>
+    </div>
+  </div>
+
+  <!-- Section 1: 4-Step Narrative Formula -->
+  <section id="narrative">
+    <div class="sec-header">
+      <span class="sec-kicker">Chapter 01 — Narrative Architecture</span>
+      <h2 class="sec-title">조회수를 폭발시키는 스타 다큐 4단계 서사 공식</h2>
+      <p class="sec-desc">연대기순 나열("몇 년도에 데뷔했고~")은 이탈률 1순위입니다. 영화처럼 감정의 낙차를 설계하세요.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="tilt-card">
+        <span class="card-num">01</span>
+        <h3>영광과 결핍의 극단 대비</h3>
+        <p>가장 화려한 무대(대상 수상, 월드투어) 장면 직후, 가장 처절했던 무명·슬럼프 순간을 15초 안에 교차 배치해 호기심을 극대화합니다.</p>
+        <span class="tag-pill">초반 30초 후킹</span>
+      </div>
+      <div class="tilt-card">
+        <span class="card-num">02</span>
+        <h3>결정적 터닝 포인트 3막</h3>
+        <p>인생 전체를 다루지 마세요. 스타의 운명을 바꾼 <strong>'단 3번의 선택과 위기'</strong>만 골라 사건 중심으로 깊게 파고듭니다.</p>
+        <span class="tag-pill">서사 압축 기술</span>
+      </div>
+      <div class="tilt-card">
+        <span class="card-num">03</span>
+        <h3>과거 복선과 디테일 회수</h3>
+        <p>무명 시절 인터뷰의 사소한 한마디나 연습실 일화가 5년 뒤 어떻게 현실이 되었는지 연결할 때 시청자는 전율을 느낍니다.</p>
+        <span class="tag-pill">카타르시스 장치</span>
+      </div>
+      <div class="tilt-card">
+        <span class="card-num">04</span>
+        <h3>보편적 인간미로 마무리</h3>
+        <p>스타를 동경의 대상에서 '나와 같은 고민을 하는 인간'으로 치환하며, 시청자 자신의 삶에 대입할 수 있는 질문을 남깁니다.</p>
+        <span class="tag-pill">댓글·공유 유도</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: 5 Expandable Longform Formats (Interactive Tabs) -->
+  <section id="formats">
+    <div class="sec-header">
+      <span class="sec-kicker">Chapter 02 — Format Templates</span>
+      <h2 class="sec-title">기존 3개 템플릿에 추가할 스타 롱폼 포맷 5선</h2>
+      <p class="sec-desc">아래 탭을 클릭하면 각 포맷의 분 단위 타임라인과 핵심 연출 공식을 바로 확인할 수 있습니다.</p>
+    </div>
+
+    <div class="tab-bar" id="formatTabs">
+      <button type="button" class="format-tab active magnetic" data-target="fmt-1">01. 시네마틱 인물 다큐형</button>
+      <button type="button" class="format-tab magnetic" data-target="fmt-2">02. 결정적 10분 비하인드형</button>
+      <button type="button" class="format-tab magnetic" data-target="fmt-3">03. 라이벌·평행이론 비교형</button>
+      <button type="button" class="format-tab magnetic" data-target="fmt-4">04. 추락과 재평가 추적형</button>
+      <button type="button" class="format-tab magnetic" data-target="fmt-5">05. 스타일·아이코닉 아카이브형</button>
+    </div>
+
+    <!-- Panel 1 -->
+    <div class="format-panel active" id="fmt-1">
+      <div class="panel-top">
+        <div>
+          <h3>01. 시네마틱 인물 다큐형 (15~22분)</h3>
+          <p class="sec-desc">한 아티스트의 서사를 한 편의 넷플릭스 다큐처럼 밀도 있게 조명하는 정통 롱폼</p>
+        </div>
+        <span class="tag-pill">추천: 팬덤 결집 · 높은 완주율</span>
+      </div>
+      <div class="timeline-list">
+        <div class="tl-item">
+          <div class="tl-time">00:00 ~ 00:45</div>
+          <div class="tl-body">
+            <strong>콜드 오픈 (Cold Open)</strong>
+            <span>숨소리·무대 암전 직전의 긴장감 있는 육성 컷 + "아무도 이 사람이 여기까지 올 줄 몰랐습니다" 내레이션</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">00:45 ~ 05:00</div>
+          <div class="tl-body">
+            <strong>1막: 결핍의 시기</strong>
+            <span>데뷔 전후의 냉혹한 평가, 당시 가요계·영화계 트렌드와 동떨어져 고전했던 구체적 에피소드</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">05:00 ~ 13:00</div>
+          <div class="tl-body">
+            <strong>2막: 균열과 돌파구</strong>
+            <span>모든 것을 바꾸어 놓은 한 곡의 노래, 한 편의 작품 제작 비화와 스태프·동료들의 증언 인용</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13:00 ~ 18:00</div>
+          <div class="tl-body">
+            <strong>3막: 왕관의 무게와 현재</strong>
+            <span>정상 자리에 오른 뒤 마주한 새로운 고민과 이 스타가 대중문화에 남긴 대체 불가능한 가치 정리</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="format-panel" id="fmt-2">
+      <div class="panel-top">
+        <div>
+          <h3>02. 결정적 10분 비하인드형 (10~14분)</h3>
+          <p class="sec-desc">생애 전체가 아닌 '전설의 시상식 무대', '캐스팅 비화' 등 단 하나의 사건을 현미경처럼 분석</p>
+        </div>
+        <span class="tag-pill">추천: 알고리즘 확산 · 높은 클릭률</span>
+      </div>
+      <div class="timeline-list">
+        <div class="tl-item">
+          <div class="tl-time">00:00 ~ 00:40</div>
+          <div class="tl-body">
+            <strong>하이라이트 줌인 후킹</strong>
+            <span>전설로 남은 3초 장면을 슬로우 모션으로 보여주며 "이 표정 뒤에 숨겨진 진짜 이유" 질문 투척</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">00:40 ~ 04:30</div>
+          <div class="tl-body">
+            <strong>사건 발생 24시간 전</strong>
+            <span>음향 사고, 부상 투혼, 대본 급수정 등 무대 뒤에서 벌어졌던 긴박한 상황을 시간순으로 재구성</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">04:30 ~ 09:30</div>
+          <div class="tl-body">
+            <strong>프레임 단위 디테일 해석</strong>
+            <span>대중이 놓쳤던 손짓, 애드리브, 카메라 워킹의 의도를 짚어주며 "그래서 레전드가 되었다" 입증</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">09:30 ~ 12:00</div>
+          <div class="tl-body">
+            <strong>후폭풍과 업계 반응</strong>
+            <span>해당 사건 이후 바뀐 업계의 기준과 후배 스타들에게 미친 영향력 요약</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="format-panel" id="fmt-3">
+      <div class="panel-top">
+        <div>
+          <h3>03. 라이벌·평행이론 비교형 (14~18분)</h3>
+          <p class="sec-desc">동시대 두 스타의 상반된 선택과 커리어 궤적을 교차 편집해 극적인 긴장감을 만드는 포맷</p>
+        </div>
+        <span class="tag-pill">추천: 토론 댓글 폭발 · 체류시간 극대화</span>
+      </div>
+      <div class="timeline-list">
+        <div class="tl-item">
+          <div class="tl-time">00:00 ~ 00:50</div>
+          <div class="tl-body">
+            <strong>데칼코마니 오프닝</strong>
+            <span>같은 해 데뷔, 같은 오디션, 혹은 같은 배역을 두고 엇갈린 두 스타의 현재 모습을 분할 화면으로 제시</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">00:50 ~ 06:00</div>
+          <div class="tl-body">
+            <strong>A의 방식: 정공법과 확장</strong>
+            <span>첫 번째 스타가 위기를 돌파한 전략(예: 글로벌 시장 직행, 파격 변신)과 그로 인한 성취 분석</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">06:00 ~ 11:30</div>
+          <div class="tl-body">
+            <strong>B의 방식: 본질과 밀도</strong>
+            <span>두 번째 스타가 선택한 정반대의 길(예: 작품성 고집, 신비주의)이 빛을 발한 결정적 순간</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">11:30 ~ 15:00</div>
+          <div class="tl-body">
+            <strong>정상에서의 재회</strong>
+            <span>서로 다른 길 끝에서 결국 시대의 아이콘이 된 두 인물의 공통 핵심 DNA 도출</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 4 -->
+    <div class="format-panel" id="fmt-4">
+      <div class="panel-top">
+        <div>
+          <h3>04. 추락과 재평가 추적형 (15~20분)</h3>
+          <p class="sec-desc">오해나 슬럼프로 잊혔던 스타가 어떻게 대중의 마음을 다시 되돌렸는지 추적하는 역전 드라마</p>
+        </div>
+        <span class="tag-pill">추천: 감동 서사 · 3040 타깃 강세</span>
+      </div>
+      <div class="timeline-list">
+        <div class="tl-item">
+          <div class="tl-time">00:00 ~ 00:45</div>
+          <div class="tl-body">
+            <strong>편견 깨기 질문</strong>
+            <span>"한때 모두가 외면했던 이 배우가 10년 뒤 다시 호명되는 이유는 무엇일까요?"로 고정관념 타격</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">00:45 ~ 06:00</div>
+          <div class="tl-body">
+            <strong>침묵의 시간과 오해의 전말</strong>
+            <span>당시 언론 보도와 달리 실제로는 어떤 일이 있었는지 팩트 체크와 당시 인터뷰 근거 제시</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">06:00 ~ 13:00</div>
+          <div class="tl-body">
+            <strong>공백기 동안 쌓아 올린 무기</strong>
+            <span>보이지 않는 곳에서 연극 무대, 독립 영화, 보컬 트레이닝 등으로 내공을 다진 과정 조명</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">13:00 ~ 17:00</div>
+          <div class="tl-body">
+            <strong>역주행과 재평가의 순간</strong>
+            <span>대중의 시선이 완전히 뒤집힌 결정적 계기와 "진짜는 결국 살아남는다"는 울림 있는 엔딩</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 5 -->
+    <div class="format-panel" id="fmt-5">
+      <div class="panel-top">
+        <div>
+          <h3>05. 스타일·아이코닉 아카이브형 (12~16분)</h3>
+          <p class="sec-desc">패션, 메이크업, 무대 연출, 애티튜드 등 스타만의 '미학적 세계관'을 분석하는 비주얼 롱폼</p>
+        </div>
+        <span class="tag-pill">추천: 여성 시청자 · 해외 반응 우수</span>
+      </div>
+      <div class="timeline-list">
+        <div class="tl-item">
+          <div class="tl-time">00:00 ~ 00:40</div>
+          <div class="tl-body">
+            <strong>아이코닉 룩 몽타주</strong>
+            <span>시대를 대표하는 레드카펫·공항·무대 스타일링 5컷을 비트에 맞춰 빠르게 교차하며 시선 고정</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">00:40 ~ 05:00</div>
+          <div class="tl-body">
+            <strong>시그니처 공식 해부</strong>
+            <span>실루엣, 컬러 팔레트, 헤어·메이크업 디테일 등 이 스타만이 소화할 수 있는 3가지 비주얼 규칙 분석</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">05:00 ~ 10:30</div>
+          <div class="tl-body">
+            <strong>콘셉트 변천사 연대기</strong>
+            <span>데뷔 초 청순·하이틴 무드에서 성숙한 럭셔리 아이콘으로 이미지를 진화시킨 영리한 브랜딩 전략</span>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">10:30 ~ 14:00</div>
+          <div class="tl-body">
+            <strong>트렌드 파급력</strong>
+            <span>완판 기록, 패션 하우스 앰버서더 발탁 배경 및 글로벌 스타일 아이콘으로 자리매김한 비결</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Directing & Thumbnail Secrets (Interactive Accordion) -->
+  <section id="directing">
+    <div class="sec-header">
+      <span class="sec-kicker">Chapter 03 — Visual &amp; Sound Craft</span>
+      <h2 class="sec-title">클릭률과 완주율을 가르는 스타 채널 디테일 노하우</h2>
+      <p class="sec-desc">항목을 클릭해 현업 셀럽 다큐 채널들이 숨기는 썸네일·컷 편집·사운드 설계 비법을 열어보세요.</p>
+    </div>
+
+    <div class="accordion-list" id="accordionList">
+      <div class="acc-item open">
+        <button type="button" class="acc-header magnetic">
+          <span>✦ 썸네일 공식: '극단적 표정 대비 + 8자 이내 감정 카피'</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="acc-content">
+          <p>인물 얼굴만 크게 넣는 썸네일은 이제 평범합니다. <strong>좌측에는 환하게 웃는 전성기 컷(채도 높음), 우측에는 고개 숙인 흑백 컷(채도 낮음)</strong>을 배치해 시각적 대비를 만드세요. 텍스트는 인물 이름을 반복하지 말고 <em>"결국 울음을 터뜨린 이유"</em>, <em>"모두가 속았던 10년"</em>처럼 8자 이내의 감정 트리거 문구만 넣어야 클릭률이 2배 이상 오릅니다.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button type="button" class="acc-header magnetic">
+          <span>✦ 편집 리듬: '3.5초 컷 전환 + 켄 번즈(Ken Burns) 무빙'</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="acc-content">
+          <p>정지된 화보나 기사 캡처 화면이 4초 이상 멈춰 있으면 시청자는 즉시 지루함을 느낍니다. 모든 스틸 이미지에 <strong>100% → 108% 미세 줌인(Zoom-in) 또는 패닝 효과</strong>를 걸어 살아 움직이는 느낌을 주세요. 또한 핵심 키워드만 화면 중앙에 세리프 폰트로 크게 띄워 시각적 환기를 주면 이탈률이 크게 줄어듭니다.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button type="button" class="acc-header magnetic">
+          <span>✦ 사운드 설계: '원본 육성 샌드위치 기법 &amp; 3단 BGM 변주'</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="acc-content">
+          <p>유튜버 목소리만 15분 내내 이어지면 단조롭습니다. <strong>3분마다 5~10초 분량의 스타 실제 인터뷰 육성이나 무대 숨소리</strong>를 삽입해 몰입감을 리셋하세요. BGM은 도입부(미스터리 앰비언트) → 위기 구간(낮은 첼로·피아노) → 클라이맥스(웅장한 스트링) 3단계로 분리해 감정선을 직접 조종해야 합니다.</p>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button type="button" class="acc-header magnetic">
+          <span>✦ 리서치 팁: '나무위키 대신 팬덤 아카이브와 옛날 지면 인터뷰 공략'</span>
+          <span class="acc-icon">+</span>
+        </button>
+        <div class="acc-content">
+          <p>누구나 아는 나무위키 요약본은 시청자가 이미 다 본 내용입니다. 잡지사(보그, W, 엘르 등)의 <strong>과거 롱폼 텍스트 인터뷰, 라디오 DJ 시절 코멘트, 팬들이 정리한 비하인드 타래</strong>에서 "당시엔 스쳐 지나갔지만 지금 보니 소름 돋는 말" 2~3개만 발굴해도 영상의 깊이가 완전히 달라집니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Copyright & Safety Table -->
+  <section id="copyright">
+    <div class="sec-header">
+      <span class="sec-kicker">Chapter 04 — Risk Management</span>
+      <h2 class="sec-title">수익 창출을 지키는 저작권·초상권 실무 안전 수칙</h2>
+      <p class="sec-desc">스타·셀럽 채널의 최대 리스크인 콘텐츠 ID 차단과 노란딱지를 피하는 기준입니다.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>소스 유형</th>
+            <th>안전 사용 기준</th>
+            <th>위험 요소 및 회피 팁</th>
+            <th>상태</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>방송·무대 클립</strong></td>
+            <td>비평·해설 목적의 <strong>3~5초 이내 짧은 컷</strong> 교차 편집</td>
+            <td>무편집 연속 재생 금지. 화면 비율 변형(액자 프레임) + 내레이션 필수 결합</td>
+            <td><span class="badge-warn">주의 편집</span></td>
+          </tr>
+          <tr>
+            <td><strong>음원·히트곡</strong></td>
+            <td>유튜브 공식 라이선스 라이브러리 또는 <strong>무드 BGM</strong> 사용</td>
+            <td>원곡 AR 5초 이상 삽입 시 즉시 저작권 수익 공유/차단 발생</td>
+            <td><span class="badge-warn">BGM 대체 권장</span></td>
+          </tr>
+          <tr>
+            <td><strong>화보·보도 사진</strong></td>
+            <td>출처(매체명·연도) 명시 후 <strong>변형·콜라주·줌인 연출</strong></td>
+            <td>단순 슬라이드쇼 지양. 텍스트 하이라이트 및 그래픽 레이어 추가</td>
+            <td><span class="badge-safe">안전 활용</span></td>
+          </tr>
+          <tr>
+            <td><strong>루머·사생활 이슈</strong></td>
+            <td>공식 입장문·판결문·언론 확인 팩트만 인용</td>
+            <td>확인되지 않은 찌라시 단정 표현 금지 (명예훼손 및 노란딱지 직결)</td>
+            <td><span class="badge-safe">팩트 중심 필수</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 5: Interactive Script Generator & Checklist -->
+  <section id="studio">
+    <div class="sec-header">
+      <span class="sec-kicker">Chapter 05 — Interactive Production Studio</span>
+      <h2 class="sec-title">실전 스타 롱폼 대본 뼈대 생성기 &amp; 제작 체크리스트</h2>
+      <p class="sec-desc">주인공 스타 이름과 포맷을 입력하고 버튼을 누르면 바로 사용할 수 있는 기획안이 생성됩니다.</p>
+    </div>
+
+    <div class="studio-grid">
+      <div class="studio-box">
+        <div class="form-group">
+          <label for="starName">주인공 스타 / 셀럽 이름</label>
+          <input type="text" id="starName" placeholder="예: 아이유, 김태리, 제니, 변우석 등" value="아이유">
+        </div>
+        <div class="form-group">
+          <label for="formatSelect">적용할 롱폼 포맷</label>
+          <select id="formatSelect">
+            <option value="docu">01. 시네마틱 인물 다큐형 (영광과 결핍의 서사)</option>
+            <option value="behind">02. 결정적 10분 비하인드형 (전설의 무대·사건 분석)</option>
+            <option value="rival">03. 라이벌·평행이론 비교형 (상반된 선택의 미학)</option>
+            <option value="reval">04. 추락과 재평가 추적형 (편견을 깬 역전 드라마)</option>
+            <option value="style">05. 스타일·아이코닉 아카이브형 (비주얼 세계관 해부)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="coreKeyword">핵심 갈등 / 반전 키워드</label>
+          <input type="text" id="coreKeyword" placeholder="예: 20번의 오디션 탈락, 무대 공포증 극복" value="무명 시절의 외면과 자작곡으로 증명한 정면 돌파">
+        </div>
+
+        <button type="button" class="btn-glam btn-primary magnetic" id="generateBtn" style="width:100%; justify-content:center;">
+          ✦ 맞춤 대본 타임라인 생성하기
+        </button>
+
+        <div class="check-list" id="prodChecklist">
+          <label class="check-item">
+            <input type="checkbox">
+            <span>초반 30초 안에 '가장 화려한 순간 vs 가장 힘든 순간' 대비 배치 완료</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox">
+            <span>나무위키 외 잡지 인터뷰·육성 클립 2개 이상 발굴 완료</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox">
+            <span>썸네일 카피 8자 이내 &amp; 좌우 표정 대비 구도 확정</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox">
+            <span>방송 클립 3~5초 컷 편집 및 저작권 BGM 분리 완료</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="studio-box">
+        <label style="display:block; color:var(--champagne); font-weight:700; margin-bottom:10px;">
+          생성된 롱폼 기획·대본 뼈대 (노션/메모장 복사 가능)
+        </label>
+        <textarea class="output-area" id="scriptOutput" readonly></textarea>
+        <div style="display:flex; align-items:center;">
+          <button type="button" class="btn-glam btn-secondary magnetic" id="copyBtn">
+            📋 클립보드에 전체 복사하기
+          </button>
+          <span class="toast-msg" id="copyToast">✓ 복사되었습니다! 노션이나 메모장에 붙여넣으세요.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  STARLIGHT EDITION — Celebrity &amp; Star Documentary Long-form Strategy Playbook
+</footer>
+
+<script>
+  (function () {
+    // 1. Custom Spotlight, Ring & Sparkle Mouse Effects
+    const spotlight = document.getElementById('cursor-spotlight');
+    const ring = document.getElementById('cursor-ring');
+    let lastSparkle = 0;
+
+    document.addEventListener('mousemove', function (e) {
+      const x = e.clientX;
+      const y = e.clientY;
+
+      if (spotlight) {
+        spotlight.style.left = x + 'px';
+        spotlight.style.top = y + 'px';
+      }
+      if (ring) {
+        ring.style.left = x + 'px';
+        ring.style.top = y + 'px';
+      }
+
+      // Subtle sparkle trail on fast movement
+      const now = Date.now();
+      if (now - lastSparkle > 95) {
+        lastSparkle = now;
+        const spark = document.createElement('span');
+        spark.className = 'sparkle-particle';
+        spark.textContent = Math.random() > 0.5 ? '✦' : '✧';
+        spark.style.left = (x + (Math.random() * 18 - 9)) + 'px';
+        spark.style.top = (y + (Math.random() * 18 - 9)) + 'px';
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 850);
+      }
+    });
+
+    // Hover state for interactive elements
+    const interactiveSelectors = 'a, button, input, select, textarea, .tilt-card, .check-item';
+    document.addEventListener('mouseover', function (e) {
+      if (e.target.closest(interactiveSelectors) && ring) {
+        ring.classList.add('active-hover');
+      }
+    });
+    document.addEventListener('mouseout', function (e) {
+      if (e.target.closest(interactiveSelectors) && ring) {
+        ring.classList.remove('active-hover');
+      }
+    });
+
+    // 2. 3D Tilt & Radial Glow on Cards
+    document.querySelectorAll('.tilt-card').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', function () {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // 3. Magnetic Button Subtle Pull
+    document.querySelectorAll('.magnetic').forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        const rect = el.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
+        el.style.transform = `translate(${dx}px, ${dy}px)`;
+      });
+      el.addEventListener('mouseleave', function () {
+        el.style.transform = 'translate(0px, 0px)';
+      });
+    });
+
+    // 4. Format Tabs Switching (Reliable Event Delegation)
+    const tabBar = document.getElementById('formatTabs');
+    if (tabBar) {
+      tabBar.addEventListener('click', function (e) {
+        const btn = e.target.closest('.format-tab');
+        if (!btn) return;
+
+        const targetId = btn.getAttribute('data-target');
+        document.querySelectorAll('.format-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.format-panel').forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        const targetPanel = document.getElementById(targetId);
+        if (targetPanel) {
+          targetPanel.classList.add('active');
+        }
+      });
+    }
+
+    // 5. Accordion Toggle (Reliable Event Delegation)
+    const accList = document.getElementById('accordionList');
+    if (accList) {
+      accList.addEventListener('click', function (e) {
+        const header = e.target.closest('.acc-header');
+        if (!header) return;
+
+        const item = header.closest('.acc-item');
+        if (item) {
+          item.classList.toggle('open');
+        }
+      });
+    }
+
+    // 6. Checklist Visual Strike-through
+    document.querySelectorAll('.check-item input[type="checkbox"]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        const parent = cb.closest('.check-item');
+        if (parent) {
+          parent.classList.toggle('checked', cb.checked);
+        }
+      });
+    });
+
+    // 7. Interactive Script Outline Generator & Copy
+    const starInput = document.getElementById('starName');
+    const formatSelect = document.getElementById('formatSelect');
+    const keywordInput = document.getElementById('coreKeyword');
+    const scriptOutput = document.getElementById('scriptOutput');
+    const generateBtn = document.getElementById('generateBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const copyToast = document.getElementById('copyToast');
+
+    const templates = {
+      docu: (star, kw) => `[스타 시네마틱 다큐 기획안] 주인공: ${star}
+■ 핵심 서사 키워드: ${kw}
+■ 권장 러닝타임: 16~20분
+
+1. [00:00~00:45] 콜드 오픈 (극단 대비 후킹)
+- 화면: ${star}의 가장 화려한 전성기 무대/수상 컷 → 즉시 흑백 전환 후 고독했던 과거 인터뷰 육성
+- 내레이션: "모두가 ${star}의 화려한 현재만 기억하지만, 정작 이 사람이 버텨낸 '${kw}'의 시간은 잘 알지 못합니다."
+
+2. [00:45~05:30] 1막: 결핍과 외면의 시기
+- 당시 업계의 냉혹한 평가와 ${star}가 마주했던 현실적 한계 정리
+- 핵심 자료: 무명 시절 잡지 인터뷰 문구 하이라이트 + 3.5초 컷 리듬 편집
+
+3. [05:30~13:00] 2막: 운명을 바꾼 결정적 선택
+- '${kw}'을 정면 돌파하게 만든 단 하나의 작품/곡 제작 비화
+- 동료 및 스태프가 증언하는 ${star}의 집요한 디테일 삽입
+
+4. [13:00~17:30] 3막: 대체 불가능한 아이콘이 되기까지
+- 과거 복선(예전 인터뷰의 다짐) 회수 + 시청자에게 여운을 남기는 엔딩 질문`,
+
+      behind: (star, kw) => `[결정적 10분 비하인드 기획안] 주인공: ${star}
+■ 핵심 사건: ${kw}
+■ 권장 러닝타임: 11~14분
+
+1. [00:00~00:40] 하이라이트 줌인 후킹
+- 화면: 레전드로 남은 3초 장면을 슬로우 모션으로 확대
+- 내레이션: "${star}의 인생을 바꾼 단 10분, 이 표정 뒤에 숨겨진 '${kw}'의 전말을 추적합니다."
+
+2. [00:40~04:30] 사건 발생 24시간 전
+- 무대/촬영 직전까지 벌어졌던 긴박한 변수와 위기 상황 타임라인 재구성
+
+3. [04:30~09:30] 프레임 단위 디테일 해석
+- 대중이 놓쳤던 손짓, 눈빛, 애드리브가 왜 신의 한 수였는지 3가지 포인트로 해부
+
+4. [09:30~12:00] 후폭풍과 업계의 재평가
+- 이 사건 이후 달라진 ${star}의 위상과 후배들에게 미친 영향력 요약`,
+
+      rival: (star, kw) => `[라이벌·평행이론 비교 기획안] 중심 인물: ${star}
+■ 핵심 비교 축: ${kw}
+■ 권장 러닝타임: 14~18분
+
+1. [00:00~00:50] 데칼코마니 분할 오프닝
+- 화면: 좌우 분할 화면으로 같은 출발선에서 서로 다른 길을 택한 ${star}와 라이벌의 현재 대비
+- 내레이션: "같은 시대를 연 두 스타, 하지만 '${kw}' 앞에서 두 사람의 선택은 정반대였습니다."
+
+2. [00:50~06:30] ${star}의 전략: 본질과 정면 돌파
+- 위기 상황에서 ${star}가 선택한 승부수와 그로 인해 얻은 독보적 타이틀 분석
+
+3. [06:30~12:00] 비교 대상의 전략: 확장과 변주
+- 정반대의 길을 택해 또 다른 정점을 찍은 비교 대상의 결정적 터닝 포인트
+
+4. [12:00~15:30] 시대의 아이콘이 된 공통 DNA
+- 다른 궤적 끝에서 결국 정상을 차지한 두 스타의 핵심 성공 법칙 도출`,
+
+      reval: (star, kw) => `[추락과 재평가 추적 기획안] 주인공: ${star}
+■ 핵심 반전 포인트: ${kw}
+■ 권장 러닝타임: 15~19분
+
+1. [00:00~00:45] 고정관념 타격 오프닝
+- 내레이션: "한때 모두가 끝났다고 말했던 ${star}, 10년 뒤 대중이 다시 이 이름에 열광하는 진짜 이유."
+
+2. [00:45~06:00] 오해와 침묵의 시간 팩트 체크
+- '${kw}' 당시 언론 보도와 실제 비하인드의 간극을 객관적 자료로 재조명
+
+3. [06:00~13:00] 보이지 않는 곳에서 갈고닦은 무기
+- 공백기 동안 묵묵히 내공을 쌓아 올린 구체적 일화 및 육성 코멘트 배치
+
+4. [13:00~17:00] 역주행과 완벽한 재평가
+- 대중의 시선을 단숨에 뒤집은 결정적 장면과 울림 있는 엔딩 메시지`,
+
+      style: (star, kw) => `[스타일·아이코닉 아카이브 기획안] 주인공: ${star}
+■ 핵심 미학 키워드: ${kw}
+■ 권장 러닝타임: 12~15분
+
+1. [00:00~00:40] 아이코닉 룩 몽타주
+- 화면: 비트에 맞춰 빠르게 전환되는 ${star}의 레전드 레드카펫·화보 5컷
+- 내레이션: "단순히 예쁜 것을 넘어 하나의 장르가 된 ${star}, '${kw}' 스타일의 비밀을 해부합니다."
+
+2. [00:40~05:30] 시그니처 비주얼 공식 3가지
+- 실루엣, 컬러 매치, 헤어·메이크업 디테일 등 대체 불가 분위기를 만드는 핵심 규칙 분석
+
+3. [05:30~10:30] 콘셉트 진화 연대기
+- 데뷔 초 이미지에서 시대의 스타일 아이콘으로 거듭난 영리한 이미지 브랜딩 과정
+
+4. [10:30~14:00] 글로벌 트렌드 파급력
+- 완판 신화와 하이엔드 브랜드가 ${star}를 선택할 수밖에 없었던 이유 정리`
+    };
+
+    function updateScript() {
+      const star = (starInput.value || '스타').trim();
+      const fmt = formatSelect.value || 'docu';
+      const kw = (keywordInput.value || '결정적 터닝 포인트').trim();
+      scriptOutput.value = templates[fmt](star, kw);
+    }
+
+    if (generateBtn) {
+      generateBtn.addEventListener('click', updateScript);
+    }
+    if (formatSelect) {
+      formatSelect.addEventListener('change', updateScript);
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        scriptOutput.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(scriptOutput.value).catch(() => document.execCommand('copy'));
+        } else {
+          document.execCommand('copy');
+        }
+        copyToast.classList.add('show');
+        setTimeout(() => copyToast.classList.remove('show'), 2600);
+      });
+    }
+
+    // Initialize default script on load
+    updateScript();
+  })();
+</script>
+</body>
+</html>
