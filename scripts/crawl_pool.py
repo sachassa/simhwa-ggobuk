@@ -121,6 +121,17 @@ LONG_SEEDS = {
               ["small business ideas", "startup failure lessons", "how to start online business"]),
     "철학·인문": (["철학 인생 조언", "니체 쇼펜하우어 명언", "인문학 강의 요약"],
               ["philosophy explained", "Nietzsche wisdom", "meaning of life philosophy"]),
+    # 2026-12-05 아침 신규 5개
+    "📖 웹툰·만화 요약": (["웹툰 요약", "만화 결말 요약", "웹툰 몰아보기"],
+                    ["manhwa recap", "webtoon recap", "manga ending explained"]),
+    "🎵 음악·작곡·비트메이킹": (["작곡 독학", "비트메이킹", "AI 작곡"],
+                       ["how to make a beat", "music production tutorial", "song breakdown"]),
+    "✈️ 항공·사고 분석": (["항공사고 분석", "비행기 추락 사고", "블랙박스 항공"],
+                    ["air crash investigation explained", "aviation accident analysis", "pilot error crash"]),
+    "🏛️ 건축·도시 이야기": (["건축가 이야기", "도시 설계 비밀", "세계 건축물 이야기"],
+                     ["architecture explained", "why cities look like this", "building design secrets"]),
+    "🧶 뜨개·바느질 DIY": (["뜨개 초보", "코바늘 가방 만들기", "바느질 수선"],
+                     ["crochet for beginners", "sewing tutorial beginner", "knitting tutorial"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -211,6 +222,16 @@ SHORTS_SEEDS_BY_CAT = {
               ["meditation #shorts", "healing #shorts", "mindfulness #shorts"]),
     "유튜브·크리에이터": (["유튜브 수익 #shorts", "유튜브 알고리즘 #shorts", "구독자 늘리기 #shorts"],
                    ["youtube growth #shorts", "youtube tips #shorts", "content creator #shorts"]),
+    "📖 웹툰·만화 요약": (["웹툰 요약 #shorts", "만화 요약 #shorts", "로판 웹툰 #shorts"],
+                    ["manhwa recap #shorts", "webtoon recap #shorts", "manga recap #shorts"]),
+    "🎵 음악·작곡·비트메이킹": (["비트메이킹 #shorts", "작곡 #shorts", "AI 노래 #shorts"],
+                       ["how to make a beat #shorts", "music producer #shorts", "beat making #shorts"]),
+    "✈️ 항공·사고 분석": (["항공사고 #shorts", "비행기 사고 #shorts", "조종사 실수 #shorts"],
+                    ["plane crash #shorts", "aviation #shorts", "air crash #shorts"]),
+    "🏛️ 건축·도시 이야기": (["건축 #shorts", "도시 설계 #shorts", "세계 건축물 #shorts"],
+                     ["architecture #shorts", "city design #shorts", "building facts #shorts"]),
+    "🧶 뜨개·바느질 DIY": (["뜨개 #shorts", "바느질 #shorts", "코바늘 #shorts"],
+                     ["crochet #shorts", "sewing #shorts", "knitting #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
