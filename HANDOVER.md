@@ -146,9 +146,16 @@ simhwa-ggobuk/
 │   ├─ api_precollect.py       2시간마다 search.list 발굴 + videos/channels 실측 → Supabase
 │   ├─ track_72h.py            72시간 추적 + VPH 꺾임 자동 제외
 │   ├─ save_daily_rankings.py  회차 JSON → Supabase daily_rankings (날짜별·탭별 순위 + 전일 순위 변동)
+│   ├─ sync_strategies.py      strategy/index.html·playbooks.js → Supabase strategies (전략·플레이북 멱등 upsert)
 │   ├─ db_heartbeat.py         스크립트 완료 시각을 Supabase sync_status 에 기록(화면 상단 `🔄 DB 갱신`)
 │   ├─ sql/create_sync_status.sql      sync_status 생성 DDL(1회 실행용)
-│   └─ sql/create_daily_rankings.sql   daily_rankings 생성 DDL(1회 실행용)
+│   ├─ sql/create_daily_rankings.sql   daily_rankings 생성 DDL(1회 실행용)
+│   ├─ sql/create_reset_member_password.sql  비밀번호 초기화 RPC DDL
+│   └─ sql/create_strategies.sql       strategies 생성 DDL(1회 실행용)
+├─ strategy/                   `🧭 전략` 화면 (별도 페이지)
+│   ├─ index.html              전략 카드(방구석 17 · 해외 6)·체크리스트·탭·진행률, 뒤에서 Supabase strategies 반영
+│   ├─ playbooks.js            롱폼 포맷 확장·스타·셀럽 플레이북 데이터/렌더 (LF·STAR·STAR_TPL·STAR_FMT_OPTS)
+│   └─ playbooks.css           플레이북 탭 전용 스타일
 └─ .github/workflows/crawl-24h.yml
 ```
 
@@ -796,7 +803,7 @@ SBS 뉴스 · KBS · MBC · JTBC · YTN · 연합뉴스 · 서울경제TV · KTV
 
 ## 8. DB 스키마 & 데이터 적재
 
-Supabase 프로젝트 테이블 9개(2026-12-04 OpenAPI 실측, `daily_rankings`·`sync_status` 추가). 컬럼은 **실제 타입 그대로**다.
+Supabase 프로젝트 테이블 10개(2026-12-04 OpenAPI 실측, `daily_rankings`·`sync_status`·`strategies` 추가). 컬럼은 **실제 타입 그대로**다.
 
 ### 8.1 테이블
 
@@ -850,6 +857,16 @@ sync_status(
   source text,               -- 같은 값(사람이 읽는 출처명)
   last_updated_at timestamptz,  -- 마지막 실행 완료 시각(UTC 저장, 화면에서 KST 변환)
   detail jsonb               -- {"status":"ok","at_kst":"…","rows":260, …} 회차 상세
+)
+
+-- `🧭 전략` 화면 데이터 — 카드·플레이북을 카테고리별로 구분 (2026-12-04 추가)
+strategies(
+  id text,                   -- PK = a1~a17 / g1~g6 / pb_longform / pb_star
+  category text,             -- bang | global | playbook_longform | playbook_star  (rule 은 화면·DB 모두 제외)
+  category_label text, sort_order int, title text, subtitle text,
+  video_id text, video_url text,
+  payload jsonb,             -- 카드: catCls·badges·kv·ck·linkLabel / 플레이북: sections·extras 전체
+  updated_at timestamptz
 )
 ```
 
@@ -1052,6 +1069,49 @@ grant all on public.daily_rankings to service_role;   -- 없으면 REST가 403(4
 - 전일: `daily_rankings`에 적재된 날짜 중 오늘보다 작은 **가장 최근 회차**(달력상 어제가 아님). 전일 같은 탭에 같은 영상이 있으면 `rank_diff`, 없으면 그 이전 회차 등장 여부로 `NEW`/`REENTRY`.
 - RLS는 **켜고 정책 없음**: publishable 키로는 읽기·쓰기 불가, `secret_key`(service_role)는 통과. 화면에서 읽어야 하면 파일 주석의 select 정책을 실행한다.
 - 2026-12-04 백필 완료: `2026-12-02` 210행 + `2026-12-03` 232행 = **442행**(재실행해도 upsert로 같은 442행). 12-03은 12-02 대비 `UP 4 · DOWN 7 · NEW 221`(두 회차 모두 카드에 뜬 영상이 12편뿐이라 대부분 NEW).
+
+### 8.9 `strategies` — `🧭 전략` 화면 데이터 (2026-12-04 구축)
+
+`🧭 전략` 화면의 전략 카드와 플레이북을 **카테고리별로 구분해** 담는 표다. 원본은 저장소의 `strategy/index.html`(`var STRATS`)·`strategy/playbooks.js`(`var LF`·`STAR`·`STAR_TPL`·`STAR_FMT_OPTS`)이고, 스크립트가 그 리터럴을 그대로 읽어 올리므로 **화면과 DB가 같은 한 벌의 데이터**를 쓴다.
+
+```sql
+create table if not exists public.strategies (
+  id text primary key, category text not null, category_label text not null,
+  sort_order int not null, title text not null, subtitle text,
+  video_id text, video_url text,
+  payload jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+create index if not exists strategies_cat_order on public.strategies (category, sort_order);
+alter table public.strategies enable row level security;
+create policy strategies_public_read on public.strategies
+  for select to anon, authenticated using (true);
+grant select on public.strategies to anon, authenticated;
+grant all on public.strategies to service_role;
+```
+
+- DDL 원본: `scripts/sql/create_strategies.sql` (`if not exists` — 다시 실행해도 안전).
+- 적재: **`python3 scripts/sync_strategies.py`** — 화면 데이터를 고친 **뒤에** 매번 돌린다.
+  - `--dry-run` 추출 결과 표만, `--check` DB와 비교만, `--prune` 화면에서 빠진 id를 DB에서도 삭제.
+  - **멱등**: 내용이 같은 행은 건드리지 않고 바뀐 행만 `updated_at = now()`로 덮는다(재실행 시 `새로·변경 0행`).
+  - 끝나면 `sync_status`에 `sync_strategies` 하트비트(`{rows, changed, categories}`)를 남긴다.
+- 카테고리(2026-12-04 다워니님 지시로 `rule`=실전 판독 기준 b1·b2는 **화면에서도 DB에서도 제외**):
+
+  | category | category_label | 행 |
+  |---|---|---|
+  | `bang` | 방구석 크리에이터 | a1~a17 (17) |
+  | `global` | 🌍 해외 크리에이터 전략 | g1~g6 (6) |
+  | `playbook_longform` | 🎬 롱폼 포맷 확장 | pb_longform (1) |
+  | `playbook_star` | 🌟 스타·셀럽 플레이북 | pb_star (1) |
+  | **합계** | | **25행** (체크리스트 93개) |
+
+- `payload` 구조
+  - 카드: `{catCls, badges[{t,cls}], kv[[라벨, HTML값]…], ck[체크문구…], linkLabel, origin}`
+  - 플레이북: `{playbook, var, sections(원본 데이터 전체), extras{STAR_TPL, STAR_FMT_OPTS}, origin}` — `STAR_TPL`의 `${star}`·`${kw}`는 생성기 자리표시자 그대로 보존한다.
+- 권한: **공개 읽기**(anon·authenticated SELECT), 쓰기는 `service_role`. 2026-12-04 실측 — publishable 키 GET 200, POST 401(`42501`), secret 키 upsert 정상.
+- 화면 연동(`strategy/index.html`): 내장 `STRATS`로 **즉시 렌더** → 뒤에서 `strategies`를 publishable 키로 조회 → 행이 내장보다 적으면(DB가 뒤처짐) 내장 유지, 내용이 다르면 DB 최신본으로 다시 렌더. 푸터 `.dbsync`에 `🗄️ Supabase DB · 전략 23개 · 플레이북 2개 · MM.DD HH:MM KST 갱신`을 표시하고, 조회 실패 시 줄을 숨긴다.
+- `h1`의 `전략 N가지`는 `STRATS.length + 플레이북 탭 수`(현재 23+2=25), 히어로의 `N개 카드 · M개 체크 · 플레이북 K`도 데이터에서 매번 다시 센다(하드코딩 없음).
+- 새 전략을 추가하는 순서: ① `strategy/index.html`(또는 `playbooks.js`)에 카드/플레이북 추가 → ② `python3 scripts/sync_strategies.py` → ③ 커밋·푸시 → ④ 라이브에서 푸터 DB 줄이 새 숫자로 바뀌는지 확인.
 
 ### 8.8 인증·보관함 구조
 
@@ -1276,6 +1336,8 @@ PY
 | 12-04 | **크롤 워크플로 `concurrency` + 푸시 전 `pull --rebase`** | 봇·세션 푸시 충돌 방지 |
 | 12-04 | **배수 하한 = 구독자 대비 3배 이상(전 탭)** — 빈 카테고리가 남을 때만 가입 1년 이내 신생채널 **2~2.9배** 보조 허용(`3배 미만` 배지) | "추천으로 해" — 11-30 "하한 없음"을 뒤집은 다워니님 확정. 평작 유입 차단 |
 | 12-04 | **`🧭 전략` 메뉴 + `strategy/` 화면 신설** — 실전 판독 기준·발굴 루틴·크리에이터 사례(백 투 더 AI·도감) 7카드 · 영상별 체크리스트 31개(localStorage 저장·카드별 초기화·진행률) | "전략메뉴에 추가해죠 … 체크리스트도 같이 넣어줘 각 영상별로" |
+| 12-04 | **`🧭 전략` 화면 재구성 — 방구석 크리에이터 17 · 🌍 해외 크리에이터 6 · 🎬 롱폼 포맷 확장 · 🌟 스타·셀럽 플레이북(탭)**. `실전 판독 기준`(b1·b2)은 화면에서 제외 | 다워니님 지시 — 실전 판독 기준은 빼라는 지시 |
+| 12-04 | **Supabase `strategies` 테이블 + `scripts/sync_strategies.py`** — 전략·플레이북을 카테고리별로 구분 저장(공개 읽기). 적재 대상은 `bang` 17 · `global` 6 · `playbook_longform` 1 · `playbook_star` 1 = 25행, `rule` 은 넣지 않는다 | "전략 데이터 DB 구분 저장 및 연동" |
 
 ---
 
