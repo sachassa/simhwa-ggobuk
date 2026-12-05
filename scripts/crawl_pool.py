@@ -132,6 +132,17 @@ LONG_SEEDS = {
                      ["architecture explained", "why cities look like this", "building design secrets"]),
     "🧶 뜨개·바느질 DIY": (["뜨개 초보", "코바늘 가방 만들기", "바느질 수선"],
                      ["crochet for beginners", "sewing tutorial beginner", "knitting tutorial"]),
+    # 2026-12-06 아침 신규 5개
+    "🔨 목공·DIY 제작": (["목공 DIY 만들기", "원목 가구 제작", "목공 기계 사용법"],
+                     ["woodworking build project", "diy furniture build", "woodworking joinery"]),
+    "🧩 퍼즐·수학 문제": (["수학 퍼즐 문제 풀이", "성냥개비 퍼즐", "두뇌 퀴즈 문제"],
+                     ["math puzzle solution", "matchstick puzzle", "logic riddle brain teaser"]),
+    "👨‍💻 코딩·프로그래밍": (["코딩 독학 파이썬", "프로그래밍 입문 강의", "코딩 프로젝트 만들기"],
+                        ["coding project tutorial", "learn python beginner", "build app from scratch"]),
+    "🏺 고고학·발굴": (["고고학 발굴 유물", "고대 유물 미스터리", "무덤 발굴 이야기"],
+                   ["archaeology discovery", "ancient artifact found", "lost civilization found"]),
+    "🃏 카드·피규어 수집": (["포켓몬 카드 개봉", "카드 뽑기 수집", "피규어 언박싱"],
+                      ["pokemon card opening", "trading card collection", "figure unboxing haul"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -232,6 +243,16 @@ SHORTS_SEEDS_BY_CAT = {
                      ["architecture #shorts", "city design #shorts", "building facts #shorts"]),
     "🧶 뜨개·바느질 DIY": (["뜨개 #shorts", "바느질 #shorts", "코바늘 #shorts"],
                      ["crochet #shorts", "sewing #shorts", "knitting #shorts"]),
+    "🔨 목공·DIY 제작": (["목공 #shorts", "가구 만들기 #shorts", "DIY 목공 #shorts"],
+                     ["woodworking #shorts", "diy wood #shorts", "satisfying woodworking #shorts"]),
+    "🧩 퍼즐·수학 문제": (["수학 퍼즐 #shorts", "퀴즈 문제 #shorts", "두뇌 게임 #shorts"],
+                     ["math puzzle #shorts", "riddle #shorts", "brain teaser #shorts"]),
+    "👨‍💻 코딩·프로그래밍": (["코딩 #shorts", "파이썬 #shorts", "코딩 팁 #shorts"],
+                        ["coding #shorts", "programming #shorts", "python tips #shorts"]),
+    "🏺 고고학·발굴": (["고고학 #shorts", "유물 #shorts", "발굴 #shorts"],
+                   ["archaeology #shorts", "ancient artifact #shorts", "lost civilization #shorts"]),
+    "🃏 카드·피규어 수집": (["포켓몬 카드 #shorts", "카드 개봉 #shorts", "피규어 #shorts"],
+                      ["pokemon cards #shorts", "card opening #shorts", "figure collection #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
