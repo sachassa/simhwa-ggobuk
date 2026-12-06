@@ -143,6 +143,17 @@ LONG_SEEDS = {
                    ["archaeology discovery", "ancient artifact found", "lost civilization found"]),
     "🃏 카드·피규어 수집": (["포켓몬 카드 개봉", "카드 뽑기 수집", "피규어 언박싱"],
                       ["pokemon card opening", "trading card collection", "figure unboxing haul"]),
+    # 2026-12-07 아침 신규 5개
+    "🎨 그림·드로잉": (["그림 그리기 강좌", "드로잉 과정", "수채화 그리기"],
+                     ["drawing tutorial", "speedpaint process", "digital art timelapse"]),
+    "🏗️ 중장비·건설": (["중장비 작업", "굴착기 작업", "건설 현장"],
+                     ["heavy equipment operation", "excavator working", "construction site"]),
+    "🦕 공룡·고생물": (["공룡 이야기", "고생물 화석", "공룡 멸종"],
+                     ["paleontology discovery", "dinosaur documentary", "prehistoric animals"]),
+    "☕ 커피·홈카페": (["홈카페 레시피", "커피 추출", "핸드드립"],
+                     ["home barista", "espresso dial in", "coffee brewing"]),
+    "🚂 철도·기차": (["기차 운전실 풍경", "철도 이야기", "지하철 노선"],
+                    ["train cab view", "railway history", "train driver view"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -253,6 +264,17 @@ SHORTS_SEEDS_BY_CAT = {
                    ["archaeology #shorts", "ancient artifact #shorts", "lost civilization #shorts"]),
     "🃏 카드·피규어 수집": (["포켓몬 카드 #shorts", "카드 개봉 #shorts", "피규어 #shorts"],
                       ["pokemon cards #shorts", "card opening #shorts", "figure collection #shorts"]),
+    # 2026-12-07 아침 신규 5개
+    "🎨 그림·드로잉": (["그림 그리기 #shorts", "드로잉 #shorts", "수채화 #shorts"],
+                     ["drawing #shorts", "speedpaint #shorts", "art tutorial #shorts"]),
+    "🏗️ 중장비·건설": (["굴착기 #shorts", "중장비 #shorts", "건설 #shorts"],
+                     ["excavator #shorts", "heavy equipment #shorts", "construction #shorts"]),
+    "🦕 공룡·고생물": (["공룡 #shorts", "화석 #shorts", "고생물 #shorts"],
+                     ["dinosaur #shorts", "paleontology #shorts", "fossil #shorts"]),
+    "☕ 커피·홈카페": (["홈카페 #shorts", "커피 #shorts", "라떼 #shorts"],
+                     ["coffee #shorts", "home barista #shorts", "espresso #shorts"]),
+    "🚂 철도·기차": (["기차 #shorts", "철도 #shorts", "지하철 #shorts"],
+                    ["train #shorts", "railway #shorts", "subway #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
