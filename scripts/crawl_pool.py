@@ -154,6 +154,16 @@ LONG_SEEDS = {
                      ["home barista", "espresso dial in", "coffee brewing"]),
     "🚂 철도·기차": (["기차 운전실 풍경", "철도 이야기", "지하철 노선"],
                     ["train cab view", "railway history", "train driver view"]),
+    "🏕️ 캠핑·차박": (["차박 캠핑", "캠핑 장비 리뷰", "오토캠핑 세팅"],
+                   ["car camping setup", "camping gear review", "overlanding build"]),
+    "💎 주얼리·명품 감정": (["명품 감정", "금 시세 감정", "주얼리 제작 과정"],
+                       ["jewelry appraisal", "gold testing", "luxury authentication"]),
+    "🧼 세차·디테일링": (["세차 디테일링", "셀프세차", "자동차 광택 복원"],
+                    ["car detailing", "satisfying car wash", "paint correction"]),
+    "📸 사진·카메라": (["카메라 사진 강좌", "스마트폰 카메라 설정", "사진 구도"],
+                   ["photography tips", "camera settings guide", "mobile photography"]),
+    "⚙️ 제조·생산 과정": (["제조 과정", "공장 생산 과정", "제품 만드는 과정"],
+                      ["how it is made factory", "factory production process", "mass production"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -275,6 +285,16 @@ SHORTS_SEEDS_BY_CAT = {
                      ["coffee #shorts", "home barista #shorts", "espresso #shorts"]),
     "🚂 철도·기차": (["기차 #shorts", "철도 #shorts", "지하철 #shorts"],
                     ["train #shorts", "railway #shorts", "subway #shorts"]),
+    "🏕️ 캠핑·차박": (["차박 #shorts", "캠핑 #shorts", "캠핑 요리 #shorts"],
+                   ["car camping #shorts", "camping #shorts", "camp setup #shorts"]),
+    "💎 주얼리·명품 감정": (["명품 감정 #shorts", "금 감정 #shorts", "주얼리 #shorts"],
+                       ["jewelry appraisal #shorts", "gold test #shorts", "luxury fake #shorts"]),
+    "🧼 세차·디테일링": (["세차 #shorts", "셀프세차 #shorts", "광택 #shorts"],
+                    ["car detailing #shorts", "car wash #shorts", "satisfying wash #shorts"]),
+    "📸 사진·카메라": (["카메라 #shorts", "사진 잘 찍는 법 #shorts", "인생샷 #shorts"],
+                   ["photography #shorts", "camera tips #shorts", "photo hacks #shorts"]),
+    "⚙️ 제조·생산 과정": (["제조 과정 #shorts", "공장 #shorts", "만드는 과정 #shorts"],
+                      ["how it's made #shorts", "factory #shorts", "production line #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
