@@ -164,6 +164,16 @@ LONG_SEEDS = {
                    ["photography tips", "camera settings guide", "mobile photography"]),
     "⚙️ 제조·생산 과정": (["제조 과정", "공장 생산 과정", "제품 만드는 과정"],
                       ["how it is made factory", "factory production process", "mass production"]),
+    "🚜 농업·스마트팜": (["농사 수확 현장", "농기계 작업", "스마트팜 재배"],
+                     ["modern farming harvest", "farm machine working", "smart farm automation"]),
+    "📱 스마트폰 꿀팁": (["스마트폰 숨은 기능", "갤럭시 설정 꿀팁", "아이폰 활용법"],
+                     ["smartphone hidden features", "android tips tricks", "iphone settings tips"]),
+    "🐝 양봉·벌꿀": (["양봉 벌통 관리", "벌꿀 채취", "양봉 초보"],
+                  ["beekeeping honey harvest", "wild honey harvest", "beekeeping beginner"]),
+    "🚚 트럭·운송": (["트럭 기사 하루", "화물차 운전", "트레일러 운송"],
+                  ["truck driver pov", "trucking life", "semi truck driving"]),
+    "🖨️ 3D 프린팅": (["3D 프린터 출력", "3D 프린팅 피규어", "3D 모델링 출력"],
+                   ["3d printing timelapse", "3d printed figure", "3d printer build"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -295,6 +305,16 @@ SHORTS_SEEDS_BY_CAT = {
                    ["photography #shorts", "camera tips #shorts", "photo hacks #shorts"]),
     "⚙️ 제조·생산 과정": (["제조 과정 #shorts", "공장 #shorts", "만드는 과정 #shorts"],
                       ["how it's made #shorts", "factory #shorts", "production line #shorts"]),
+    "🚜 농업·스마트팜": (["농사 #shorts", "농기계 #shorts", "수확 #shorts"],
+                     ["farming #shorts", "harvest #shorts", "agriculture #shorts"]),
+    "📱 스마트폰 꿀팁": (["스마트폰 꿀팁 #shorts", "휴대폰 설정 #shorts", "핸드폰 기능 #shorts"],
+                     ["phone tips #shorts", "smartphone hacks #shorts", "android tricks #shorts"]),
+    "🐝 양봉·벌꿀": (["양봉 #shorts", "벌꿀 #shorts", "벌통 #shorts"],
+                  ["beekeeping #shorts", "honey harvest #shorts", "beehive #shorts"]),
+    "🚚 트럭·운송": (["트럭 #shorts", "화물차 #shorts", "운송 #shorts"],
+                  ["truck #shorts", "trucking #shorts", "truck driver #shorts"]),
+    "🖨️ 3D 프린팅": (["3D 프린터 #shorts", "3D 프린팅 #shorts", "출력물 #shorts"],
+                   ["3d printing #shorts", "3d printed #shorts", "3d printer #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
