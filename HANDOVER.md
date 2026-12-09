@@ -1134,6 +1134,19 @@ curl -s "$SB_URL/rest/v1/videos?select=vid,card_json->>pass_status&card_json->>a
 
 - 2026-12-04 01:10 기준: `videos` 신규 후보에서 **37편 검수 완료**(통과 27 / 탈락 10, 스토리보드 13 + 4컷 24), 12-03 보고 수록분 **130행 백필** 완료. 미분석 잔여 838행.
 
+#### 8.3-2 화면이 읽는 `card_json` 최상위 키 (2026-12-10 실측)
+
+화면(`index.html` `window.Live`)은 `card_json->>pass_status=eq.pass`로 행을 고르고 `card_json->>analyzed_at`(최상위), `card_json->>mult`(최상위)를 읽는다. `analysis` **안에만** `pass_status`·`analyzed_at`을 넣으면 화면은 **0편**으로 보인다. 2026-12-10 회차에서 이 때문에 한 번 비었다가, 아래처럼 최상위에도 같이 넣어 해결했다.
+
+```json
+{ "pass_status":"pass", "analyzed_at":"2026-12-10T06:45:00+09:00", "analyzed_by":"pickle",
+  "mult": 3509.6, "ch": "채널명",
+  "api": {...}, "channel": {...},
+  "analysis": { "pass_status":"pass", "views_mult":3509.6, "cat_content":"분야", "why":{...}, ... } }
+```
+
+또한 화면은 `videos.title` 컬럼을 제목으로 쓰고(없으면 vid가 제목 자리에 찍힌다), `videos.published_at`·`card_json.api.snippet.publishedAt`·`card_json.channel.snippet.publishedAt`이 없으면 자격 계산에서 빠진다. 판독 통과 행은 이 세 값과 `title`을 반드시 채운다.
+
 ### 8.4 payload 크기 관리
 
 - 실측: 2026-12-02 4.95MB, 2026-12-03 2.35MB. **5MB에 가까워지면 모바일 첫 로딩이 눈에 띄게 느려진다.**
