@@ -174,6 +174,16 @@ LONG_SEEDS = {
                   ["truck driver pov", "trucking life", "semi truck driving"]),
     "🖨️ 3D 프린팅": (["3D 프린터 출력", "3D 프린팅 피규어", "3D 모델링 출력"],
                    ["3d printing timelapse", "3d printed figure", "3d printer build"]),
+    "🧾 세금·연말정산": (["연말정산 환급", "종합소득세 절세", "상속세 증여세 절세"],
+                   ["tax refund explained", "how income tax works", "tax saving strategies"]),
+    "🧴 뷰티·화장품 성분": (["화장품 성분 분석", "피부과 화장품 추천", "앰플 성분"],
+                    ["skincare ingredients explained", "cosmetic chemistry", "dermatologist skincare"]),
+    "⚰️ 상속·유언·장례": (["상속 유언 재산분할", "장례 절차 비용", "유산 상속 소송"],
+                   ["estate planning explained", "inheritance law explained", "funeral costs explained"]),
+    "🛠️ 공구·전동공구": (["전동공구 비교", "공구 리뷰", "임팩 드릴 비교"],
+                    ["power tool comparison", "tool review torture test", "best impact driver"]),
+    "🌋 재난·자연재해 분석": (["지진 대피 방법", "태풍 경로 분석", "화산 폭발"],
+                      ["earthquake simulation", "how tsunami forms", "volcano eruption explained"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -315,6 +325,16 @@ SHORTS_SEEDS_BY_CAT = {
                   ["truck #shorts", "trucking #shorts", "truck driver #shorts"]),
     "🖨️ 3D 프린팅": (["3D 프린터 #shorts", "3D 프린팅 #shorts", "출력물 #shorts"],
                    ["3d printing #shorts", "3d printed #shorts", "3d printer #shorts"]),
+    "🧾 세금·연말정산": (["연말정산 #shorts", "세금 환급 #shorts", "절세 꿀팁 #shorts"],
+                   ["tax tips #shorts", "tax refund #shorts", "tax explained #shorts"]),
+    "🧴 뷰티·화장품 성분": (["화장품 성분 #shorts", "피부과 꿀팁 #shorts", "스킨케어 #shorts"],
+                    ["skincare science #shorts", "skincare ingredients #shorts", "beauty science #shorts"]),
+    "⚰️ 상속·유언·장례": (["상속 #shorts", "유언 #shorts", "장례 #shorts"],
+                   ["estate planning #shorts", "inheritance #shorts", "funeral #shorts"]),
+    "🛠️ 공구·전동공구": (["전동공구 #shorts", "공구 리뷰 #shorts", "드릴 #shorts"],
+                    ["power tools #shorts", "tool review #shorts", "impact driver #shorts"]),
+    "🌋 재난·자연재해 분석": (["지진 #shorts", "태풍 #shorts", "화산 #shorts"],
+                      ["earthquake #shorts", "tsunami #shorts", "volcano #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
