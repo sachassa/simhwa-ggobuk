@@ -184,6 +184,17 @@ LONG_SEEDS = {
                     ["power tool comparison", "tool review torture test", "best impact driver"]),
     "🌋 재난·자연재해 분석": (["지진 대피 방법", "태풍 경로 분석", "화산 폭발"],
                       ["earthquake simulation", "how tsunami forms", "volcano eruption explained"]),
+    # 2026-12-11 아침 신규 5개
+    "🚁 드론·FPV 항공촬영": (["드론 항공촬영", "FPV 드론 비행", "드론 풍경 영상"],
+                     ["FPV drone freestyle", "drone cinematic footage", "drone shot"]),
+    "🧰 고장 수리·복원": (["고장난 물건 복원", "오래된 기계 수리", "복원 과정"],
+                   ["restoration broken", "repair restoration", "restoring old"]),
+    "🎩 마술·카드 트릭": (["마술 배우기", "카드 마술", "마술 트릭"],
+                   ["magic trick revealed", "card magic tutorial", "close up magic"]),
+    "🎭 스톱모션·클레이 애니": (["스톱모션 제작", "클레이 애니메이션", "인형 만들기"],
+                      ["stop motion animation", "claymation", "puppet making"]),
+    "♟️ 체스·보드게임": (["체스 강좌", "체스 경기", "체스 분석"],
+                  ["chess", "chess tactics", "chess match"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -335,6 +346,17 @@ SHORTS_SEEDS_BY_CAT = {
                     ["power tools #shorts", "tool review #shorts", "impact driver #shorts"]),
     "🌋 재난·자연재해 분석": (["지진 #shorts", "태풍 #shorts", "화산 #shorts"],
                       ["earthquake #shorts", "tsunami #shorts", "volcano #shorts"]),
+    # 2026-12-11 아침 신규 5개
+    "🚁 드론·FPV 항공촬영": (["드론 #shorts", "FPV 드론 #shorts", "항공촬영 #shorts"],
+                     ["drone #shorts", "fpv drone #shorts", "drone footage #shorts"]),
+    "🧰 고장 수리·복원": (["복원 #shorts", "수리 #shorts", "고장난 물건 #shorts"],
+                   ["restoration #shorts", "repair #shorts", "satisfying restoration #shorts"]),
+    "🎩 마술·카드 트릭": (["마술 #shorts", "카드 마술 #shorts", "마술 트릭 #shorts"],
+                   ["magic trick #shorts", "card magic #shorts", "magic revealed #shorts"]),
+    "🎭 스톱모션·클레이 애니": (["클레이 애니 #shorts", "스톱모션 #shorts", "점토 애니 #shorts"],
+                      ["claymation #shorts", "stop motion #shorts", "clay animation #shorts"]),
+    "♟️ 체스·보드게임": (["체스 #shorts", "체스 명장면 #shorts", "보드게임 #shorts"],
+                  ["chess #shorts", "chess clip #shorts", "board game #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
