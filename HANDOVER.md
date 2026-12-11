@@ -1369,6 +1369,17 @@ create table public.bookmark_plans (
   - 팝업 버튼은 상태에 따라 바뀐다 — 저장본이 없으면 `💾 저장`, 있으면 `💾 수정 저장` + `🗑️ 삭제 (롱폼 포맷 확장 / 스타·셀럽 대본)`. 삭제는 확인창 뒤 DB 행(`DELETE`)과 화면 배지·입력칸을 함께 되돌린다(비로그인은 localStorage만).
 - 결과 문구는 원문과 동일: 롱폼은 `## 🎬 신규 롱폼 템플릿 설계서: …` 마크다운, 스타는 원문 v2의 5개 포맷(docu/behind/rival/reval/style) 4단계 타임라인. 선택 입력(오프닝 후킹 장면·핵심 메시지)은 입력한 경우에만 `■ 보조 설정`으로 결과 끝에 붙는다.
 
+
+### 8.11 ⚠ 새 영상의 `card_json`은 api·channel 블록까지 채워야 화면에 뜬다 (2026-12-12 실측)
+
+`videos`에 `pass_status=pass`만 넣고 `card_json`에 `analysis`만 쓰면, 화면(`index.html` `Live.build`)이 `card_json.api.snippet.publishedAt`·`card_json.channel.statistics`를 읽지 못해 그날 후보가 **0편**으로 뜬다(2026-12-12 첫 적재에서 실제로 발생). 크롤러 풀에 없던 영상은 아래 4블록을 반드시 함께 써야 한다.
+
+- `api.snippet{title,description,publishedAt,channelTitle}` · `api.statistics{viewCount,likeCount,commentCount}` · `api.contentDetails{duration}`
+- `channel.snippet{title,publishedAt,customUrl}` · `channel.statistics{subscriberCount,videoCount,viewCount}`
+- `analysis{pass_status,analyzed_at,cat_content,views_mult,ch_view_share,…}` · 최상위 `pass_status`·`analyzed_at`
+
+적재 뒤에는 브라우저로 `?d={날짜}`를 열어 날짜 드롭다운의 `후보 N편`이 0이 아닌지 확인한다.
+
 ## 9. 배포·검증 런북
 
 ### 9.1 회차 표준 절차 (복사해서 순서대로)
