@@ -195,6 +195,16 @@ LONG_SEEDS = {
                       ["stop motion animation", "claymation", "puppet making"]),
     "♟️ 체스·보드게임": (["체스 강좌", "체스 경기", "체스 분석"],
                   ["chess", "chess tactics", "chess match"]),
+    "🚲 자전거·라이딩": (["자전거 라이딩", "로드바이크 주행", "자전거 국토종주"],
+                  ["cycling pov", "road bike ride", "bikepacking"]),
+    "🚢 선박·해운": (["컨테이너선", "선박 운항 현장", "배 만드는 과정"],
+                 ["container ship tour", "cargo ship life", "ship building process"]),
+    "🛡️ 보험·연금 설계": (["보험 리모델링", "연금저축 노후", "실손보험 비교"],
+                   ["insurance explained", "pension retirement explained", "annuity explained"]),
+    "⛳ 골프·스윙 분석": (["골프 스윙 분석", "골프 레슨", "골프 장비 비교"],
+                  ["golf swing analysis", "golf lesson", "golf equipment comparison"]),
+    "🧵 가죽공예": (["가죽공예", "가죽 지갑 만들기", "가죽 가공 과정"],
+               ["leathercraft", "leather wallet making", "leather working process"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -357,6 +367,16 @@ SHORTS_SEEDS_BY_CAT = {
                       ["claymation #shorts", "stop motion #shorts", "clay animation #shorts"]),
     "♟️ 체스·보드게임": (["체스 #shorts", "체스 명장면 #shorts", "보드게임 #shorts"],
                   ["chess #shorts", "chess clip #shorts", "board game #shorts"]),
+    "🚲 자전거·라이딩": (["자전거 #shorts", "라이딩 #shorts", "자전거길 #shorts"],
+                  ["cycling #shorts", "bike ride #shorts", "bikepacking #shorts"]),
+    "🚢 선박·해운": (["선박 #shorts", "컨테이너선 #shorts", "항해 #shorts"],
+                 ["ship #shorts", "container ship #shorts", "cargo ship #shorts"]),
+    "🛡️ 보험·연금 설계": (["보험 #shorts", "연금 #shorts", "노후준비 #shorts"],
+                   ["insurance #shorts", "pension #shorts", "retirement plan #shorts"]),
+    "⛳ 골프·스윙 분석": (["골프 스윙 #shorts", "골프 레슨 #shorts", "골프 #shorts"],
+                  ["golf swing #shorts", "golf tips #shorts", "golf lesson #shorts"]),
+    "🧵 가죽공예": (["가죽공예 #shorts", "가죽 제작 #shorts", "가죽공방 #shorts"],
+               ["leathercraft #shorts", "leather working #shorts", "leather craft #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
