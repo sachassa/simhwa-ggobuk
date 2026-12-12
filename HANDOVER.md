@@ -1380,6 +1380,8 @@ create table public.bookmark_plans (
 
 적재 뒤에는 브라우저로 `?d={날짜}`를 열어 날짜 드롭다운의 `후보 N편`이 0이 아닌지 확인한다.
 
+- **DB 후보에서 온 영상은 이미 행에 `api`·`channel`이 있다 → 병합할 때 `None`으로 덮어쓰지 말 것.** 2026-12-12 저녁에 `card_json.update(api=vdoc, channel=cdoc)`를 그대로 써서 22편의 api/channel을 지웠고, `videos.list`·`channels.list`로 다시 받아 복구했다. `if vdoc: cj['api']=vdoc`처럼 값이 있을 때만 갱신한다.
+
 ## 9. 배포·검증 런북
 
 ### 9.1 회차 표준 절차 (복사해서 순서대로)
