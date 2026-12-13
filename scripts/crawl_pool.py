@@ -216,6 +216,16 @@ LONG_SEEDS = {
                   ["chemistry experiment", "lab experiment", "liquid nitrogen experiment"]),
     "🥫 비상식량·생존준비": (["비상식량 만들기", "생존 가방 준비", "비상용품 점검"],
                      ["emergency food storage", "prepper supplies", "survival kit build"]),
+    "⌚ 시계 수리·무브먼트": (["시계 수리", "명품시계 오버홀", "시계 분해 조립"],
+                        ["watch repair", "watch restoration", "watchmaker movement"]),
+    "🧗 클라이밍·볼더링": (["클라이밍", "볼더링", "실내암장 기술"],
+                     ["climbing technique", "bouldering tips", "climbing training"]),
+    "🐜 곤충·개미 사육": (["개미 키우기", "곤충 사육", "사슴벌레 키우기"],
+                    ["ant farm", "insect breeding", "beetle keeping"]),
+    "🎻 악기 제작·수리": (["기타 제작", "바이올린 수리", "피아노 조율"],
+                    ["guitar building", "violin repair", "piano tuning"]),
+    "🐍 파충류·양서류 사육": (["파충류 키우기", "뱀 키우기", "도마뱀 사육"],
+                       ["reptile keeping", "snake enclosure", "gecko care"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -399,6 +409,16 @@ SHORTS_SEEDS_BY_CAT = {
                   ["chemistry #shorts", "science experiment #shorts", "lab #shorts"]),
     "🥫 비상식량·생존준비": (["비상식량 #shorts", "생존 가방 #shorts", "비상용품 #shorts"],
                      ["emergency food #shorts", "prepper #shorts", "survival kit #shorts"]),
+    "⌚ 시계 수리·무브먼트": (["시계 수리 #shorts", "시계 오버홀 #shorts", "무브먼트 #shorts"],
+                        ["watch repair #shorts", "watch restoration #shorts", "watchmaking #shorts"]),
+    "🧗 클라이밍·볼더링": (["클라이밍 #shorts", "볼더링 #shorts", "암벽 기술 #shorts"],
+                     ["bouldering #shorts", "climbing #shorts", "climb technique #shorts"]),
+    "🐜 곤충·개미 사육": (["개미 #shorts", "곤충 사육 #shorts", "사슴벌레 #shorts"],
+                    ["ants #shorts", "insect #shorts", "beetle #shorts"]),
+    "🎻 악기 제작·수리": (["기타 제작 #shorts", "바이올린 #shorts", "피아노 조율 #shorts"],
+                    ["guitar build #shorts", "violin repair #shorts", "piano tuning #shorts"]),
+    "🐍 파충류·양서류 사육": (["파충류 #shorts", "뱀 키우기 #shorts", "도마뱀 #shorts"],
+                       ["reptile #shorts", "snake #shorts", "gecko #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
