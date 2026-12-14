@@ -226,6 +226,17 @@ LONG_SEEDS = {
                     ["guitar building", "violin repair", "piano tuning"]),
     "🐍 파충류·양서류 사육": (["파충류 키우기", "뱀 키우기", "도마뱀 사육"],
                        ["reptile keeping", "snake enclosure", "gecko care"]),
+    # 2026-12-15 아침 신규 5개
+    "🚦 블랙박스·교통사고 분석": (["블랙박스 사고 영상", "교통사고 과실 분석", "접촉사고 판례"],
+                          ["dashcam crash compilation", "who is at fault accident", "dashcam analysis"]),
+    "⚡ 전기·배선 공사": (["전기 배선 작업", "전기공사 현장", "분전반 교체"],
+                    ["electrician work", "house wiring explained", "electrical diy"]),
+    "🧱 타일·미장 시공": (["타일 시공", "미장 작업", "욕실 타일"],
+                    ["tile installation", "plastering wall", "satisfying tiling"]),
+    "🌿 조경·잔디 관리": (["조경 공사", "잔디 관리", "정원 만들기"],
+                    ["landscaping yard", "lawn care", "garden makeover"]),
+    "🪙 화폐·동전·지폐 수집": (["동전 수집", "옛날 동전 가격", "지폐 수집"],
+                        ["coin collection", "rare coins worth", "currency collection"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -419,6 +430,16 @@ SHORTS_SEEDS_BY_CAT = {
                     ["guitar build #shorts", "violin repair #shorts", "piano tuning #shorts"]),
     "🐍 파충류·양서류 사육": (["파충류 #shorts", "뱀 키우기 #shorts", "도마뱀 #shorts"],
                        ["reptile #shorts", "snake #shorts", "gecko #shorts"]),
+    "🚦 블랙박스·교통사고 분석": (["블랙박스 #shorts", "교통사고 #shorts", "과실 #shorts"],
+                          ["dashcam #shorts", "crash #shorts", "road rage #shorts"]),
+    "⚡ 전기·배선 공사": (["배선 작업 #shorts", "전기공사 #shorts", "전선 연결 #shorts"],
+                    ["electrician #shorts", "wiring #shorts", "electrical work #shorts"]),
+    "🧱 타일·미장 시공": (["타일 시공 #shorts", "미장 #shorts", "시멘트 작업 #shorts"],
+                    ["tile work #shorts", "plastering #shorts", "satisfying tiling #shorts"]),
+    "🌿 조경·잔디 관리": (["조경 #shorts", "잔디 #shorts", "정원 #shorts"],
+                    ["landscaping #shorts", "lawn care #shorts", "garden work #shorts"]),
+    "🪙 화폐·동전·지폐 수집": (["희귀 동전 #shorts", "동전 수집 #shorts", "지폐 #shorts"],
+                        ["rare coin #shorts", "coin collecting #shorts", "banknote #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
