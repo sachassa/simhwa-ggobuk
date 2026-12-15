@@ -237,6 +237,17 @@ LONG_SEEDS = {
                     ["landscaping yard", "lawn care", "garden makeover"]),
     "🪙 화폐·동전·지폐 수집": (["동전 수집", "옛날 동전 가격", "지폐 수집"],
                         ["coin collection", "rare coins worth", "currency collection"]),
+    # ---- 2026-12-16 추가: 분야 98 → 103 ----
+    "🪖 밀리터리·무기 해설": (["전차 비교 분석", "무기 원리 3D", "한국 군사력 비교"],
+                       ["military weapons explained", "tank armor analysis", "how missile works 3d"]),
+    "🖼️ 명화·미술사 해설": (["명화 해설", "미술사 이야기", "명화 속 숨은 이야기"],
+                     ["famous painting explained", "art history documentary", "hidden meaning painting"]),
+    "🎾 테니스·배드민턴": (["배드민턴 스매시 교정", "테니스 스윙 교정", "배드민턴 레슨"],
+                    ["badminton technique analysis", "tennis forehand technique", "badminton smash tips"]),
+    "🖥️ PC 조립·벤치마크": (["컴퓨터 조립 방법", "그래픽카드 벤치마크", "PC 견적 추천"],
+                     ["pc build guide", "gpu benchmark comparison", "budget pc build"]),
+    "🐉 세계 신화·전설": (["그리스 로마 신화 해설", "신화 전설 이야기", "북유럽 신화"],
+                    ["greek mythology explained", "norse mythology story", "egyptian mythology explained"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -440,6 +451,16 @@ SHORTS_SEEDS_BY_CAT = {
                     ["landscaping #shorts", "lawn care #shorts", "garden work #shorts"]),
     "🪙 화폐·동전·지폐 수집": (["희귀 동전 #shorts", "동전 수집 #shorts", "지폐 #shorts"],
                         ["rare coin #shorts", "coin collecting #shorts", "banknote #shorts"]),
+    "🪖 밀리터리·무기 해설": (["전차 #shorts", "무기 #shorts", "군사력 비교 #shorts"],
+                       ["tank #shorts", "missile #shorts", "military #shorts"]),
+    "🖼️ 명화·미술사 해설": (["명화 #shorts", "미술사 #shorts", "그림 해설 #shorts"],
+                     ["painting explained #shorts", "art history #shorts", "famous painting #shorts"]),
+    "🎾 테니스·배드민턴": (["배드민턴 #shorts", "테니스 #shorts", "스매시 #shorts"],
+                    ["badminton #shorts", "tennis technique #shorts", "smash #shorts"]),
+    "🖥️ PC 조립·벤치마크": (["PC 조립 #shorts", "그래픽카드 #shorts", "벤치마크 #shorts"],
+                     ["pc build #shorts", "gpu #shorts", "benchmark #shorts"]),
+    "🐉 세계 신화·전설": (["그리스 신화 #shorts", "신화 이야기 #shorts", "전설 #shorts"],
+                    ["greek mythology #shorts", "norse myth #shorts", "mythology #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록

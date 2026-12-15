@@ -9,3 +9,11 @@ __pycache__/
 # 로컬 빌드 산출물
 .build/
 reports/frames/
+
+# 회차별 프레임·판독 시트 이미지(재생성 가능 · 저장소 용량 절약)
+work/*/frames/
+work/*/sheets/
+work/*/fsheets/
+
+# 회차 작업 폴더(로컬 산출물 · 저장소에 올리지 않는다)
+work/
