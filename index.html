@@ -77,7 +77,7 @@ h1 em{font-style:normal;color:var(--mint)}
   font-size:11.5px;border-radius:8px;padding:5px 9px;cursor:pointer}
 .search button#clear:hover{color:#fff;border-color:var(--line2)}
 .hitline{font-size:11px;color:var(--dim);margin-top:6px;min-height:14px}
-.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;max-width:1240px;margin:0 auto;padding:9px 20px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1240px;margin:0 auto;padding:9px 20px}
 .tab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;cursor:pointer;
   background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;
   color:var(--tx2);font-family:inherit;transition:.15s}
@@ -1926,11 +1926,13 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 <button class="tab" role="tab" id="tb-cand" data-pane="cand" aria-controls="cand" aria-selected="true" title="🎯 오늘의 후보"><span class="tl"><b><span class="lg">🎯 오늘의 후보</span><span class="sm">🎯 후보</span></b><span class="n" id="n-cand">—</span></span><span class="ts">분야별 · 좌우로 밀기</span></button>
 <button class="tab" role="tab" id="tb-newch" data-pane="newch" aria-controls="newch" aria-selected="false" title="🌱 새 채널"><span class="tl"><b>🌱 새 채널</b><span class="n" id="n-newch">—</span></span><span class="ts">가입 90일 이내</span></button>
 <button class="tab" role="tab" id="tb-tab2" data-pane="tab2" aria-controls="tab2" aria-selected="false" title="🔥 이슈·소재"><span class="tl"><b>🔥 이슈·소재</b><span class="n" id="n-tab2">—</span></span><span class="ts">소재 지도 · 검색어</span></button>
+<button class="tab" role="tab" id="tb-niche" data-pane="niche" aria-controls="niche" aria-selected="false" title="🎭 니치밴딩"><span class="tl"><b><span class="lg">🎭 니치밴딩</span><span class="sm">🎭 니치</span></b><span class="n" id="n-niche">—</span></span><span class="ts">포맷 × 시장 · 무얼굴</span></button>
 </nav></div>
 <main>
 <section class="pane active" id="cand" role="tabpanel" aria-labelledby="tb-cand"></section>
 <section class="pane" id="newch" role="tabpanel" aria-labelledby="tb-newch"></section>
 <section class="pane" id="tab2" role="tabpanel" aria-labelledby="tb-tab2"></section>
+<section class="pane" id="niche" role="tabpanel" aria-labelledby="tb-niche"><div class="sec"><div class="empty show">🎭 니치밴딩 자료를 불러오는 중입니다…</div></div></section>
 </main>
 <div class="toast" id="toast"></div>
 <div class="tip" id="tip"></div>
@@ -2049,11 +2051,18 @@ function matchQ(el){
   return true;
 }
 function applyAll(){
-  ['cand','newch'].forEach(function(pid){
+  ['cand','newch','niche'].forEach(function(pid){
     var pane = document.getElementById(pid); if(!pane) return;
     pane.querySelectorAll('.grp').forEach(function(g){
       var shown = 0;
-      g.querySelectorAll('.js-item').forEach(function(el){ var ok = matchQ(el); el.style.display = ok ? '' : 'none'; if(ok) shown++; });
+      g.querySelectorAll('.js-item').forEach(function(el){
+        var ok = matchQ(el);
+        if(ok && pid==='niche'){
+          var f = window.__nicheFmt || 'all';
+          if(f!=='all'){ ok = (f==='국내 미개척') ? (el.getAttribute('data-gap')==='1') : (el.getAttribute('data-fmt')===f); }
+        }
+        el.style.display = ok ? '' : 'none'; if(ok) shown++;
+      });
       g.style.display = shown ? '' : 'none';
     });
     if(pid==='newch') pane.querySelectorAll('.clist > .js-item').forEach(function(el){ el.style.display = matchQ(el) ? '' : 'none'; });
@@ -5007,7 +5016,7 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
 <script>
 /* 📊 사용 횟수 세기 — 어떤 버튼이 많이 쓰이는지 보려는 것. 보내는 값은 ev·tab·dev·page_date 넷뿐(아이디·제목·검색어 없음). 실패하면 조용히 넘어간다. */
 (function(){
-  var last = {}, TABS = {cand:'후보', newch:'새채널', tab2:'이슈'};
+  var last = {}, TABS = {cand:'후보', newch:'새채널', tab2:'이슈', niche:'니치밴딩'};
   var OFF = 'simhwaTrackOff';
   function curTab(){ var a = document.querySelector('.pane.active'); return a ? (TABS[a.id] || a.id) : ''; }
   window.track = function(ev, tab){
@@ -5061,6 +5070,86 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
   function set(){ var tb = document.querySelector('.tabbar'); if(tb) document.documentElement.style.setProperty('--tbh', tb.offsetHeight+'px'); }
   set(); window.addEventListener('resize', set); window.addEventListener('load', set);
   if(window.ResizeObserver){ var tb = document.querySelector('.tabbar'); if(tb) new ResizeObserver(set).observe(tb); }
+})();
+</script>
+<script>
+/* 🎭 니치밴딩 탭 — 검증된 포맷 × 다른 시장 채널 발굴 */
+(function(){
+  var pane = document.getElementById('niche');
+  if(!pane) return;
+  var CUR = 'all';
+  window.__nicheFmt = 'all';
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function cardHtml(c){
+    var search = [c.ch, c.fx, c.market, c.title_ko, c.title, c.origin, c.idea, c.fmt].join(' ');
+    var flags = '<span class="bg cat" data-tip="포맷 분류">'+esc(c.fmt)+'</span>'
+      + '<span class="bg violet" data-tip="포맷 × 시장 조합">'+esc(c.fx)+'</span>';
+    if(c.gap) flags += '<span class="bg unicorn" data-tip="'+esc(c.gap_basis)+'">국내 미개척</span>';
+    var gapRow = c.gap ? ('<div class="wrow"><span>국내 빈칸 근거</span><p>'+esc(c.gap_basis)+'</p></div>') : '';
+    return '<article class="gcard js-item" data-form="long" data-track="en" data-fmt="'+esc(c.fmt)+'" data-gap="'+(c.gap?1:0)+'" data-vid="'+c.vid+'" data-joined="'+esc(c.since)+'" data-uploaded="'+esc(c.pub)+'" data-search="'+esc(search)+'">'
+      + '<a class="thumb" href="https://www.youtube.com/watch?v='+c.vid+'" target="_blank" rel="noopener"><img src="'+esc(c.thumb)+'" alt="" loading="lazy"><span class="playbtn">▶</span><span class="bg tl mult" data-tip="채널 평소 조회수 대비 배수">평소의 '+c.mult+'배</span></a>'
+      + '<div class="ytbar"><a class="yt-btn" href="'+esc(c.ch_url)+'" target="_blank" rel="noopener">채널 바로가기 ↗</a></div>'
+      + '<div class="gbody">'
+      + '<div class="chline"><b>'+esc(c.ch)+'</b><span class="subs">구독 '+esc(c.subs_t)+'</span></div>'
+      + '<div class="cinfo2">구독 '+esc(c.subs_t)+' · 영상 '+c.videos.toLocaleString('ko-KR')+'편 · 가입 '+esc(c.since_t)+'</div>'
+      + '<div class="bgs">'+flags+'</div>'
+      + '<h3 class="ctitle">'+esc(c.title_ko)+'</h3>'
+      + '<div class="whyline"><b>🎬 대표 영상</b><span>'+esc(c.title)+' · '+esc(c.views_t)+'회 · 채널 평소 '+esc(c.avg_t)+' 대비 '+c.mult+'배</span></div>'
+      + '<div class="stats3 s4"><div><b>'+esc(c.views_t)+'</b><span>조회수</span></div><div><b>'+esc(c.subs_t)+'</b><span>채널 구독자</span></div><div><b>'+c.videos.toLocaleString('ko-KR')+'편</b><span>채널 총영상</span></div><div><b>'+c.mult+'배</b><span>평소 대비</span></div></div>'
+      + '<div class="h2s"><b>🎞 원본 레퍼런스</b> — '+esc(c.origin)+'</div>'
+      + '<div class="whybox"><b>🇰🇷 국내 적용 아이디어</b><p>'+esc(c.idea)+'</p>'
+      + '<div class="wrow"><span>4컷 검수</span><p>'+esc(c.noface)+'</p></div>'
+      + gapRow
+      + '</div></div></article>';
+  }
+
+  function chipHtml(v, on){
+    return '<button class="chip2'+(on?' on':'')+'" data-nv="'+esc(v)+'" type="button">'+esc(v)+'</button>';
+  }
+
+  function render(d){
+    var cards = d.cards || [];
+    var order = ['2D 캐릭터','3D·작동구조','게임 UI·티어','POV 1인칭'];
+    var groups = '';
+    order.forEach(function(f){
+      var list = cards.filter(function(c){ return c.fmt===f; });
+      if(!list.length) return;
+      var gapN = list.filter(function(c){ return c.gap; }).length;
+      groups += '<div class="grp" data-grp="'+esc(f)+'"><h3 class="grph">'+esc(f)+' <span class="gcnt">'+list.length+'곳</span><span class="gsub">국내 미개척 '+gapN+' · 무얼굴 4컷 검수 완료</span></h3><div class="grid">'+list.map(cardHtml).join('')+'</div></div>';
+    });
+    var bar = '<div class="nbar" id="nicheBar" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 2px">'
+      + '<span style="font-size:11px;font-weight:800;color:var(--dim)">포맷</span>'
+      + chipHtml('전체', true)
+      + d.formats.map(function(f){ return chipHtml(f, false); }).join('')
+      + '</div>';
+    var head = '<div class="sec"><h2 class="sech">🎭 니치밴딩 채널 발굴 <span class="cnt">'+cards.length+'곳 실측</span></h2>'
+      + '<div class="h2s"><b>공식</b> — 한 시장에서 검증된 <b>포맷</b>을 아직 그 방식이 쓰인 적 없는 <b>다른 시장</b>에 붙인다. 기준은 <a href="'+esc(d.source.url)+'" target="_blank" rel="noopener" style="color:#9fe3c0">참고 영상</a>이 든 포맷 4종(POV · 2D “~라면” · 3D 작동구조 · 게임 해설/티어리스트)이다.</div>'
+      + '<div class="h2s"><b>검수</b> — 대표 영상 1편의 <b>ytimg 4컷(0~3.jpg)</b>을 직접 내려받아 본 제작자 실사 얼굴 출연 여부를 본다. 구독자·총 영상·가입일·조회수·배수는 YouTube Data API 실측값이고, 배수는 <b>이 영상 조회수 ÷ 채널 최근 업로드 평균</b>이다.</div>'
+      + '<div class="h2s"><b>국내 미개척</b> 배지는 국내 검색·수집 풀에서 대응 채널을 찾지 못한 포맷에만 달았고, 근거는 카드 안에 적었다.</div>'
+      + bar + '</div>';
+    pane.innerHTML = head + groups;
+    var n = document.getElementById('n-niche'); if(n) n.textContent = cards.length;
+    var b = document.getElementById('nicheBar');
+    if(b) b.addEventListener('click', function(e){
+      var t = e.target.closest ? e.target.closest('.chip2') : null;
+      if(!t) return;
+      CUR = t.getAttribute('data-nv');
+      window.__nicheFmt = (CUR==='전체') ? 'all' : CUR;
+      b.querySelectorAll('.chip2').forEach(function(x){ x.classList.toggle('on', x===t); });
+      if(typeof stopAllVideos==='function') stopAllVideos();
+      if(typeof applyAll==='function') applyAll();
+    });
+    if(typeof applyAll==='function') applyAll();
+  }
+
+  fetch('data/niche_bending.json', {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(render)
+    .catch(function(e){
+      pane.innerHTML = '<div class="sec"><div class="errbox">니치밴딩 자료를 불러오지 못했습니다.<br>'+esc(String(e.message||e))+'</div></div>';
+    });
 })();
 </script>
 </body>
