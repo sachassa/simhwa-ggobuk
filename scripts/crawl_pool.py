@@ -248,6 +248,17 @@ LONG_SEEDS = {
                      ["pc build guide", "gpu benchmark comparison", "budget pc build"]),
     "🐉 세계 신화·전설": (["그리스 로마 신화 해설", "신화 전설 이야기", "북유럽 신화"],
                     ["greek mythology explained", "norse mythology story", "egyptian mythology explained"]),
+    # ---- 2026-12-17 추가: 분야 103 → 108 ----
+    "🔪 금속공예·단조": (["단조 칼 만들기", "대장장이 공방", "금속 공예 제작"],
+                    ["knife making forging", "blacksmithing forge", "damascus knife making"]),
+    "🏺 도자기·도예": (["도자기 물레", "도예 과정", "도자기 공방"],
+                  ["pottery wheel", "ceramic making", "pottery making process"]),
+    "🎱 당구·3쿠션": (["당구 3쿠션 시스템", "당구 강좌 기술", "당구 경기 명장면"],
+                  ["billiards pool tutorial", "3 cushion billiards system", "pool trick shots"]),
+    "🏂 스키·스노보드": (["스노보드 카빙", "스키 강습", "스키 스노보드 기술"],
+                    ["snowboard carving", "ski technique", "skiing tutorial"]),
+    "📼 레트로 광고·옛날 CF": (["옛날 광고", "80년대 CF", "레트로 광고"],
+                          ["retro commercials", "vintage tv ads", "old commercials"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -461,6 +472,17 @@ SHORTS_SEEDS_BY_CAT = {
                      ["pc build #shorts", "gpu #shorts", "benchmark #shorts"]),
     "🐉 세계 신화·전설": (["그리스 신화 #shorts", "신화 이야기 #shorts", "전설 #shorts"],
                     ["greek mythology #shorts", "norse myth #shorts", "mythology #shorts"]),
+    # 2026-12-17 아침 신규 5개
+    "🔪 금속공예·단조": (["단조 #shorts", "칼 제작 #shorts", "대장장이 #shorts"],
+                    ["knife making #shorts", "forging #shorts", "blacksmith #shorts"]),
+    "🏺 도자기·도예": (["도자기 #shorts", "물레 #shorts", "도예 #shorts"],
+                  ["pottery #shorts", "pottery wheel #shorts", "ceramic #shorts"]),
+    "🎱 당구·3쿠션": (["당구 #shorts", "3쿠션 #shorts", "당구 기술 #shorts"],
+                  ["billiards #shorts", "pool #shorts", "3 cushion #shorts"]),
+    "🏂 스키·스노보드": (["스키 #shorts", "스노보드 #shorts", "카빙 #shorts"],
+                    ["skiing #shorts", "snowboard #shorts", "carving #shorts"]),
+    "📼 레트로 광고·옛날 CF": (["옛날 광고 #shorts", "레트로 광고 #shorts", "CF #shorts"],
+                          ["retro commercial #shorts", "vintage ads #shorts", "old ads #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
