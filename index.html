@@ -5249,7 +5249,7 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
       : (c.cnote ? '<div class="rbsrc"><span class="rbl">판매·문의</span><span class="rbnone">'+esc(c.cnote)+'</span></div>' : '');
     var items = (c.items||[]).map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('');
     var nextBadge = c.next_live ? '<span class="bg blue" data-tip="예정된 라이브">다음 라이브 '+esc(md(c.next_live))+'</span>' : '';
-    return '<article class="gcard js-item" data-cat="'+esc(c.cat)+'" data-country="'+esc(c.country)+'" data-live="'+(c.live?'1':'0')+'" data-search="'+esc(search)+'">'
+    return '<article class="gcard js-item" data-ch="'+esc(c.name)+'" data-cat="'+esc(c.cat)+'" data-country="'+esc(c.country)+'" data-live="'+(c.live?'1':'0')+'" data-search="'+esc(search)+'">'
       + thumb
       + '<div class="ytbar"><a class="yt-btn" href="'+esc(c.url)+'" target="_blank" rel="noopener">채널 바로가기 ↗</a></div>'
       + '<div class="gbody">'
