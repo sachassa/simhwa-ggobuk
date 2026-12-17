@@ -38,13 +38,13 @@ def main() -> None:
                 device_scale_factor=1 if viewport[0] > 500 else 2,
             )
             page.goto(BASE + file + query)
-            page.wait_for_timeout(700)
+            page.wait_for_timeout(1500)
             page.screenshot(path=OUT + name + ".png", full_page=full)
             page.close()
 
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         page.goto(BASE + "portal-mockup.html?clean=1")
-        page.wait_for_timeout(400)
+        page.wait_for_timeout(1200)
         page.evaluate("document.querySelector('#community').scrollIntoView({block:'start'}); window.scrollBy(0,-110)")
         page.wait_for_timeout(300)
         page.screenshot(path=OUT + "portal-pc-community.png")

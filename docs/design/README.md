@@ -7,7 +7,9 @@
 | `storyboard.md` | PC 1440 / 모바일 390 화면별 텍스트 와이어프레임, 영역 번호·치수·버튼 동작·빈 상태·인터랙션 매트릭스 |
 | `samples/portal-mockup.html` | 실물 열어 보는 포털 목업 (메인 PC/모바일, 채널 상세 모달, 회원가입·로그인, 외부링크 고지, 이벤트 팝업) |
 | `samples/extension-mockup.html` | 확장 팝업(380×540)·빈 상태·유튜브 시청 페이지 배지 목업 |
-| `samples/images/*.png` | 위 목업을 Playwright로 렌더한 캡처 12장 |
+| `samples/images/*.png` | 위 목업을 Playwright로 렌더한 캡처 13장 |
+
+히어로·프로모·확장 배너 이미지는 `docs/assets/rankqueen/`의 실물 자산을 목업에서 직접 참조한다(상대경로 `../../assets/rankqueen/`).
 
 ## 목업 여는 법
 ```

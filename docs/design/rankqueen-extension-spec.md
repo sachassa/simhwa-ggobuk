@@ -45,7 +45,7 @@
 └───────────────┬───────────────────────────────────────────────────────┘
                 │ fetch (JSON only, 15분)
                 ▼
-   https://{PORTAL_ORIGIN}/api/live.json   ← 포털이 생성·캐시(5분)
+   https://rankqueen.kr/api/live.json   ← 포털이 생성·캐시(5분)
 ```
 
 - **원격 코드 없음**: 모든 JS는 zip 내부. 원격은 JSON 데이터만.
@@ -74,7 +74,8 @@
   "optional_permissions": ["notifications"],
   "host_permissions": [
     "https://www.youtube.com/*",
-    "https://PORTAL_ORIGIN/*"
+    "https://rankqueen.kr/*",
+    "https://www.rankqueen.kr/*"
   ],
   "content_scripts": [
     {
@@ -89,7 +90,7 @@
 }
 ```
 
-- `PORTAL_ORIGIN` 은 도메인 확정 후 치환(§11 결정 1). 확정 전에는 `https://rankqueen.pages.dev` 같은 임시 도메인으로 테스트한다.
+- 포털 도메인은 **`rankqueen.kr`로 확정**(2026-12-18 결정 로그). apex·www 둘 다 허용하고, 테스트는 `rankqueen.pages.dev` 프리뷰 도메인을 임시로 추가해 진행한다(제출 전 제거).
 - `activeTab`·`tabs`·`scripting` 은 쓰지 않는다(불필요 권한 = 심사 지연).
 - `notifications`를 `permissions`가 아니라 `optional_permissions`에 둔 이유: 설치 시 권한 경고를 줄이고, 켤 때만 `chrome.permissions.request`로 요청.
 
@@ -102,7 +103,7 @@
 | `storage` | 찜한 채널 목록과 최근 라이브 캐시를 브라우저에 저장합니다. 서버로 보내지 않습니다. / Stores your favorite channels and a local cache of live status. Never sent to a server. |
 | `alarms` | 15분마다 라이브 목록을 새로 받아 팝업을 열었을 때 최신 상태를 보여줍니다. / Refreshes the live list every 15 minutes so the popup shows current status. |
 | `host youtube.com` | 시청 중인 채널이 등록 채널인지 확인해 제목 아래에 작은 배지를 표시합니다. / Detects whether the video you are watching belongs to a registered channel to show a small badge. |
-| `host PORTAL_ORIGIN` | `live.json` 데이터만 내려받습니다. / Fetches the public live.json data file only. |
+| `host rankqueen.kr` | `live.json` 데이터만 내려받습니다. / Fetches the public live.json data file only. |
 | `notifications`(선택) | 사용자가 켠 경우에만, 찜한 채널이 라이브를 시작하면 알림을 보냅니다. / Optional: notifies when a favorite channel goes live. |
 
 > 데이터 수집 항목: **없음**. "Does this item collect user data?" → **No**. 찜 목록은 기기 로컬에만 있고 전송되지 않는다.
@@ -113,7 +114,7 @@
 
 ### 5-1. 요청
 ```js
-fetch(`${PORTAL_ORIGIN}/api/live.json`, { cache: 'no-cache' })
+fetch('https://rankqueen.kr/api/live.json', { cache: 'no-cache' })
 // 응답: 200 JSON, Cache-Control: max-age=300, gzip
 // 확장은 if-none-match/etag 사용 가능. 실패 시 기존 캐시 유지 + stale 표시
 ```
@@ -261,7 +262,7 @@ extension/
 
 | # | 결정 | 추천 | 이유 |
 |---|---|---|---|
-| 1 | 포털 도메인 | **먼저 도메인 확정** 후 `host_permissions` 치환 | 확장 제출 후 도메인 변경은 재심사. `rankqueen.kr` 같은 짧은 도메인 권장 |
+| 1 | 도메인 구입처 | 호스팅케이알·카페24·가비아 중 선택(도메인 자체는 `rankqueen.kr` 확정) | 확장 제출 후 도메인 변경은 재심사. 구입처 비교는 `docs/DECISIONS_RANKQUEEN.md` §2 |
 | 2 | 배지 표시 기본값 | **ON** | 이 확장의 존재 이유가 유튜브에서의 발견. 단, 끄기·닫기를 쉽게 |
 | 3 | 라이브 알림(v1.1) 포함 여부 | **v1.1로 분리** | `notifications` 권한과 알림 피로가 심사·평점 리스크. 먼저 팝업+배지로 평점 확보 |
 | 4 | 미등록 채널 "제보" 버튼 | **v1.2, 기본 OFF** | 단일 목적 심사를 흐리는 요소. DB 확장은 포털 쪽 제보 폼으로 먼저 |
