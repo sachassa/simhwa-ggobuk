@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>랭퀸누님 — 크롬 확장프로그램 디자인 시안</title>
+<style>
+:root{
+  --bg:#0B0F19; --card:#111827; --card2:#151D2E; --line:#232C3D; --line2:#2C3651;
+  --tx:#E8ECF4; --tx2:#9AA6BC; --tx3:#6B7691;
+  --gold:#F5C451; --live:#FF4D4F; --green:#3DD68C;
+}
+*{box-sizing:border-box}
+body{margin:0;background:
+   radial-gradient(900px 400px at 8% -8%, rgba(245,196,81,.08), transparent 60%),
+   radial-gradient(700px 340px at 92% 2%, rgba(76,110,245,.08), transparent 60%), #070A12;
+  color:var(--tx);font-family:'Noto Sans CJK KR','Apple SD Gothic Neo',system-ui,sans-serif;font-size:14px;
+  -webkit-font-smoothing:antialiased}
+.page{padding:34px 40px 60px}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.hd .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(150deg,#F7D57C,#D79A22);display:grid;place-items:center}
+.hd .mark svg{width:19px;height:19px;fill:#1A1205}
+.hd h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.01em}
+.hd .sub{font-size:12px;color:var(--tx3)}
+.note{font-size:11.5px;color:var(--tx3);margin:4px 0 26px}
+.row{display:flex;gap:44px;align-items:flex-start;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:14px}
+.label{font-size:11.5px;color:var(--tx3);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.label b{color:var(--gold)}
+
+/* ---------- popup frame ---------- */
+.pop{
+  width:380px;height:540px;background:linear-gradient(180deg,#0E1420,#0A0F1A);
+  border:1px solid #2A3346;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 30px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.02) inset;position:relative;
+}
+.pop .arrow{position:absolute;right:26px;top:-7px;width:14px;height:14px;background:#0E1420;border-left:1px solid #2A3346;border-top:1px solid #2A3346;transform:rotate(45deg)}
+.ph{height:56px;display:flex;align-items:center;gap:9px;padding:0 14px;border-bottom:1px solid #1A2233;flex:0 0 auto}
+.ph .m{width:26px;height:26px;border-radius:8px;background:linear-gradient(150deg,#F7D57C,#D79A22);display:grid;place-items:center}
+.ph .m svg{width:15px;height:15px;fill:#1A1205}
+.ph .nm{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.ph .cnt{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#FF7A7B;background:rgba(255,77,79,.12);border:1px solid rgba(255,77,79,.3);border-radius:999px;padding:3px 9px}
+.ph .cnt i{width:6px;height:6px;border-radius:50%;background:var(--live);display:block;box-shadow:0 0 0 3px rgba(255,77,79,.18)}
+.ph .gear{width:28px;height:28px;border-radius:8px;border:1px solid #2A3346;background:#121A29;display:grid;place-items:center;color:var(--tx2)}
+.ph .gear svg{width:15px;height:15px}
+.tabs{height:44px;display:flex;border-bottom:1px solid #1A2233;flex:0 0 auto}
+.tabs button{flex:1;font-size:12.5px;font-weight:800;color:var(--tx3);position:relative;display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:0}
+.tabs button.on{color:var(--tx)}
+.tabs button.on::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--gold);border-radius:2px}
+.tabs .n{font-size:10.5px;color:var(--tx3);background:#1A2233;border-radius:999px;padding:1px 6px}
+.tabs button.on .n{color:#1A1205;background:var(--gold)}
+.chips{height:56px;display:flex;align-items:center;gap:6px;padding:0 12px;overflow:hidden;flex:0 0 auto;border-bottom:1px solid #141B2B}
+.chip{flex:0 0 auto;height:28px;padding:0 11px;border-radius:999px;border:1px solid #2A3346;background:#121A29;color:var(--tx2);font-size:11.5px;font-weight:700;display:inline-flex;align-items:center}
+.chip.on{background:linear-gradient(180deg,#F7CE67,#E5AC31);border-color:transparent;color:#191204}
+.chip.more{padding:0 9px;color:var(--tx3)}
+.list{flex:1 1 auto;overflow:auto;padding:6px 0}
+.srow{display:flex;align-items:center;gap:10px;height:74px;padding:0 12px;border-bottom:1px solid #131A28}
+.srow:hover{background:#101827}
+.srow .dot{width:7px;height:7px;border-radius:50%;background:var(--live);flex:0 0 auto;box-shadow:0 0 0 3px rgba(255,77,79,.14)}
+.srow .dot.off{background:#39425A;box-shadow:none}
+.srow .av{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:15px;font-weight:800;color:#fff;flex:0 0 auto;border:1px solid rgba(255,255,255,.1)}
+.srow .t{flex:1;min-width:0}
+.srow .n{font-size:13.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.srow .c{font-size:11px;color:var(--tx3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .c b{color:#B9C4D8;font-weight:700}
+.srow .c2{font-size:10.5px;color:#5F6B85;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .h{width:30px;height:30px;border-radius:9px;border:1px solid #2A3346;display:grid;place-items:center;color:#7C879F;background:#0F1624;flex:0 0 auto}
+.srow .h.on{color:#FF6B6B;border-color:rgba(255,107,107,.4);background:rgba(255,77,79,.12)}
+.srow .h svg{width:14px;height:14px}
+.pf{height:64px;flex:0 0 auto;border-top:1px solid #1A2233;padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:#0B111C}
+.pf .go{height:36px;border-radius:9px;background:linear-gradient(180deg,#F7CE67,#E6AE33);color:#1A1205;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px;border:0}
+.pf .up{font-size:10.5px;color:var(--tx3);text-align:center}
+.pf .up i{font-style:normal;color:var(--green)}
+
+/* empty state popup */
+.empty{align-items:center;justify-content:center;text-align:center;padding:0 34px;gap:10px;display:flex;flex-direction:column;flex:1}
+.empty .ic{width:52px;height:52px;border-radius:16px;border:1px dashed #33405A;display:grid;place-items:center;color:#5B6884;margin-bottom:4px}
+.empty h4{margin:0;font-size:14px}
+.empty p{margin:0;font-size:11.5px;color:var(--tx3);line-height:1.6}
+.empty .b1{height:34px;border-radius:9px;background:linear-gradient(180deg,#F7CE67,#E6AE33);color:#1A1205;font-weight:800;font-size:12px;padding:0 16px;border:0;margin-top:4px}
+
+/* ---------- youtube mock ---------- */
+.yt{width:900px;border:1px solid #2A3346;border-radius:14px;overflow:hidden;background:#0F0F0F;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.yt .top{height:52px;display:flex;align-items:center;gap:16px;padding:0 18px;border-bottom:1px solid #222}
+.yt .ytlogo{display:flex;align-items:center;gap:7px;font-weight:800;font-size:14px;letter-spacing:-.02em}
+.yt .ytlogo .pl{width:26px;height:18px;border-radius:5px;background:#FF0033;display:grid;place-items:center}
+.yt .ytlogo .pl svg{width:9px;height:9px;fill:#fff}
+.yt .sbox{flex:1;max-width:420px;height:32px;border-radius:16px;border:1px solid #303030;background:#121212;display:flex;align-items:center;padding:0 12px;color:#717171;font-size:11.5px;gap:8px}
+.yt .avc{width:28px;height:28px;border-radius:50%;background:linear-gradient(140deg,#F7D57C,#D79A22);margin-left:auto}
+.yt .body{display:flex;gap:18px;padding:16px 18px 22px}
+.yt .main{flex:1;min-width:0}
+.yt .player{aspect-ratio:16/9;border-radius:10px;background:
+   radial-gradient(500px 260px at 30% 20%, rgba(245,196,81,.16), transparent 60%),
+   linear-gradient(140deg,#1A2233,#241B2E 60%,#12202A);display:grid;place-items:center;position:relative;border:1px solid #262626}
+.yt .player .live{position:absolute;left:12px;top:12px;background:#FF0033;color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:.03em}
+.yt .player .emo{font-size:52px;opacity:.4}
+.fan{position:relative;width:200px;height:140px;z-index:1}
+.fan i{position:absolute;left:50%;top:50%;width:86px;height:122px;margin:-61px 0 0 -43px;border-radius:9px;background:linear-gradient(160deg,#33405C,#1B2436);border:1px solid rgba(255,255,255,.18);box-shadow:0 14px 28px rgba(0,0,0,.55);transform-origin:bottom center}
+.fan i:nth-child(1){transform:rotate(-15deg) translate(-38px,8px)}
+.fan i:nth-child(2){transform:rotate(-4deg) translate(-8px,0);background:linear-gradient(160deg,#54401C,#2A2216);border-color:rgba(245,196,81,.5)}
+.fan i:nth-child(3){transform:rotate(11deg) translate(24px,6px)}
+.fan i::after{content:"";position:absolute;left:12px;right:12px;top:15px;height:4px;border-radius:3px;background:rgba(255,255,255,.24);box-shadow:0 14px 0 rgba(255,255,255,.15),0 28px 0 rgba(255,255,255,.1),0 42px 0 rgba(255,255,255,.07)}
+.yt .player .bar{position:absolute;left:12px;right:12px;bottom:10px;height:3px;border-radius:3px;background:rgba(255,255,255,.22)}
+.yt .player .bar i{display:block;height:100%;width:64%;background:#FF0033;border-radius:3px}
+.yt h2{font-size:17px;line-height:1.35;margin:13px 0 10px;font-weight:800;letter-spacing:-.01em}
+.yt .owner{display:flex;align-items:center;gap:10px}
+.yt .owner .a{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#2B2440,#1A2A3C);display:grid;place-items:center;font-size:13px;font-weight:800}
+.yt .owner .who{font-size:13px;font-weight:800;display:flex;align-items:center;gap:5px}
+.yt .owner .who span{font-size:10.5px;color:#8A8A8A;font-weight:600}
+.yt .owner .sb{height:30px;padding:0 13px;border-radius:16px;background:#F1F1F1;color:#0F0F0F;font-size:11.5px;font-weight:800;border:0;display:inline-flex;align-items:center;margin-left:4px}
+.yt .owner .lj{height:30px;width:30px;border-radius:50%;background:#272727;display:grid;place-items:center;color:#ddd;margin-left:2px}
+
+/* badge */
+.badge{
+  margin:12px 0 12px;height:36px;border-radius:18px;display:flex;align-items:center;gap:8px;
+  padding:0 8px 0 11px;background:linear-gradient(90deg,rgba(245,196,81,.14),rgba(245,196,81,.05));
+  border:1px solid rgba(245,196,81,.45);max-width:100%;width:fit-content;
+  box-shadow:0 4px 14px rgba(0,0,0,.35), 0 0 0 3px rgba(245,196,81,.05);
+}
+.badge .cr{width:19px;height:19px;border-radius:6px;background:linear-gradient(150deg,#F7D57C,#D79A22);display:grid;place-items:center;flex:0 0 auto}
+.badge .cr svg{width:11px;height:11px;fill:#1A1205}
+.badge .t{font-size:12px;font-weight:800;color:#F6E3B4;white-space:nowrap}
+.badge .sep{width:1px;height:14px;background:rgba(245,196,81,.3)}
+.badge .m{font-size:11.5px;color:#CBBE9B;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.badge .g{width:6px;height:6px;border-radius:50%;background:var(--green);display:block;box-shadow:0 0 0 3px rgba(61,214,140,.16)}
+.badge .link{font-size:11.5px;font-weight:800;color:var(--gold);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.badge .x{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#9A8F73;background:rgba(0,0,0,.2);margin-left:2px;font-size:11px}
+.yt .statsrow{font-size:11.5px;color:#9A9A9A;display:flex;gap:16px;align-items:center}
+.yt .statsrow .chip2{background:#272727;border-radius:16px;padding:6px 12px;font-weight:700;color:#E5E5E5;font-size:11.5px}
+.yt .desc{margin-top:14px;background:#1A1A1A;border-radius:10px;padding:12px 14px;font-size:11.5px;color:#CFCFCF;line-height:1.65}
+.yt .side{width:280px;flex:0 0 auto}
+.yt .side h5{font-size:12px;margin:0 0 10px;color:#DADADA;font-weight:800}
+.thumbmini{display:flex;gap:8px;margin-bottom:12px}
+.thumbmini .im{width:118px;height:66px;border-radius:8px;flex:0 0 auto;display:grid;place-items:center;font-size:19px;opacity:.7}
+.thumbmini .tx{font-size:11px;line-height:1.4;color:#E2E2E2}
+.thumbmini .tx small{display:block;color:#8A8A8A;margin-top:3px;font-size:10px}
+
+.arrownote{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--tx3);margin-top:10px}
+.arrownote b{color:var(--gold)}
+:root{}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hd">
+    <div class="mark"><svg viewBox="0 0 24 24"><path d="M3 8.5l4.2 3.1L12 5l4.8 6.6L21 8.5l-1.6 9.2a1 1 0 0 1-1 .8H5.6a1 1 0 0 1-1-.8L3 8.5z"/></svg></div>
+    <div>
+      <h1>랭퀸누님 — 대리깡 라이브 알림 · 확장프로그램 시안</h1>
+      <div class="sub">Manifest V3 · 단일 목적: 등록 채널의 라이브 상태 확인 → 포털/유튜브 이동</div>
+    </div>
+  </div>
+  <p class="note">카드 데이터 2026-12-17 실측 · 팝업 안에는 광고·배너를 넣지 않습니다(스토어 정책·심사 기준)</p>
+
+  <div class="row">
+    <!-- popup -->
+    <div class="col">
+      <div class="label">① 확장 팝업 · <b>380 × 540</b></div>
+      <div class="pop">
+        <span class="arrow"></span>
+        <div class="ph">
+          <span class="m"><svg viewBox="0 0 24 24"><path d="M3 8.5l4.2 3.1L12 5l4.8 6.6L21 8.5l-1.6 9.2a1 1 0 0 1-1 .8H5.6a1 1 0 0 1-1-.8L3 8.5z"/></svg></span>
+          <span class="nm">랭퀸누님</span>
+          <span class="cnt"><i></i>123</span>
+          <button class="gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H2.8a2 2 0 1 1 0-4H3a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.1V4a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11h.2a2 2 0 1 1 0 4H21" stroke-linecap="round"/></svg></button>
+        </div>
+
+        <div class="tabs">
+          <button class="on">지금 라이브 <span class="n">123</span></button>
+          <button>찜한 채널 <span class="n">2</span></button>
+        </div>
+
+        <div class="chips">
+          <span class="chip on">전체</span>
+          <span class="chip">TCG</span>
+          <span class="chip">아트토이</span>
+          <span class="chip">쿠지</span>
+          <span class="chip">스포츠</span>
+          <span class="chip more">+11</span>
+        </div>
+
+        <div class="list">
+          <div class="srow">
+            <span class="dot"></span>
+            <span class="av" style="background:linear-gradient(140deg,#2B2440,#1A2A3C)">TC</span>
+            <div class="t"><div class="n">TCG-LIVE</div><div class="c"><b>TCG-원피스 · 오리파</b></div><div class="c2">구독자 1.4만 · 라이브 12/17</div></div>
+            <button class="h on"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z"/></svg></button>
+          </div>
+          <div class="srow">
+            <span class="dot"></span>
+            <span class="av" style="background:linear-gradient(140deg,#20303A,#2A2138)">베</span>
+            <div class="t"><div class="n">베베픽</div><div class="c"><b>아트토이 · 뽑기·가챠</b></div><div class="c2">구독자 3.6만 · 라이브 12/17</div></div>
+            <button class="h on"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z"/></svg></button>
+          </div>
+          <div class="srow">
+            <span class="dot off"></span>
+            <span class="av" style="background:linear-gradient(140deg,#3A2A22,#2B2334)">춘</span>
+            <div class="t"><div class="n">춘장덕후</div><div class="c"><b>TCG-기타 · 언박싱·개봉</b></div><div class="c2">구독자 7.2만 · 라이브 12/09</div></div>
+            <button class="h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z"/></svg></button>
+          </div>
+          <div class="srow">
+            <span class="dot"></span>
+            <span class="av" style="background:linear-gradient(140deg,#2A2A3F,#1F2B34)">나</span>
+            <div class="t"><div class="n">나나코어 - 1호점</div><div class="c"><b>아트토이 · 쿠지</b></div><div class="c2">구독자 1.4만 · 라이브 12/16</div></div>
+            <button class="h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z"/></svg></button>
+          </div>
+          <div class="srow" style="border-bottom:0">
+            <span class="dot"></span>
+            <span class="av" style="background:linear-gradient(140deg,#22303F,#33251F)">즐</span>
+            <div class="t"><div class="n">즐겜유저성난파도</div><div class="c"><b>이치방쿠지 · 뽑기·가챠</b></div><div class="c2">구독자 4.2만 · 라이브 12/05</div></div>
+            <button class="h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z"/></svg></button>
+          </div>
+        </div>
+
+        <div class="pf">
+          <button class="go">랭퀸누님 포털에서 전체 보기
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </button>
+          <div class="up"><i>•</i> 업데이트 3분 전 · 캐시 5분</div>
+        </div>
+      </div>
+      <div class="arrownote">행 클릭 → 유튜브 채널 새 탭 · 하트 → 찜(로컬 저장) · <b>광고·배너 없음</b></div>
+    </div>
+
+    <!-- empty state -->
+    <div class="col">
+      <div class="label">② 상태 화면 · 라이브 0 / 첫 설치</div>
+      <div class="pop" style="height:300px">
+        <span class="arrow"></span>
+        <div class="ph">
+          <span class="m"><svg viewBox="0 0 24 24"><path d="M3 8.5l4.2 3.1L12 5l4.8 6.6L21 8.5l-1.6 9.2a1 1 0 0 1-1 .8H5.6a1 1 0 0 1-1-.8L3 8.5z"/></svg></span>
+          <span class="nm">랭퀸누님</span>
+          <span class="cnt" style="color:var(--tx2);background:#151D2E;border-color:#2A3346"><i style="background:#39425A;box-shadow:none"></i>0</span>
+          <button class="gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M4 12h2M18 12h2M12 4v2M12 18v2"/></svg></button>
+        </div>
+        <div class="tabs"><button class="on">지금 라이브 <span class="n">0</span></button><button>찜한 채널 <span class="n">2</span></button></div>
+        <div class="empty">
+          <div class="ic">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l2 5 3-10 2.5 7 1.5-2h5"/></svg>
+          </div>
+          <h4>지금 확인된 라이브가 없습니다</h4>
+          <p>최근 방송한 채널을 보거나<br>포털에서 전체 목록을 확인하세요.</p>
+          <button class="b1">최근 방송한 채널 보기</button>
+        </div>
+        <div class="pf"><button class="go">랭퀸누님 포털에서 전체 보기 ↗</button><div class="up">업데이트 실패 · 05:00 기준</div></div>
+      </div>
+      <div class="arrownote">오프라인·실패 시에도 <b>캐시 목록 유지</b> + 기준 시각 표시</div>
+    </div>
+  </div>
+
+  <!-- youtube -->
+  <div style="margin-top:38px">
+    <div class="label" style="margin-bottom:12px">③ 유튜브 시청 페이지 · 경량 배지 (<b>등록 채널일 때만</b>)</div>
+    <div class="yt">
+      <div class="top">
+        <div class="ytlogo"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></span>YouTube</div>
+        <div class="sbox">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          검색
+        </div>
+        <div class="avc"></div>
+      </div>
+      <div class="body">
+        <div class="main">
+          <div class="player">
+            <span class="live">LIVE</span>
+            <div class="fan"><i></i><i></i><i></i></div>
+            <div class="bar"><i></i></div>
+          </div>
+          <h2>원피스 카드 200구 오리파 · 오늘 라인업 공개</h2>
+          <div class="owner">
+            <span class="a">TC</span>
+            <span class="who">TCG-LIVE <span>구독자 1.4만명</span></span>
+            <button class="sb">구독</button>
+            <span class="lj"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M10.5 21h3"/></svg></span>
+          </div>
+
+          <!-- badge -->
+          <div class="badge">
+            <span class="cr"><svg viewBox="0 0 24 24"><path d="M3 8.5l4.2 3.1L12 5l4.8 6.6L21 8.5l-1.6 9.2a1 1 0 0 1-1 .8H5.6a1 1 0 0 1-1-.8L3 8.5z"/></svg></span>
+            <span class="t">랭퀸누님 등록 채널</span>
+            <span class="sep"></span>
+            <span class="m"><span class="g"></span>검수 완료 · 라이브 12/17</span>
+            <span class="sep"></span>
+            <span class="link">후기·정보 보기
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+            <span class="x">✕</span>
+          </div>
+
+          <div class="statsrow">
+            <span>조회수 3,182회 · 2시간 전</span>
+            <span class="chip2">👍 좋아요</span>
+            <span class="chip2">공유</span>
+            <span class="chip2">저장</span>
+          </div>
+          <div class="desc">
+            포켓몬·원피스 200구 오리파 진행 안내. 잔여 구좌와 라인업은 방송 화면에서 확인하실 수 있습니다.
+            <br><span style="color:#8A8A8A">#대리깡 #오리파 #원피스카드</span>
+          </div>
+        </div>
+        <div class="side">
+          <h5>다음 동영상</h5>
+          <div class="thumbmini">
+            <div class="im" style="background:linear-gradient(140deg,#2A2340,#1B2B3F)">🃏</div>
+            <div class="tx">200구 오리파 하이라이트<small>TCG-LIVE · 1일 전</small></div>
+          </div>
+          <div class="thumbmini">
+            <div class="im" style="background:linear-gradient(140deg,#20303A,#2A2138)">🧸</div>
+            <div class="tx">블라인드박스 6종 개봉<small>베베픽 · 2일 전</small></div>
+          </div>
+          <div class="thumbmini">
+            <div class="im" style="background:linear-gradient(140deg,#332A1C,#212B3A)">🏀</div>
+            <div class="tx">스포츠카드 브레이크<small>셔플셀렉션 · 3일 전</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="arrownote">배지는 <b>채널명·구독 줄 바로 아래 36px 1줄</b> · 클릭 → 포털 상세 · ✕ → 이 채널 배지 영구 숨김 · 등록 채널이 아니면 아무것도 표시하지 않음</div>
+  </div>
+</div>
+</body>
+</html>
