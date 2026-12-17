@@ -5235,8 +5235,8 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
   function cardHtml(c){
     var search = [c.name, c.name_prev, c.handle, c.cid, c.cat, c.catfull, c.country_name, c.type, c.form, (c.items||[]).join(' '), c.desc, c.title].join(' ');
     var liveBg = c.live
-      ? '<span class="bg tl hot" data-tip="최근 업로드 12개 안에서 실제 라이브 방송(actualStartTime)이 확인됨 · YouTube Data API 실측">🔴 라이브</span>'
-      : '<span class="bg tl no" data-tip="최근 영상 표본에서 라이브 스트림은 확인되지 않음 · 업로드는 확인">업로드만</span>';
+      ? '<span class="bg tl hot" data-tip="채널 ‘라이브’ 탭 실측 — 지금 라이브 중이거나 최근 90일 안 라이브 방송 기록이 있음">🔴 라이브</span>'
+      : '<span class="bg tl no" data-tip="채널 ‘라이브’ 탭에서 90일 안 라이브 기록이 확인되지 않음 — 업로드만 확인">업로드만</span>';
     var thumb;
     if(c.vid){
       thumb = '<a class="thumb" href="https://www.youtube.com/watch?v='+esc(c.vid)+'" target="_blank" rel="noopener" data-ph="'+esc(c.name)+'" title="최근 영상 재생">'
