@@ -39,6 +39,17 @@ with sync_playwright() as p:
         print("PC", view, name)
         pg.close()
 
+    # 모바일 첫 화면(390×844): 하단 탭바가 고정된 실제 폰 화면 그대로
+    pg = b.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+    pg.goto(f"{URL}#home")
+    pg.wait_for_load_state("networkidle")
+    pg.evaluate("document.fonts.ready")
+    pg.wait_for_timeout(500)
+    for out in (DL / "rankqueen_v2_mobile_first.png", SHOTS / "rankqueen_v2_mobile_first.png"):
+        pg.screenshot(path=str(out))
+    print("MOBILE-FIRST rankqueen_v2_mobile_first.png")
+    pg.close()
+
     # 모바일 홈: 탭바를 문서 끝에 고정해 한 장에 담는다
     pg = b.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
     pg.goto(f"{URL}#home")
