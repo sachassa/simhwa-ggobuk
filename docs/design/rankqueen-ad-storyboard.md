@@ -81,3 +81,34 @@
 1. **저작권·초상권 (타인 영상 짜깁기)**: 유료 광고 집행 시 원작자 신고·Google Ads 저작권 심사에 걸릴 수 있음 → ① 국내 채널 클립은 포털 입점/홍보 제휴 동의받기 ② 해외 리액션 클립은 오가닉 쇼츠 테스트용으로 쓰고, 유료 집행본은 자체 촬영·AI 실사 클립 또는 라이선스 스톡으로 교체 권장.
 2. **사행성·도박류 오인 방지**: "도박/배팅/수익 보장/무조건 당첨" 표현 금지. **"19세 이상 이용 · 정품 굿즈·컬렉터 방송 정보 안내 포털(직접 판매 없음)"** 문구 권장.
 3. **게재 설정**: Google Ads 업로드 시 채널에는 `일부 공개(Unlisted)`로 올리고, 연령 타겟 19세 이상 설정 후 집행.
+
+---
+
+## 5. 유튜브 CC(Creative Commons · 재사용 허용) 검증 클립 10편
+> 스톡 제외 · 실제 유튜브 영상 페이지에서 Creative Commons 라이선스가 확인된 실물 개봉·리액션 영상만 수록. (광고 영상 설명란에 원작자 채널명·링크 출처 표기 권장)
+
+### ① 포켓몬 카드 개봉 · 리액션 (CC)
+1. **CesarARP** — RED VICITINI PULLED! Getting The Chase From One ETB!  
+   https://www.youtube.com/watch?v=tBhQBrnkDi8
+2. **RICHBOY$KINT** — Ranking Epic Pokemon Reactions  
+   https://www.youtube.com/watch?v=isiVlNTkjQg
+3. **짱토이** — 포켓몬카드를 까는 3가지 방법!!  
+   https://www.youtube.com/watch?v=lxIsSHGw2-E
+4. **포유[PoU]** — [포켓몬카드 개봉] 버스트 임팩트 150팩 뜯기  
+   https://www.youtube.com/watch?v=3Mz_3cpiIIk
+
+### ② 인형 · 라부부 · 팝마트 언박싱 (CC)
+1. **Dio Unboxes** — LABUBU x HELLO KITTY DOLL UNBOXING  
+   https://www.youtube.com/watch?v=akNzjG0EULY
+2. **Dio Unboxes** — POP MART INOSOUL Blind Box Vinyl Figures  
+   https://www.youtube.com/watch?v=KtDNsW3WMAk
+3. **Dio Unboxes** — POP MART Blind Box Plush Pendants  
+   https://www.youtube.com/watch?v=Pv190uD6PvE
+
+### ③ 제일복권 · 이치방쿠지 (CC)
+1. **쿠신** — 쿠지에 60만원 태웠습니다 (원피스·헌헌·에반·라스트원)  
+   https://www.youtube.com/watch?v=w4tojYdya-U
+2. **이상훈TV** — [제일복권] 드래곤볼 제일복권  
+   https://www.youtube.com/watch?v=sEq-UmH9h3w
+3. **Fairybro** — Ichiban Kuji Prizes Unboxing  
+   https://www.youtube.com/watch?v=tuet7WdhALw
