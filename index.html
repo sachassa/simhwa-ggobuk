@@ -77,7 +77,7 @@ h1 em{font-style:normal;color:var(--mint)}
   font-size:11.5px;border-radius:8px;padding:5px 9px;cursor:pointer}
 .search button#clear:hover{color:#fff;border-color:var(--line2)}
 .hitline{font-size:11px;color:var(--dim);margin-top:6px;min-height:14px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:1240px;margin:0 auto;padding:9px 20px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:1240px;margin:0 auto;padding:9px 20px}
 .tab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;cursor:pointer;
   background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 11px;
   color:var(--tx2);font-family:inherit;transition:.15s}
@@ -1440,6 +1440,43 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 @media(max-width:430px){.why-btn .lg{display:none}.why-btn .sm{display:inline}}
 #cand > .sec,#newch > .sec{margin-top:4px}
 </style>
+<style>/* v6-randbox (2026-12-17) — 🎁 대리깡·랜덤박스 탭 */
+#randbox > .sec{margin-top:4px}
+.rbsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0 0}
+.rbsum>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 8px;text-align:center;min-width:0}
+.rbsum b{display:block;font-size:17px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbsum span{display:block;font-size:10.5px;color:var(--dim);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rblaw{display:flex;flex-direction:column;gap:6px;background:rgba(255,176,46,.05);border:1px solid rgba(255,176,46,.22);
+  border-radius:12px;padding:10px 12px;margin:11px 0 0}
+.rblaw>b{font-size:11.5px;color:#ffcf7a;font-weight:900}
+.rblaw ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.rblaw li{font-size:11.5px;color:var(--tx2);line-height:1.55;padding-left:11px;position:relative}
+.rblaw li::before{content:"·";position:absolute;left:2px;top:0;color:#ffcf7a;font-weight:900}
+.rblaw li b{color:#fff}
+.rbfil{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.rbfil .rbl{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--dim);margin-right:2px}
+.rbfil .chip2{padding:5px 10px}
+.rbc{font-style:normal;opacity:.6;font-weight:700;margin-left:3px;font-variant-numeric:tabular-nums}
+.rbn{font-size:10.5px;font-weight:800;color:#9fe9c2;margin-left:2px}
+.rbsrc{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.rbsrc .rbl{font-size:10px;font-weight:800;color:var(--dim);flex:0 0 auto}
+.rbsrc a{font-size:10.5px;font-weight:800;color:#a9c9ff;background:rgba(91,157,255,.08);border:1px solid rgba(91,157,255,.24);
+  border-radius:8px;padding:1px 7px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbsrc a:hover{color:#dbe9ff;background:rgba(91,157,255,.18);border-color:rgba(91,157,255,.5)}
+.rbsrc .rbnone{font-size:10.5px;color:var(--dim);line-height:1.45}
+.thumb.noph::before{content:attr(data-ph);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:12px;font-size:13px;font-weight:800;color:#8fa3b5;z-index:0;line-height:1.4}
+.thumb>div.bg.tl{z-index:2}
+.gcard .rbmore{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media (max-width:820px){
+  .rbsum{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .rbsum b{font-size:15px}
+  .rblaw li{font-size:11px}
+  .rbfil{gap:5px;margin:8px 0 0}
+  .rbfil .chip2{font-size:10.5px;padding:5px 9px}
+  .rbfil .rbl{flex-basis:100%;margin:0 0 1px}
+}
+</style>
 </head>
 <body>
 <div class="loadwrap" id="loadwrap"><img class="loadgif" src="assets/marilyn-fullbody.png" alt="심화꼬북 큐레이터"><span>데이터 불러오는 중…</span></div>
@@ -1919,7 +1956,7 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 </div>
 <div class="chips" id="chips"></div>
 </div>
-<div class="searchrow"><div class="search"><span class="ico">🔎</span><input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="채널·소재·수치·검색어로 3개 탭 통합 검색" aria-label="통합 검색"><span class="hint">/</span><button id="clear" type="button">초기화</button></div></div>
+<div class="searchrow"><div class="search"><span class="ico">🔎</span><input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="채널·소재·수치·검색어로 전체 탭 통합 검색" aria-label="통합 검색"><span class="hint">/</span><button id="clear" type="button">초기화</button></div></div>
 <div class="hitline" id="hitline"></div>
 </div></header>
 <div class="tabbar"><nav class="tabs" role="tablist" aria-label="탭">
@@ -1927,12 +1964,14 @@ body.bm-open .tabbar,body.bm-open .fab-wrap{display:none!important}
 <button class="tab" role="tab" id="tb-newch" data-pane="newch" aria-controls="newch" aria-selected="false" title="🌱 새 채널"><span class="tl"><b>🌱 새 채널</b><span class="n" id="n-newch">—</span></span><span class="ts">가입 90일 이내</span></button>
 <button class="tab" role="tab" id="tb-tab2" data-pane="tab2" aria-controls="tab2" aria-selected="false" title="🔥 이슈·소재"><span class="tl"><b>🔥 이슈·소재</b><span class="n" id="n-tab2">—</span></span><span class="ts">소재 지도 · 검색어</span></button>
 <button class="tab" role="tab" id="tb-niche" data-pane="niche" aria-controls="niche" aria-selected="false" title="🎭 니치밴딩"><span class="tl"><b><span class="lg">🎭 니치밴딩</span><span class="sm">🎭 니치</span></b><span class="n" id="n-niche">—</span></span><span class="ts">포맷 × 시장 · 무얼굴</span></button>
+<button class="tab" role="tab" id="tb-randbox" data-pane="randbox" aria-controls="randbox" aria-selected="false" title="🎁 대리깡·랜덤박스"><span class="tl"><b><span class="lg">🎁 대리깡·랜덤박스</span><span class="sm">🎁 대리깡</span></b><span class="n" id="n-randbox">—</span></span><span class="ts">합법 라이브 75채널</span></button>
 </nav></div>
 <main>
 <section class="pane active" id="cand" role="tabpanel" aria-labelledby="tb-cand"></section>
 <section class="pane" id="newch" role="tabpanel" aria-labelledby="tb-newch"></section>
 <section class="pane" id="tab2" role="tabpanel" aria-labelledby="tb-tab2"></section>
 <section class="pane" id="niche" role="tabpanel" aria-labelledby="tb-niche"><div class="sec"><div class="empty show">🎭 니치밴딩 자료를 불러오는 중입니다…</div></div></section>
+<section class="pane" id="randbox" role="tabpanel" aria-labelledby="tb-randbox"><div class="sec"><div class="empty show">🎁 대리깡·랜덤박스 자료를 불러오는 중입니다…</div></div></section>
 </main>
 <div class="toast" id="toast"></div>
 <div class="tip" id="tip"></div>
@@ -2051,7 +2090,7 @@ function matchQ(el){
   return true;
 }
 function applyAll(){
-  ['cand','newch','niche'].forEach(function(pid){
+  ['cand','newch','niche','randbox'].forEach(function(pid){
     var pane = document.getElementById(pid); if(!pane) return;
     pane.querySelectorAll('.grp').forEach(function(g){
       var shown = 0;
@@ -2060,6 +2099,16 @@ function applyAll(){
         if(ok && pid==='niche'){
           var f = window.__nicheFmt || 'all';
           if(f!=='all'){ ok = (f==='국내 미개척') ? (el.getAttribute('data-gap')==='1') : (el.getAttribute('data-fmt')===f); }
+        }
+        if(ok && pid==='randbox'){
+          var rc = window.__rbCat || 'all', rk = window.__rbKind || 'all';
+          if(rc!=='all' && el.getAttribute('data-cat')!==rc) ok = false;
+          if(ok && rk!=='all'){
+            if(rk==='live') ok = el.getAttribute('data-live')==='1';
+            else if(rk==='upload') ok = el.getAttribute('data-live')==='0';
+            else if(rk==='KR') ok = el.getAttribute('data-country')==='KR';
+            else if(rk==='abroad') ok = el.getAttribute('data-country')!=='KR';
+          }
         }
         el.style.display = ok ? '' : 'none'; if(ok) shown++;
       });
@@ -5016,7 +5065,7 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
 <script>
 /* 📊 사용 횟수 세기 — 어떤 버튼이 많이 쓰이는지 보려는 것. 보내는 값은 ev·tab·dev·page_date 넷뿐(아이디·제목·검색어 없음). 실패하면 조용히 넘어간다. */
 (function(){
-  var last = {}, TABS = {cand:'후보', newch:'새채널', tab2:'이슈', niche:'니치밴딩'};
+  var last = {}, TABS = {cand:'후보', newch:'새채널', tab2:'이슈', niche:'니치밴딩', randbox:'대리깡'};
   var OFF = 'simhwaTrackOff';
   function curTab(){ var a = document.querySelector('.pane.active'); return a ? (TABS[a.id] || a.id) : ''; }
   window.track = function(ev, tab){
@@ -5149,6 +5198,163 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
     .then(render)
     .catch(function(e){
       pane.innerHTML = '<div class="sec"><div class="errbox">니치밴딩 자료를 불러오지 못했습니다.<br>'+esc(String(e.message||e))+'</div></div>';
+    });
+})();
+</script>
+<script>
+/* 🎁 대리깡·랜덤박스 탭 — 합법 라이브 대리깡·랜덤박스 채널 실측 (2026-12-16 수집) */
+(function(){
+  var pane = document.getElementById('randbox');
+  if(!pane) return;
+  window.__rbCat = 'all'; window.__rbKind = 'all';
+  var CH = [], META = null;
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function host(u){ return String(u||'').replace(/^https?:\/\//,'').replace(/\/+$/,''); }
+  function md(d){ return d ? String(d).slice(5) : '—'; }
+
+  var TYPE_TIP = {
+    '공식팩':'제조사 정품 미개봉 박스·팩을 대신 개봉(대리개봉). 구성이 제조사 기준이라 가장 투명',
+    '정품랜덤박스':'정품 인형·피규어·원석을 랜덤박스·스쿱 형태로 판매',
+    '오리파병행':'자체 기획 랜덤팩(오리파·미스터리팩·리미티드팩)을 함께 판매 — 구성·환원률 표기 확인 필요',
+    '브레이크':'박스·케이스를 여러 명이 팀·자리 단위로 나눠 갖는 그룹 브레이크',
+    '쿠지':'이치방쿠지·캡슐·종이뽑기·룰렛형 추첨 판매'
+  };
+  function typeBg(t){
+    if(t==='공식팩') return 'ok';
+    if(t==='오리파병행') return 'warn';
+    if(t==='브레이크') return 'cy';
+    if(t==='쿠지') return 'violet';
+    return 'mint';
+  }
+
+  function cardHtml(c){
+    var search = [c.name, c.handle, c.cat, c.catfull, c.country_name, c.type, (c.items||[]).join(' '), c.desc, c.title].join(' ');
+    var liveBg = c.live
+      ? '<span class="bg tl hot" data-tip="최근 3개월 안에 라이브 스트림이 실제로 있었음을 확인 (YouTube Data API 실측)">🔴 라이브</span>'
+      : '<span class="bg tl no" data-tip="최근 영상 표본에서 라이브 스트림은 확인되지 않음 · 업로드는 확인">업로드만</span>';
+    var thumb;
+    if(c.vid){
+      thumb = '<a class="thumb" href="https://www.youtube.com/watch?v='+esc(c.vid)+'" target="_blank" rel="noopener" data-ph="'+esc(c.name)+'" title="최근 영상 재생">'
+        + '<img src="https://i.ytimg.com/vi/'+esc(c.vid)+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display=&quot;none&quot;;this.parentNode.classList.add(&quot;noph&quot;)">'
+        + liveBg + '<span class="playbtn">▶</span></a>';
+    } else {
+      thumb = '<div class="thumb noph" data-ph="'+esc(c.name)+'">' + liveBg + '</div>';
+    }
+    var links = (c.links||[]).map(function(u){
+      return '<a href="'+esc(u)+'" target="_blank" rel="noopener nofollow">'+esc(host(u))+'</a>';
+    }).join('');
+    var contact = links
+      ? '<div class="rbsrc"><span class="rbl">판매·문의</span>' + links + '</div>'
+      : (c.cnote ? '<div class="rbsrc"><span class="rbl">판매·문의</span><span class="rbnone">'+esc(c.cnote)+'</span></div>' : '');
+    var items = (c.items||[]).map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('');
+    var nextBadge = c.next_live ? '<span class="bg blue" data-tip="예정된 라이브">다음 라이브 '+esc(md(c.next_live))+'</span>' : '';
+    return '<article class="gcard js-item" data-cat="'+esc(c.cat)+'" data-country="'+esc(c.country)+'" data-live="'+(c.live?'1':'0')+'" data-search="'+esc(search)+'">'
+      + thumb
+      + '<div class="ytbar"><a class="yt-btn" href="'+esc(c.url)+'" target="_blank" rel="noopener">채널 바로가기 ↗</a></div>'
+      + '<div class="gbody">'
+      + '<div class="chline"><b>'+esc(c.name)+'</b><span class="subs">'+esc(c.handle)+'</span></div>'
+      + '<div class="bgs">'
+        + '<span class="bg cat" data-tip="'+esc(c.catfull)+'">'+esc(c.cat)+'</span>'
+        + '<span class="bg blue" data-tip="채널 국가 · '+esc(c.country_name)+'">'+(c.country==='KR'?'🇰🇷 국내':'🌍 해외')+'</span>'
+        + '<span class="bg '+typeBg(c.type)+'" data-tip="'+esc(TYPE_TIP[c.type]||'')+'">'+esc(c.type)+'</span>'
+        + nextBadge
+      + '</div>'
+      + '<div class="stats3 s4">'
+        + '<div><b>'+esc(c.subs_t)+'</b><span>구독자</span></div>'
+        + '<div><b>'+Number(c.videos||0).toLocaleString('ko-KR')+'편</b><span>총영상</span></div>'
+        + '<div><b>'+Number(c.live90||0)+'회</b><span>90일 라이브</span></div>'
+        + '<div><b>'+esc(md(c.last_live || c.last_upload))+'</b><span>'+(c.last_live?'최근 라이브':'최근 업로드')+'</span></div>'
+      + '</div>'
+      + (items ? '<div class="tags">'+items+'</div>' : '')
+      + '<div class="h2s">'+esc(c.desc)+'</div>'
+      + contact
+      + '</div></article>';
+  }
+
+  function chipRow(label, dim, items){
+    return '<div class="rbfil" id="rb-'+dim+'"><span class="rbl">'+label+'</span>'
+      + items.map(function(x){
+          return '<button class="chip2'+(x.on?' on':'')+'" type="button" data-v="'+esc(x.v)+'">'+esc(x.label)+(x.n!=null?'<i class="rbc">'+x.n+'</i>':'')+'</button>';
+        }).join('')
+      + (dim==='kind' ? '<span class="rbn" id="rbn"></span>' : '') + '</div>';
+  }
+
+  function countShown(){
+    var rc = window.__rbCat || 'all', rk = window.__rbKind || 'all';
+    return CH.filter(function(c){
+      if(rc!=='all' && c.cat!==rc) return false;
+      if(rk==='live' && !c.live) return false;
+      if(rk==='upload' && c.live) return false;
+      if(rk==='KR' && c.country!=='KR') return false;
+      if(rk==='abroad' && c.country==='KR') return false;
+      return true;
+    }).length;
+  }
+  function updCount(){ var n = document.getElementById('rbn'); if(n) n.textContent = '이 조건 '+countShown()+'곳'; }
+
+  function bindRow(dim){
+    var row = document.getElementById('rb-'+dim);
+    if(!row) return;
+    row.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.chip2') : null;
+      if(!b) return;
+      row.querySelectorAll('.chip2').forEach(function(x){ x.classList.toggle('on', x===b); });
+      var v = b.getAttribute('data-v');
+      if(dim==='cat') window.__rbCat = v; else window.__rbKind = v;
+      if(typeof stopAllVideos==='function') stopAllVideos();
+      if(typeof applyAll==='function') applyAll();
+      updCount();
+    });
+  }
+
+  function render(d){
+    META = d.meta || {}; CH = d.channels || [];
+    var m = META, cats = m.categories || [];
+    var catChips = [{v:'all', label:'전체', n:m.total, on:true}].concat(cats.map(function(c){ return {v:c.name, label:c.name, n:c.n}; }));
+    var kindChips = [
+      {v:'all', label:'전체', on:true},
+      {v:'live', label:'🔴 라이브 확인', n:m.live},
+      {v:'upload', label:'업로드만', n:m.upload_only},
+      {v:'KR', label:'🇰🇷 국내', n:m.kr},
+      {v:'abroad', label:'🌍 해외', n:m.abroad}
+    ];
+    var head = '<div class="sec">'
+      + '<h2 class="sech">🎁 대리깡·랜덤박스 <span class="cnt">'+m.total+'곳 실측</span></h2>'
+      + '<div class="h2s"><b>무엇</b> — 정품 카드·토이·쿠지·앨범을 라이브로 대신 까 주는 채널(대리깡·브레이크·쿠지)입니다. 구독자·총영상·최근 라이브는 YouTube Data API 실측(<b>'+esc(m.surveyed)+'</b>)이고, 그 시점에 최근 3개월 라이브·업로드가 확인된 채널만 실었습니다.</div>'
+      + '<div class="rbsum">'
+        + '<div><b>'+m.total+'</b><span>총 채널</span></div>'
+        + '<div><b>'+m.live+'</b><span>라이브 확인</span></div>'
+        + '<div><b>'+m.kr+'</b><span>국내</span></div>'
+        + '<div><b>'+m.abroad+'</b><span>해외</span></div>'
+      + '</div>'
+      + '<div class="rblaw"><b>합법·주의 기준</b><ul>'
+        + '<li><b>합법</b> — 정품·공식 유통 상품의 대리깡·브레이크·쿠지는 판매자가 산 물건을 대신 까 주는 거래라 그 자체로 불법은 아닙니다. 제조사 정품 미개봉 박스·팩만 다루는 <b>공식팩</b> 채널이 가장 투명합니다.</li>'
+        + '<li><b>제외</b> — 명품 레플리카·짝퉁 판매 라이브는 빠졌습니다. 수집한 496개 채널의 제목·설명을 레플리카·짝퉁·이미테이션·명품으로 재검색해 해당 판매 채널이 없음을 확인했습니다.</li>'
+        + '<li><b>주의</b> — 사설 오리파(자체 랜덤팩)는 구성·환원률이 판매자 재량이라, 현금 환급·확률 미고지 방식은 피해야 합니다. 유형 배지로 구분했고, 불법 도박·현금 환전성 채널도 없음을 확인했습니다.</li>'
+        + '<li><b>참고</b> — 도파민TCG는 제목에 "대리깡만, 오리파X"를 명시한 박스 개봉 전용(자체 팩 없음)입니다. 최근 라이브가 없고 업로드로만 확인된 '+ (m.upload_only||0) +'곳은 "업로드만" 필터로 볼 수 있습니다.</li>'
+      + '</ul></div>'
+      + chipRow('분야', 'cat', catChips)
+      + chipRow('구분', 'kind', kindChips)
+      + '</div>';
+    var groups = cats.map(function(c){
+      var list = CH.filter(function(x){ return x.cat===c.name; });
+      return '<div class="grp" data-grp="'+esc(c.name)+'">'
+        + '<h3 class="grph">'+esc(c.name)+' <span class="gcnt">'+list.length+'곳</span>'
+        + '<span class="gsub">'+esc(c.full||'')+' · 라이브 '+c.live+' · 국내 '+c.kr+' : 해외 '+c.abroad+'</span></h3>'
+        + '<div class="grid">'+list.map(cardHtml).join('')+'</div></div>';
+    }).join('');
+    pane.innerHTML = head + groups;
+    var n = document.getElementById('n-randbox'); if(n) n.textContent = m.total;
+    bindRow('cat'); bindRow('kind'); updCount();
+    if(typeof applyAll==='function') applyAll();
+  }
+
+  fetch('data/unboxing_channels.json', {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(render)
+    .catch(function(e){
+      pane.innerHTML = '<div class="sec"><div class="errbox">대리깡·랜덤박스 자료를 불러오지 못했습니다.<br>'+esc(String(e.message||e))+'</div></div>';
     });
 })();
 </script>
