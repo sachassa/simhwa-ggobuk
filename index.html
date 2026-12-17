@@ -5236,7 +5236,7 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
     var thumb;
     if(c.vid){
       thumb = '<a class="thumb" href="https://www.youtube.com/watch?v='+esc(c.vid)+'" target="_blank" rel="noopener" data-ph="'+esc(c.name)+'" title="최근 영상 재생">'
-        + '<img src="https://i.ytimg.com/vi/'+esc(c.vid)+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display=&quot;none&quot;;this.parentNode.classList.add(&quot;noph&quot;)">'
+        + '<img src="https://i.ytimg.com/vi/'+esc(c.vid)+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.display=&quot;none&quot;;this.parentNode.classList.add(&quot;noph&quot;)" onload="if(this.naturalWidth && this.naturalWidth<200){this.style.display=&quot;none&quot;;this.parentNode.classList.add(&quot;noph&quot;)}">'
         + liveBg + '<span class="playbtn">▶</span></a>';
     } else {
       thumb = '<div class="thumb noph" data-ph="'+esc(c.name)+'">' + liveBg + '</div>';
