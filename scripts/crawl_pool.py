@@ -259,6 +259,17 @@ LONG_SEEDS = {
                     ["snowboard carving", "ski technique", "skiing tutorial"]),
     "📼 레트로 광고·옛날 CF": (["옛날 광고", "80년대 CF", "레트로 광고"],
                           ["retro commercials", "vintage tv ads", "old commercials"]),
+    # ---- 2026-12-18 추가: 분야 108 → 113 ----
+    "🏍️ 모터사이클·바이크": (["바이크 정비", "오토바이 라이딩", "모터사이클 시승"],
+                        ["motorcycle rebuild", "motorcycle review", "motogp explained"]),
+    "🕯️ 캔들·레진 공예": (["캔들 만들기", "레진 공예", "석고 방향제 만들기"],
+                     ["candle making", "resin art tutorial", "epoxy resin craft"]),
+    "💅 네일아트": (["네일아트", "젤네일 하는법", "네일 디자인"],
+                ["nail art tutorial", "gel nails at home", "nail design ideas"]),
+    "⌨️ 키보드 커스텀": (["키보드 커스텀", "기계식 키보드 조립", "키캡 리뷰"],
+                    ["custom keyboard build", "mechanical keyboard sound test", "keycap review"]),
+    "🤿 스쿠버 다이빙·수중": (["스쿠버다이빙", "프리다이빙", "다이빙 사고 분석"],
+                        ["scuba diving", "freediving underwater", "cave diving story"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -483,6 +494,16 @@ SHORTS_SEEDS_BY_CAT = {
                     ["skiing #shorts", "snowboard #shorts", "carving #shorts"]),
     "📼 레트로 광고·옛날 CF": (["옛날 광고 #shorts", "레트로 광고 #shorts", "CF #shorts"],
                           ["retro commercial #shorts", "vintage ads #shorts", "old ads #shorts"]),
+    "🏍️ 모터사이클·바이크": (["바이크 #shorts", "오토바이 라이딩 #shorts", "모터사이클 #shorts"],
+                        ["motorcycle #shorts", "bike life #shorts", "motogp #shorts"]),
+    "🕯️ 캔들·레진 공예": (["캔들 만들기 #shorts", "레진 공예 #shorts", "레진아트 #shorts"],
+                     ["resin art #shorts", "candle making #shorts", "epoxy resin #shorts"]),
+    "💅 네일아트": (["네일아트 #shorts", "젤네일 #shorts", "네일 디자인 #shorts"],
+                ["nail art #shorts", "gel nails #shorts", "nail design #shorts"]),
+    "⌨️ 키보드 커스텀": (["키보드 커스텀 #shorts", "키캡 #shorts", "기계식키보드 타건 #shorts"],
+                    ["keyboard asmr #shorts", "custom keyboard #shorts", "keycaps #shorts"]),
+    "🤿 스쿠버 다이빙·수중": (["스쿠버다이빙 #shorts", "프리다이빙 #shorts", "수중 촬영 #shorts"],
+                        ["scuba diving #shorts", "freediving #shorts", "underwater #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
