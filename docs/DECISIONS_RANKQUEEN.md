@@ -14,7 +14,7 @@
 | **도메인 (확정)** | **`rankqueen.kr`** | `rankqueen.com`은 기존 선점. `.kr`·`.co.kr`·`rankqueennunim.com` 미등록 확인 후 `rankqueen.kr` 확정 |
 | **사이트 전체 톤 & 배너** | **밝은 팝 핑크/퍼플 톤 (`8b` 스타일)** | 화이트 상단바 + 핑크↔퍼플 그라데이션 + 파스텔 라벤더/핑크 히어로 배너 (기존 다크 목업은 밝은 팝 톤으로 전환 예정) |
 | **대표 캐릭터** | **SD 치비 캐릭터 (`3_chibi_emblem_badge_1200.png`)** | 금테 원형 배지 + 왕관 + 금발 단발 + 콧수염 + 빨간 홀터넥 원피스 |
-| **로고 방향** | **SD 치비 캐릭터 + 밝은 팝 핑크/퍼플 타이포 결합** | 사이트 톤과 어우러지는 캐릭터+워드마크 조합 제작 중 (`docs/assets/rankqueen/logos/`) |
+| **로고 방향** | **SD 치비 캐릭터 + 밝은 팝 핑크/퍼플 타이포 결합 — 최종 확정: 주아체 로고** | **`docs/assets/rankqueen/rankqueen_final_logo_jua.png`** (금테 원형 캐릭터 + 주아체 워드마크, 화이트 외곽선) · 2026-12-18 다워니님 확정. 골드링(1번)·팝링(2번)은 참고 시안 |
 | **대상 채널 범위** | **한국(국내) 채널 전용, 조건 없이 전수 수집** | 해외 채널 17곳 제거. 구독자·최근 라이브·활동 기간 제한 없이 중복(`channel_id`)만 피해 수집 (짝퉁/레플리카만 제외) |
 | **비즈니스 모델** | **직접 판매 없음** · 커뮤니티 + 광고(애드센스/유입) + **자체 채널 판매 링크 배너 연결** + 오프라인 매장/파트너 제휴 | 사이트 내 직접 결제·판매 금지. 본인 채널 판매 사이트는 배너 링크로만 연결 |
 | **크롬 확장프로그램** | **광고 배너 삽입 금지**, 포털 연결 창구로만 사용 | Chrome 웹 스토어 심사 거절 방지(단일 목적, Manifest V3, 최소 권한, 등록비 $5) |
@@ -80,7 +80,9 @@
   - `docs/design/rankqueen-portal-spec.md`
   - `docs/design/rankqueen-extension-spec.md`
   - `docs/design/storyboard.md`
-  - `docs/design/samples/portal-mockup.html` (최신 랭킹·커뮤니티·거래·도감·시세·매장·캘린더·가상깡·주의보 반영본)
+  - `docs/design/portal-mockup.html` (**최신 v2 · 밝은 팝 톤 · 7대 메뉴 · 2026-12-18**)
+  - `docs/design/screenshots/rankqueen_v2_*.png` (v2 캡처 8장: 홈·매장지도·온라인 샵·커뮤니티·랭킹·라이브·도감 PC + 모바일)
+  - `docs/design/samples/portal-mockup-dark-v1.html` (초기 다크 톤 목업 · 보관)
   - `docs/design/samples/extension-mockup.html`
 - **배너·프로필·유튜브 채널아트·로고 시안 자산**: `docs/assets/rankqueen/` 및 `docs/assets/rankqueen/logos/`
 
@@ -88,6 +90,6 @@
 
 ## 5. 다음 실행/확인 과제
 
-1. **밝은 팝 핑크/퍼플 톤 + SD 로고 결합 + 지도형 매장 + 편성표 + 사장님 관리**를 최종 시안에 반영 및 실제 구현
+1. **밝은 팝 핑크/퍼플 톤 + SD 로고 결합 + 지도형 매장 + 편성표 + 사장님 관리** — 디자인 시안 v2(`docs/design/portal-mockup.html`)로 반영 완료(2026-12-18). 남은 것: 실제 프론트 구현
 2. **도메인(`rankqueen.kr`) 구입처** 3곳 중 최종 선택 및 구매
 3. **12-18 한국 대리깡 전수 수집** 완료 후 12-19 05:50 최종 분류 및 Supabase `unboxing_channels` 테이블 생성·적재
