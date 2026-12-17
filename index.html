@@ -5280,18 +5280,21 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
       + (dim==='kind' ? '<span class="rbn" id="rbn"></span>' : '') + '</div>';
   }
 
-  function countShown(){
-    var rc = window.__rbCat || 'all', rk = window.__rbKind || 'all';
-    return CH.filter(function(c){
-      if(rc!=='all' && c.cat!==rc) return false;
-      if(rk==='live' && !c.live) return false;
-      if(rk==='upload' && c.live) return false;
-      if(rk==='KR' && c.country!=='KR') return false;
-      if(rk==='abroad' && c.country==='KR') return false;
-      return true;
-    }).length;
+  function visibleCount(){
+    var n = 0;
+    pane.querySelectorAll('.js-item').forEach(function(el){ if(el.style.display!=='none') n++; });
+    return n;
   }
-  function updCount(){ var n = document.getElementById('rbn'); if(n) n.textContent = '이 조건 '+countShown()+'곳'; }
+  function afterFilter(){
+    var n = visibleCount();
+    var lab = document.getElementById('rbn');
+    if(lab) lab.textContent = '이 조건 ' + n + '곳';
+    var emp = document.getElementById('rbEmpty');
+    if(emp){
+      if(n){ emp.hidden = true; emp.classList.remove('show'); }
+      else { emp.hidden = false; emp.classList.add('show'); }
+    }
+  }
 
   function bindRow(dim){
     var row = document.getElementById('rb-'+dim);
@@ -5304,7 +5307,6 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
       if(dim==='cat') window.__rbCat = v; else window.__rbKind = v;
       if(typeof stopAllVideos==='function') stopAllVideos();
       if(typeof applyAll==='function') applyAll();
-      updCount();
     });
   }
 
@@ -5336,18 +5338,28 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
       + '</ul></div>'
       + chipRow('분야', 'cat', catChips)
       + chipRow('구분', 'kind', kindChips)
+      + '<div class="empty" id="rbEmpty" hidden>선택한 조건(분야·구분·검색어)에 맞는 채널이 없습니다. 필터에서 <b>전체</b>를 누르면 75곳이 모두 나옵니다.</div>'
       + '</div>';
     var groups = cats.map(function(c){
       var list = CH.filter(function(x){ return x.cat===c.name; });
       return '<div class="grp" data-grp="'+esc(c.name)+'">'
         + '<h3 class="grph">'+esc(c.name)+' <span class="gcnt">'+list.length+'곳</span>'
-        + '<span class="gsub">'+esc(c.full||'')+' · 라이브 '+c.live+' · 국내 '+c.kr+' : 해외 '+c.abroad+'</span></h3>'
+        + '<span class="gsub">'+esc(c.full||'')+' · 라이브 '+c.live+' · 국내 '+c.kr+' · 해외 '+c.abroad+'</span></h3>'
         + '<div class="grid">'+list.map(cardHtml).join('')+'</div></div>';
     }).join('');
     pane.innerHTML = head + groups;
     var n = document.getElementById('n-randbox'); if(n) n.textContent = m.total;
-    bindRow('cat'); bindRow('kind'); updCount();
-    if(typeof applyAll==='function') applyAll();
+    bindRow('cat'); bindRow('kind');
+    if(typeof applyAll==='function') applyAll(); else afterFilter();
+  }
+
+  /* 전역 검색·탭 전환으로 필터가 다시 걸려도 "이 조건 N곳"·빈 결과 안내가 같이 맞도록 applyAll을 한 번 더 감싼다 */
+  var _origApply = window.applyAll;
+  if(typeof _origApply === 'function'){
+    window.applyAll = function(){
+      _origApply.apply(this, arguments);
+      afterFilter();
+    };
   }
 
   fetch('data/unboxing_channels.json', {cache:'no-store'})
