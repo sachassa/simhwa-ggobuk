@@ -245,20 +245,79 @@ footer.site-foot{margin-top:26px;border-top:1px solid var(--line);background:lin
 .live-card .lc-b b{display:block;font-size:13px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .live-card .lc-b span{display:block;font-size:11px;color:var(--ink3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .live-card .lc-b .pbadge{display:inline-flex;font-size:9.5px;padding:2px 6px}
-.sched{display:grid;grid-template-columns:132px 1fr;border-top:1px solid var(--line)}
+.sched{display:grid;grid-template-columns:var(--lbl) 1fr;--lbl:132px;position:relative;border-top:1px solid var(--line)}
 .sched-hours{grid-column:2;display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid var(--line);background:#FFFBFD}
 .sched-hours span{font-size:10.5px;color:var(--ink3);padding:7px 0 7px 6px;border-left:1px solid #F6EAF4;font-weight:800;grid-column:span 2}
 .sched-body{display:contents}
 .sched-ch{display:flex;align-items:center;gap:7px;padding:0 8px;border-bottom:1px solid #FBF1F7;font-size:11.5px;letter-spacing:-.02em;min-height:52px}
 .sched-row{grid-column:2;position:relative;display:grid;grid-template-columns:repeat(12,1fr);border-bottom:1px solid #FBF1F7;min-height:52px;background:
   repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),#F8EEF6 calc(100%/12 - 1px),#F8EEF6 calc(100%/12))}
-.sblk{align-self:center;margin:0 3px;border-radius:9px;padding:6px 8px;font-size:10.5px;line-height:1.25;overflow:hidden;letter-spacing:-.02em;white-space:nowrap;text-overflow:ellipsis}
+.sblk{align-self:center;margin:0 3px;border-radius:9px;padding:6px 8px;font-size:10.5px;line-height:1.25;overflow:hidden;letter-spacing:-.02em;white-space:nowrap;text-overflow:ellipsis;position:relative;display:flex;flex-direction:column;justify-content:center;gap:1px}
 .sb1{background:#FFE3F0;color:#C21C6B;border:1px solid #FFC7E1}
 .sb2{background:#EDE3FF;color:#5B21C9;border:1px solid #DCCBFF}
 .sb3{background:#DFF6EF;color:#0E8A73;border:1px solid #C3EEDF}
 .sb4{background:#FFEFD9;color:#B5660B;border:1px solid #FFDFB8}
-.sb-ad{background:repeating-linear-gradient(135deg,#FFF6DA,#FFF6DA 7px,#FFF0C6 7px,#FFF0C6 14px);color:#8A6B00;border:1px dashed #E9C766;display:flex;align-items:center;gap:5px}
+.sb-ad{background:repeating-linear-gradient(135deg,#FFF6DA,#FFF6DA 7px,#FFF0C6 7px,#FFF0C6 14px);color:#8A6B00;border:1px dashed #E9C766;display:flex;flex-direction:row;align-items:center;gap:5px}
 
+/* ── ON AIR · 지금 시각(실시간) ── */
+@keyframes onairGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,46,136,.42)}70%{box-shadow:0 0 0 7px rgba(255,46,136,0)}}
+@keyframes onairBlink{0%,100%{opacity:1}50%{opacity:.22}}
+.nowchip{display:inline-flex;align-items:center;gap:5px;background:#FFF0F7;border:1px solid #FFC7E1;color:var(--pink-d);font-size:11px;font-weight:800;border-radius:20px;padding:4px 10px;white-space:nowrap;letter-spacing:-.01em}
+.nowchip i{width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 3px rgba(255,46,136,.16);animation:onairBlink 1.2s infinite;flex:none}
+.nowchip.sm{font-size:10px;padding:3px 8px;margin-left:auto}
+.sec-head .nowchip+.more{margin-left:8px}
+.onair-tag{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#FF2E88,#E51277);color:#fff;font-size:9.5px;font-weight:800;border-radius:6px;padding:3px 6px;letter-spacing:.03em;box-shadow:0 0 0 3px rgba(255,46,136,.16),0 3px 10px rgba(255,46,136,.45);animation:onairGlow 2.4s ease-out infinite;z-index:2}
+.onair-tag .pulse{width:5px;height:5px;border-radius:50%;background:#fff;animation:onairBlink 1.2s infinite}
+.live-card.onair{border-color:#FFA8CE;box-shadow:0 10px 26px rgba(255,46,136,.16)}
+.live-card.onair .lc-name b{color:var(--pink-d)}
+.st-on{display:inline-flex;align-items:center;gap:4px;background:#FFF0F7;border:1px solid #FFC7E1;color:var(--pink-d);font-size:10.5px;font-weight:800;border-radius:20px;padding:2px 7px;white-space:nowrap;letter-spacing:-.01em}
+.st-on i{width:5px;height:5px;border-radius:50%;background:var(--pink);animation:onairBlink 1.2s infinite;flex:none}
+
+/* ── 채널 소개(사장님 등록) ── */
+.off-badge{display:inline-flex;align-items:center;gap:2px;font-size:9.5px;font-weight:800;border-radius:20px;padding:2px 6px;background:linear-gradient(135deg,#FFD96B,#FFAE2B);color:#7A3E00;flex:none;white-space:nowrap;box-shadow:0 2px 6px rgba(255,174,43,.28)}
+.lc-intro{margin-top:7px;padding-top:7px;border-top:1px dashed #F6E3EF}
+.intro-src{display:inline-block;font-style:normal;font-size:9px;font-weight:800;color:var(--purple-d);background:var(--purple-t);border:1px solid #E6DBFF;border-radius:5px;padding:1px 4px;margin-bottom:4px;letter-spacing:-.01em}
+.lc-intro p{font-size:10.5px;line-height:1.5;min-height:31.5px;color:var(--ink2);letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.live-card .lc-b .lc-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.live-card .lc-b .lc-meta span{display:inline-block;font-size:9.5px;line-height:1.3;color:var(--ink3);background:#FBF5FA;border:1px solid #F4E7F1;border-radius:6px;padding:2px 5px;margin-top:0;white-space:nowrap;overflow:visible;text-overflow:clip}
+.live-card .lc-b .off-badge{display:inline-flex;font-size:9px;padding:2px 5px;margin-top:0}
+.ch-tbl .ch-meta{display:flex;align-items:center;gap:5px;margin-top:4px;overflow:hidden}
+.ch-tbl .ch-intro{font-size:10.5px;color:var(--ink3);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ch-tbl .ch-time{flex:none;font-size:9.5px;font-weight:800;color:#8B79A8;background:#FBF5FA;border:1px solid #F0E4EE;border-radius:6px;padding:1px 5px;white-space:nowrap}
+.ch-tbl .ch-cell b{font-size:12.5px}
+.ch-tbl .ch-cell .pbadge,.ch-tbl .off-badge{font-size:9px;padding:1px 5px}
+.sched-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:10px;padding-top:9px;border-top:1px dashed #F6E3EF;font-size:10.5px;color:var(--ink3);letter-spacing:-.02em}
+.sched-legend span{display:inline-flex;align-items:center;gap:5px}
+.sched-legend i{width:14px;height:9px;border-radius:3px;display:inline-block;flex:none}
+.sched-legend .lg-on{background:linear-gradient(135deg,#FF2E88,#FF62AC);box-shadow:0 2px 6px rgba(255,46,136,.3)}
+.sched-legend .lg-off{background:#EDE3FF;border:1px solid #DCCBFF}
+.sched-legend .lg-ad{background:repeating-linear-gradient(135deg,#FFF6DA,#FFF6DA 4px,#FFF0C6 4px,#FFF0C6 8px);border:1px dashed #E9C766}
+.sched-legend .lg-now{color:var(--pink-d);font-weight:800}
+.sched-legend .lg-now i{width:2px;height:12px;border-radius:2px;background:#FF2E88}
+.sched-legend .lg-tip{margin-left:auto;color:#B3A6BF;font-size:10px}
+
+/* ── 편성표 ON AIR 블록 · 지금 시각 세로선 ── */
+.now-line{position:absolute;top:0;bottom:0;left:calc(var(--lbl) + (100% - var(--lbl)) * .5278);width:2px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.95) 8%,rgba(255,255,255,.95) 94%,rgba(255,255,255,0));box-shadow:0 0 0 1px rgba(255,46,136,.55);z-index:4;pointer-events:none}
+.now-line:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:8px;height:8px;border-radius:50%;background:#FF2E88;box-shadow:0 0 0 4px rgba(255,46,136,.18)}
+.sblk.onair{background:linear-gradient(135deg,#FF2E88,#FF62AC);color:#fff;border:1px solid #DB0F6E;box-shadow:0 6px 16px rgba(255,46,136,.32);animation:onairGlow 2.4s ease-out infinite}
+.sblk .blk-on{display:inline-flex;align-items:center;gap:3px;font-size:8.5px;font-weight:800;line-height:1.35;letter-spacing:.01em;white-space:nowrap;opacity:.95}
+.sblk .blk-on i{width:4px;height:4px;border-radius:50%;background:#fff;animation:onairBlink 1.2s infinite;flex:none}
+.sblk .blk-t{display:block;font-size:10px;font-weight:800;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── 모바일 편성표(세로 목록) ── */
+.sched-m{display:none}
+.sm-item{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid #FBF1F7}
+.sm-item:last-child{border-bottom:0}
+.sm-item .thumb{width:34px;height:34px;border-radius:9px;font-size:14px}
+.sm-b{flex:1;min-width:0}
+.sm-top{display:flex;align-items:center;gap:5px;min-width:0}
+.sm-top b{font-size:12px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm-on{display:inline-flex;align-items:center;gap:3px;background:linear-gradient(135deg,#FF2E88,#E51277);color:#fff;font-size:8.5px;font-weight:800;border-radius:5px;padding:2px 5px;white-space:nowrap;flex:none}
+.sm-on i{width:4px;height:4px;border-radius:50%;background:#fff;animation:onairBlink 1.2s infinite}
+.sm-row{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+.sm-t{font-size:10px;font-weight:800;color:var(--pink-d);white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+.sm-p{font-size:10.5px;color:var(--ink2);letter-spacing:-.02em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sm-row.sb-ad .sm-p{color:#8A6B00;background:repeating-linear-gradient(135deg,#FFF6DA,#FFF6DA 5px,#FFF0C6 5px,#FFF0C6 10px);border:1px dashed #E9C766;border-radius:6px;padding:1px 5px}
 /* ══════════════════ 도감·시세 ══════════════════ */
 .enc-wrap{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start;margin-top:18px}
 .price-tbl td .card-name{display:flex;align-items:center;gap:8px}
@@ -514,7 +573,25 @@ footer.site-foot{margin-top:26px;border-top:1px solid var(--line);background:lin
   .page-head{gap:8px;padding-top:16px}
   .page-head p{display:none}
   .page-head .right span.sub{display:none}
-  .sched{grid-template-columns:88px 1fr}
+  .sched{--lbl:88px;display:none}
+  .sched-m{display:block;border-top:1px solid var(--line)}
+  .sched-legend{gap:5px 10px;font-size:9.5px}
+  .sched-legend .lg-tip{display:none}
+  .nowchip{font-size:10px;padding:3px 8px}
+  .nowchip.sm{margin-left:0}
+  .lc-intro p{font-size:10px;-webkit-line-clamp:3}
+  .live-card .lc-b .lc-meta span{font-size:9px;padding:2px 4px}
+  .live-card .lc-b .off-badge{font-size:8.5px}
+  .live-card .lc-name{flex-wrap:wrap;row-gap:3px}
+  .live-card .lc-name b{flex:1 1 100%}
+  .ch-tbl .ch-meta{flex-wrap:wrap;gap:3px 5px}
+  .ch-tbl .ch-intro{max-width:100%;font-size:10px}
+  .sec-head .nowchip+.more{margin-left:auto}
+  .lc-intro p{min-height:0}
+  .ch-tbl .ch-cell b{font-size:11.5px}
+  .ch-tbl .ch-cell .pbadge,.ch-tbl .ch-cell .off-badge{display:none}
+  .st-on{font-size:9.5px;padding:2px 6px}
+  .sched-legend .lg-now{display:none}
   .sblk{font-size:9px;padding:5px;margin:0 2px;border-radius:7px}
   .sched-ch{font-size:10px;padding:0 5px;gap:4px}
   .sched-hours span{font-size:8.5px;padding:6px 0 6px 3px}
@@ -807,7 +884,7 @@ footer.site-foot{margin-top:26px;border-top:1px solid var(--line);background:lin
     <div class="page-head">
       <h1>🔴 라이브 · 편성표 <span class="eg">예시</span></h1>
       <p>지금 켜진 방송과 오늘 시간대별 편성표를 한 번에</p>
-      <div class="right"><span class="sub">2026-12-18 (금) 기준</span><button class="btn ghost sm">편성표 등록</button></div>
+      <div class="right"><span class="nowchip"><i></i>지금 21:10</span><span class="sub">2026-12-18 (금) 기준</span><button class="btn ghost sm">편성표 등록</button></div>
     </div>
 
     <div class="ad-lead" style="margin-top:12px;height:92px">
@@ -817,72 +894,153 @@ footer.site-foot{margin-top:26px;border-top:1px solid var(--line);background:lin
       <span class="ad-meta">스폰서 슬롯 · 예시</span>
     </div>
 
+    <!-- ① 지금 라이브 중 — 카드마다 사장님 등록 소개(방송 스타일·취급 품목·시간대·공식 배지) -->
     <section style="margin-top:18px">
-      <div class="sec-head"><h2>🔴 지금 라이브 중 <span class="eg">예시</span></h2><span class="sub">123채널 · 방금 업데이트</span><a class="more" href="#ranking">랭킹으로 ›</a></div>
+      <div class="sec-head"><h2>🔴 지금 라이브 중 <span class="eg">예시</span></h2><span class="sub">123채널 · 인기 4곳 · 방금 업데이트</span><a class="more" href="#ranking">랭킹으로 ›</a></div>
       <div class="live-cards">
-        <article class="live-card"><div class="lc-img t1">🃏<span class="live-tag">LIVE</span><span class="vw">4,120명</span><i class="eg on-img">예시</i></div>
-          <div class="lc-b"><div class="lc-name"><b>포카 랭킹 누님</b><span class="pbadge">파트너</span></div><span>포켓몬 TCG · 오리파 12종</span></div></article>
-        <article class="live-card"><div class="lc-img t2">🎁<span class="live-tag">LIVE</span><span class="vw">3,480명</span><i class="eg on-img">예시</i></div>
-          <div class="lc-b"><div class="lc-name"><b>언박싱 성수점</b><span class="pbadge">파트너</span></div><span>이치방쿠지 · 원피스 Vol.9</span></div></article>
-        <article class="live-card"><div class="lc-img t3">🏀<span class="live-tag">LIVE</span><span class="vw">2,910명</span><i class="eg on-img">예시</i></div>
-          <div class="lc-b"><b>카드왕 태식</b><span>스포츠카드 · 박스깡</span></div></article>
-        <article class="live-card"><div class="lc-img t4">🧸<span class="live-tag">LIVE</span><span class="vw">2,240명</span><i class="eg on-img">예시</i></div>
-          <div class="lc-b"><b>가챠누나</b><span>가챠·피규어 · 신작 개봉</span></div></article>
+        <article class="live-card onair">
+          <div class="lc-img t1">🃏<span class="onair-tag"><i class="pulse"></i>ON AIR</span><span class="vw">4,120명</span><i class="eg on-img">예시</i></div>
+          <div class="lc-b">
+            <div class="lc-name"><b>포카 랭킹 누님</b><span class="pbadge">파트너</span><span class="off-badge">✓ 공식</span></div>
+            <span>포켓몬 TCG · 오리파 12종</span>
+            <div class="lc-intro"><i class="intro-src">✍️ 사장님 등록</i><p>10연차 팩으로 깡 시작, 미개봉 박스 위주로 깝니다. 오늘 오리파 12종 준비했어요.</p></div>
+            <div class="lc-meta"><span>🕗 매일 20:00–24:00</span><span>🎁 오리파·부스터박스</span></div>
+          </div>
+        </article>
+        <article class="live-card onair">
+          <div class="lc-img t2">🎁<span class="onair-tag"><i class="pulse"></i>ON AIR</span><span class="vw">3,480명</span><i class="eg on-img">예시</i></div>
+          <div class="lc-b">
+            <div class="lc-name"><b>언박싱 성수점</b><span class="pbadge">파트너</span><span class="off-badge">✓ 공식</span></div>
+            <span>랜덤박스 · 이치방쿠지 Vol.9</span>
+            <div class="lc-intro"><i class="intro-src">✍️ 사장님 등록</i><p>이치방쿠지·랜덤박스 전문 매장이에요. 오늘 들어온 재고 그대로 화면에 올립니다.</p></div>
+            <div class="lc-meta"><span>🕗 화–토 19:00–24:00</span><span>🎁 이치방쿠지·랜덤박스</span></div>
+          </div>
+        </article>
+        <article class="live-card onair">
+          <div class="lc-img t3">🏀<span class="onair-tag"><i class="pulse"></i>ON AIR</span><span class="vw">2,910명</span><i class="eg on-img">예시</i></div>
+          <div class="lc-b">
+            <div class="lc-name"><b>카드왕 태식</b></div>
+            <span>스포츠카드 · 박스깡</span>
+            <div class="lc-intro"><i class="intro-src">✍️ 사장님 등록</i><p>스포츠카드 박스깡·루키 팩 위주로 깝니다. 등급·터빈은 화면으로 같이 확인해요.</p></div>
+            <div class="lc-meta"><span>🕗 매일 21:00–23:30</span><span>🏀 스포츠카드·루키 팩</span></div>
+          </div>
+        </article>
+        <article class="live-card onair">
+          <div class="lc-img t4">🧸<span class="onair-tag"><i class="pulse"></i>ON AIR</span><span class="vw">2,240명</span><i class="eg on-img">예시</i></div>
+          <div class="lc-b">
+            <div class="lc-name"><b>가챠누나</b></div>
+            <span>가챠·피규어 · 신작 개봉</span>
+            <div class="lc-intro"><i class="intro-src">✍️ 사장님 등록</i><p>가챠·피규어 신작 개봉 위주. 팝마트 신상은 입고 당일 바로 뜯어 봅니다.</p></div>
+            <div class="lc-meta"><span>🕗 수–일 20:30–23:00</span><span>🧸 가챠·피규어 신작</span></div>
+          </div>
+        </article>
       </div>
     </section>
 
+    <!-- ② 오늘 편성표 — 지금 방송 중인 블록은 🔴 ON AIR(테두리·펄스) -->
     <section class="card pad" style="margin-top:18px">
-      <div class="sec-head"><h2>🗓️ 오늘 방송 편성표 <span class="eg">예시</span></h2><span class="sub">18:00 ~ 24:00 · 30분 단위</span><a class="more" href="#live">주간 보기 ›</a></div>
+      <div class="sec-head"><h2>🗓️ 오늘 방송 편성표 <span class="eg">예시</span></h2><span class="sub">18:00 ~ 24:00 · 30분 단위</span><span class="nowchip sm"><i></i>지금 21:10</span><a class="more" href="#live">주간 보기 ›</a></div>
       <div class="sched">
+        <div class="now-line"></div>
         <div class="sched-hours">
           <span>18:00</span><span>19:00</span><span>20:00</span><span>21:00</span><span>22:00</span><span>23:00</span>
         </div>
         <div class="sched-ch"><span class="thumb t1" style="width:26px;height:26px;border-radius:7px;font-size:12px">🃏</span>포카 랭킹 누님</div>
         <div class="sched-row">
-          <span class="sblk sb1" style="grid-column:5 / span 5">오리파 12종 · 라이브 깡</span>
+          <span class="sblk onair" style="grid-column:5 / span 3"><span class="blk-on"><i></i>ON AIR · 방송 중</span><span class="blk-t">오리파 12종 · 라이브 깡</span></span>
         </div>
         <div class="sched-ch"><span class="thumb t2" style="width:26px;height:26px;border-radius:7px;font-size:12px">🎁</span>언박싱 성수점</div>
         <div class="sched-row">
-          <span class="sblk sb2" style="grid-column:3 / span 3">쿠지 오픈런</span>
-          <span class="sblk sb-ad" style="grid-column:7 / span 2"><span class="adtag">AD</span>스폰서</span>
-          <span class="sblk sb2" style="grid-column:9 / span 3">마감 임박 · 막차</span>
+          <span class="sblk onair" style="grid-column:4 / span 4"><span class="blk-on"><i></i>ON AIR · 방송 중</span><span class="blk-t">이치방쿠지 오픈런</span></span>
+          <span class="sblk sb-ad" style="grid-column:9 / span 2"><span class="adtag">AD</span>스폰서</span>
+          <span class="sblk sb2" style="grid-column:11 / span 2">마감 임박 · 막차</span>
         </div>
         <div class="sched-ch"><span class="thumb t3" style="width:26px;height:26px;border-radius:7px;font-size:12px">🏀</span>카드왕 태식</div>
         <div class="sched-row">
-          <span class="sblk sb3" style="grid-column:7 / span 4">박스깡 · 루키 팩</span>
+          <span class="sblk onair" style="grid-column:7 / span 3"><span class="blk-on"><i></i>ON AIR · 방송 중</span><span class="blk-t">박스깡 · 루키 팩</span></span>
+        </div>
+        <div class="sched-ch"><span class="thumb t4" style="width:26px;height:26px;border-radius:7px;font-size:12px">🧸</span>가챠누나</div>
+        <div class="sched-row">
+          <span class="sblk onair" style="grid-column:6 / span 3"><span class="blk-on"><i></i>ON AIR · 방송 중</span><span class="blk-t">신작 가챠 개봉</span></span>
         </div>
         <div class="sched-ch"><span class="thumb t5" style="width:26px;height:26px;border-radius:7px;font-size:12px">🏪</span>동네 카드샵</div>
         <div class="sched-row">
-          <span class="sblk sb4" style="grid-column:5 / span 3">매장 입고 라이브</span>
-          <span class="sblk sb4" style="grid-column:9 / span 2">단골 쿠폰</span>
+          <span class="sblk onair" style="grid-column:6 / span 2"><span class="blk-on"><i></i>ON AIR · 방송 중</span><span class="blk-t">매장 입고 라이브</span></span>
+          <span class="sblk sb4" style="grid-column:10 / span 2">단골 쿠폰</span>
         </div>
         <div class="sched-ch"><span class="thumb t6" style="width:26px;height:26px;border-radius:7px;font-size:12px">🌙</span>야간 오리파</div>
         <div class="sched-row">
-          <span class="sblk sb1" style="grid-column:9 / span 4">라스트원상 · 심야</span>
+          <span class="sblk onair" style="grid-column:7 / span 4"><span class="blk-on"><i></i>ON AIR · 방송 중</span><span class="blk-t">라스트원상 · 심야</span></span>
         </div>
+      </div>
+      <!-- 모바일(≤760px)은 위 편성표를 세로 목록으로 자동 변환해 보여준다(같은 데이터 1곳에서 생성) -->
+      <div class="sched-m" id="schedM"></div>
+      <div class="sched-legend">
+        <span class="lg-now"><i></i>세로선 = 지금 시각</span>
+        <span><i class="lg-on"></i>ON AIR · 방송 중</span>
+        <span><i class="lg-off"></i>예정 편성</span>
+        <span><i class="lg-ad"></i>AD 스폰서</span>
+        <span class="lg-tip">사장님이 편성표에 직접 시간·내용을 등록합니다 (예시)</span>
       </div>
     </section>
 
     <div class="page-split">
       <section class="card pad">
-        <div class="sec-head"><h2>📊 채널별 라이브 현황 <span class="eg">예시</span></h2></div>
-        <table class="tbl">
-          <thead><tr><th>채널</th><th class="hide-m">장르</th><th>방송 상태</th><th class="num">시청자</th><th class="num hide-m">오늘 편성</th></tr></thead>
+        <div class="sec-head"><h2>📊 채널별 라이브 현황 <span class="eg">예시</span></h2><span class="sub">사장님 등록 소개 포함</span></div>
+        <table class="tbl ch-tbl">
+          <thead><tr><th>채널 · 소개</th><th class="hide-m">장르</th><th>방송 상태</th><th class="num">시청자</th><th class="num hide-m">오늘 편성</th></tr></thead>
           <tbody>
-            <tr><td><div class="ch-cell"><span class="thumb t1" style="width:36px;height:30px;font-size:13px">🃏</span><b>포카 랭킹 누님</b></div></td><td class="hide-m"><span class="cat">포켓몬 TCG</span></td><td><i class="live-dot"></i> 방송 중</td><td class="num"><b>4,120</b></td><td class="num hide-m">1건</td></tr>
-            <tr><td><div class="ch-cell"><span class="thumb t2" style="width:36px;height:30px;font-size:13px">🎁</span><b>언박싱 성수점</b></div></td><td class="hide-m"><span class="cat orange">랜덤박스</span></td><td><i class="live-dot"></i> 방송 중</td><td class="num"><b>3,480</b></td><td class="num hide-m">2건</td></tr>
-            <tr><td><div class="ch-cell"><span class="thumb t3" style="width:36px;height:30px;font-size:13px">🏀</span><b>카드왕 태식</b></div></td><td class="hide-m"><span class="cat mint">스포츠카드</span></td><td style="color:#94879F">21:00 예정</td><td class="num">-</td><td class="num hide-m">1건</td></tr>
-            <tr><td><div class="ch-cell"><span class="thumb t5" style="width:36px;height:30px;font-size:13px">🏪</span><b>동네 카드샵</b></div></td><td class="hide-m"><span class="cat gray">오프라인 매장</span></td><td style="color:#94879F">20:00 예정</td><td class="num">-</td><td class="num hide-m">2건</td></tr>
-            <tr><td><div class="ch-cell"><span class="thumb t6" style="width:36px;height:30px;font-size:13px">🌙</span><b>야간 오리파</b></div></td><td class="hide-m"><span class="cat">포켓몬 TCG</span></td><td style="color:#94879F">22:00 예정</td><td class="num">-</td><td class="num hide-m">1건</td></tr>
+            <tr>
+              <td><div class="ch-cell"><span class="thumb t1" style="width:36px;height:30px;font-size:13px">🃏</span><b>포카 랭킹 누님</b><span class="pbadge">파트너</span><span class="off-badge">✓ 공식</span></div>
+                <div class="ch-meta"><span class="ch-intro">✍️ 10연차 팩 위주 오리파</span><span class="ch-time">🕗 매일 20:00–24:00</span></div></td>
+              <td class="hide-m"><span class="cat">포켓몬 TCG</span></td>
+              <td><span class="st-on"><i></i>ON AIR · 방송 중</span></td>
+              <td class="num"><b>4,120</b></td><td class="num hide-m">1건</td>
+            </tr>
+            <tr>
+              <td><div class="ch-cell"><span class="thumb t2" style="width:36px;height:30px;font-size:13px">🎁</span><b>언박싱 성수점</b><span class="pbadge">파트너</span><span class="off-badge">✓ 공식</span></div>
+                <div class="ch-meta"><span class="ch-intro">✍️ 이치방쿠지·랜덤박스 전문</span><span class="ch-time">🕗 화–토 19:00–24:00</span></div></td>
+              <td class="hide-m"><span class="cat orange">랜덤박스</span></td>
+              <td><span class="st-on"><i></i>ON AIR · 방송 중</span></td>
+              <td class="num"><b>3,480</b></td><td class="num hide-m">2건</td>
+            </tr>
+            <tr>
+              <td><div class="ch-cell"><span class="thumb t3" style="width:36px;height:30px;font-size:13px">🏀</span><b>카드왕 태식</b></div>
+                <div class="ch-meta"><span class="ch-intro">✍️ 박스깡·루키 팩 위주</span><span class="ch-time">🕗 매일 21:00–23:30</span></div></td>
+              <td class="hide-m"><span class="cat mint">스포츠카드</span></td>
+              <td><span class="st-on"><i></i>ON AIR · 방송 중</span></td>
+              <td class="num"><b>2,910</b></td><td class="num hide-m">1건</td>
+            </tr>
+            <tr>
+              <td><div class="ch-cell"><span class="thumb t4" style="width:36px;height:30px;font-size:13px">🧸</span><b>가챠누나</b></div>
+                <div class="ch-meta"><span class="ch-intro">✍️ 신작 개봉·입고 당일</span><span class="ch-time">🕗 수–일 20:30–23:00</span></div></td>
+              <td class="hide-m"><span class="cat pink">가챠·피규어</span></td>
+              <td><span class="st-on"><i></i>ON AIR · 방송 중</span></td>
+              <td class="num"><b>2,240</b></td><td class="num hide-m">1건</td>
+            </tr>
+            <tr>
+              <td><div class="ch-cell"><span class="thumb t5" style="width:36px;height:30px;font-size:13px">🏪</span><b>동네 카드샵</b><span class="pbadge">파트너</span><span class="off-badge">✓ 공식</span></div>
+                <div class="ch-meta"><span class="ch-intro">✍️ 성수동 매장 입고 라이브</span><span class="ch-time">🕗 화–일 15:00–22:00</span></div></td>
+              <td class="hide-m"><span class="cat gray">오프라인 매장</span></td>
+              <td><span class="st-on"><i></i>ON AIR · 방송 중</span></td>
+              <td class="num"><b>1,780</b></td><td class="num hide-m">2건</td>
+            </tr>
+            <tr>
+              <td><div class="ch-cell"><span class="thumb t6" style="width:36px;height:30px;font-size:13px">🌙</span><b>야간 오리파</b></div>
+                <div class="ch-meta"><span class="ch-intro">✍️ 라스트원상 심야전</span><span class="ch-time">🕗 매일 21:00–02:00</span></div></td>
+              <td class="hide-m"><span class="cat">포켓몬 TCG</span></td>
+              <td><span class="st-on"><i></i>ON AIR · 방송 중</span></td>
+              <td class="num"><b>1,320</b></td><td class="num hide-m">1건</td>
+            </tr>
           </tbody>
         </table>
       </section>
       <div class="side-box">
         <section class="card pad">
           <div class="sec-head"><h2 style="font-size:17px">🔔 편성 알림 <span class="eg">예시</span></h2></div>
-          <div class="post-l"><span class="lv lv2">Lv.2</span><div><b>포카 랭킹 누님</b> 20:10 오리파 12종</div><span class="t">알림 ON</span></div>
-          <div class="post-l"><span class="lv lv1">Lv.1</span><div><b>카드왕 태식</b> 21:00 박스깡</div><span class="t">알림 ON</span></div>
-          <div class="post-l"><span class="lv lv3">Lv.3</span><div><b>야간 오리파</b> 22:00 라스트원상</div><span class="t">알림 ON</span></div>
+          <div class="post-l"><span class="lv lv2">Lv.2</span><div><b>포카 랭킹 누님</b> 21:30 라이브 깡 2부</div><span class="t">알림 ON</span></div>
+          <div class="post-l"><span class="lv lv1">Lv.1</span><div><b>카드왕 태식</b> 22:30 루키 팩</div><span class="t">알림 ON</span></div>
+          <div class="post-l"><span class="lv lv3">Lv.3</span><div><b>야간 오리파</b> 23:00 라스트원상 심야</div><span class="t">알림 ON</span></div>
           <p class="sub" style="margin-top:9px;line-height:1.6">찜한 채널의 편성이 시작되면 앱 알림으로 알려드립니다. (예시 화면)</p>
         </section>
         <div class="side-ad">편성표 사이드 배너<br>300 × 250 · <b>AD</b><br><span style="font-size:10px">스폰서 슬롯 (예시)</span></div>
@@ -1714,6 +1872,48 @@ footer.site-foot{margin-top:26px;border-top:1px solid var(--line);background:lin
     a.addEventListener('click',function(e){e.preventDefault();location.hash=a.dataset.view;show(a.dataset.view)});
   });
   show(location.hash.replace('#','')||'home');
+})();
+
+/* 모바일 편성표: PC 타임라인(.sched)을 세로 목록(#schedM)으로 변환 — 편성 데이터는 한 곳에만 둔다 */
+(function(){
+  var sched = document.querySelector('#v-live .sched');
+  var box = document.getElementById('schedM');
+  if(!sched || !box) return;
+  function hhmm(min){ var h=18+Math.floor(min/60), m=min%60; return (h<10?'0':'')+h+':'+(m<10?'0':'')+m; }
+  var items=[], cur=null;
+  Array.prototype.forEach.call(sched.children, function(el){
+    if(el.classList.contains('sched-ch')){
+      var th=el.querySelector('.thumb');
+      var nm=el.innerHTML.replace(/<span class="thumb[\s\S]*?<\/span>/,'').trim();
+      cur={name:nm, tcls:th?th.className.replace('thumb','').trim():'', temo:th?th.textContent.trim():'', blocks:[]};
+      items.push(cur);
+    } else if(el.classList.contains('sched-row') && cur){
+      Array.prototype.forEach.call(el.querySelectorAll('.sblk'), function(b){
+        var m=(b.getAttribute('style')||'').match(/grid-column:\s*(\d+)\s*\/\s*span\s*(\d+)/);
+        var start=m?parseInt(m[1],10):1, span=m?parseInt(m[2],10):1;
+        var t=b.querySelector('.blk-t');
+        cur.blocks.push({
+          t:hhmm((start-1)*30)+'–'+hhmm((start-1+span)*30),
+          on:b.classList.contains('onair'),
+          ad:b.classList.contains('sb-ad'),
+          title:b.classList.contains('sb-ad')?'스폰서 노출':(t?t.textContent.trim():b.textContent.trim())
+        });
+      });
+    }
+  });
+  var html='';
+  items.forEach(function(it){
+    var on=it.blocks.some(function(b){return b.on});
+    html+='<div class="sm-item"><span class="thumb '+it.tcls+'">'+it.temo+'</span>'
+        + '<div class="sm-b"><div class="sm-top"><b>'+it.name+'</b>'
+        + (on?'<span class="sm-on"><i></i>ON AIR</span>':'')+'</div>';
+    it.blocks.forEach(function(b){
+      html+='<div class="sm-row'+(b.on?' onair':'')+(b.ad?' sb-ad':'')+'"><span class="sm-t">'+b.t
+          + '</span><span class="sm-p">'+b.title+'</span></div>';
+    });
+    html+='</div></div>';
+  });
+  box.innerHTML=html;
 })();
 </script>
 </body>

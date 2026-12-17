@@ -6,7 +6,7 @@
 | `rankqueen-extension-spec.md` | 크롬 확장프로그램 설계 — Manifest V3, 최소 권한, 팝업 380×540, 유튜브 배지, 옵션, 스토어 등록·심사 |
 | `storyboard.md` | PC 1440 / 모바일 390 화면별 텍스트 와이어프레임, 영역 번호·치수·버튼 동작·빈 상태·인터랙션 매트릭스 |
 | `portal-mockup.html` | **최신 v2 목업 (밝은 팝 핑크/퍼플 톤 · 2026-12-18)** — 상단 7대 메뉴(홈·랭킹·라이브·편성표·도감·시세·매장지도·온라인 샵·커뮤니티), 매장지도 2분할, 온라인 샵 아웃링크 카탈로그, 커뮤니티 Lv.1~5·파트너 배지, 광고(AD) 자리. 최종 로고 `assets/rankqueen_final_logo_jua.png` |
-| `screenshots/` | v2 목업을 Playwright로 렌더한 캐처 8장 (`rankqueen_v2_*.png`, PC 1440 · 모바일 390, 2x) |
+| `screenshots/` | v2 목업을 Playwright로 렌더한 캐처 10장 (`rankqueen_v2_*.png`, PC 1440 · 모바일 390, 2x) — 라이브·편성표는 PC `live_pc` + 모바일 `live_mobile` 두 장(ON AIR·채널 소개 검수용) |
 | `shoot_v2.py` | v2 목업 캐처 재생성 스크립트 |
 | `samples/portal-mockup-dark-v1.html` | 초기 다크 톤 목업 (보관용, v2로 대체) |
 | `samples/extension-mockup.html` | 확장 팝업(380×540)·빈 상태·유튜브 시청 페이지 배지 목업 |
@@ -28,8 +28,10 @@ python3 -m http.server 8000 --directory docs/design
 ## 캡처 다시 만들기
 ```
 pip install playwright && playwright install chromium
-# v2 (밝은 팝 톤 8장: PC 7 + 모바일 1)
-PLAYWRIGHT_BROWSERS_PATH=<chromium 경로> LD_LIBRARY_PATH=<nss/nspr 경로> python3 docs/design/shoot_v2.py
+# v2 (밝은 팝 톤 10장: PC 7 + 모바일 3 — 홈/첫화면/라이브)
+# 캡처는 ON AIR 펄스 애니메이션을 끈 정지 프레임으로 뽑고, downloads/와 screenshots/에 같은 바이트로 저장한다
+PLAYWRIGHT_BROWSERS_PATH=<chromium 경로> LD_LIBRARY_PATH=<nss/nspr 경로> \
+  RANKQUEEN_DL_DIR=<워크스페이스>/downloads python3 docs/design/shoot_v2.py
 # v1 (다크 톤 13장)
 python3 docs/design/samples/shoot.py
 ```
