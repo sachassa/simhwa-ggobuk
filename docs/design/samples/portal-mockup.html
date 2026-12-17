@@ -58,18 +58,18 @@ body.clean .demobar{display:none}
 
 /* ---------- gnb ---------- */
 .gnb{position:sticky;top:0;z-index:40;background:rgba(11,15,25,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.gnb .in{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:22px}
+.gnb .in{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
 .logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(150deg,#F7D57C,#D79A22);display:grid;place-items:center;box-shadow:0 6px 18px rgba(245,196,81,.25)}
 .logo .mark svg{width:19px;height:19px}
 .logo .t{font-size:17px;line-height:1.1}
 .logo .s{display:block;font-size:10.5px;color:var(--tx3);font-weight:600;letter-spacing:.02em}
-.gnav{display:flex;gap:4px;margin-left:8px}
-.gnav a{font-size:13.5px;color:var(--tx2);padding:8px 12px;border-radius:9px;font-weight:600}
+.gnav{display:flex;gap:1px;margin-left:4px}
+.gnav a{font-size:13px;color:var(--tx2);padding:8px 10px;border-radius:9px;font-weight:600;white-space:nowrap}
 .gnav a.on{color:var(--tx);background:#182136}
 .gnav a:hover{color:var(--tx)}
 .gnb .msearch{display:none;width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);background:#111827;color:var(--tx2);place-items:center;margin-left:auto}
-.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:#101724;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:38px;width:280px;color:var(--tx3)}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:#101724;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:38px;width:206px;color:var(--tx3)}
 .search input{background:none;border:0;outline:0;color:var(--tx);font-size:13px;width:100%}
 .search input::placeholder{color:var(--tx3)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 15px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap}
@@ -295,10 +295,376 @@ footer .demo{margin-left:auto;font-size:11px;color:#4C5772;text-align:right;max-
 .wbtns{display:flex;gap:9px}
 .wbtns .btn{flex:1;height:42px}
 
+/* ================= community hub (home) ================= */
+.chub{margin-top:22px}
+.chub-head{display:flex;align-items:center;gap:11px;margin:0 0 12px;flex-wrap:wrap}
+.chub-head h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.chub-head h3 .cnt{font-size:11.5px;color:var(--tx3);font-weight:600}
+.chub-head .r{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:11px;color:var(--tx3)}
+.hub3{display:grid;grid-template-columns:1.32fr 1fr;gap:14px;align-items:start}
+.hub3w{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start;margin-top:14px}
+.hub2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start;margin-top:14px}
+.sidecol{display:flex;flex-direction:column;gap:14px}
+.panel{background:linear-gradient(180deg,#141C2C,#0F1523);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.panel .ph{display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid #1B2436}
+.panel .ph h4{margin:0;font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:7px;letter-spacing:-.01em}
+.panel .ph .r{margin-left:auto;font-size:10.5px;color:var(--tx3);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.panel .ph .r a{color:var(--gold);font-weight:700}
+.posts{padding:5px 6px 7px}
+.post{display:grid;grid-template-columns:22px 1fr auto;gap:9px;align-items:center;padding:9px 7px;border-radius:9px;border-bottom:1px solid #182131}
+.post:last-child{border-bottom:0}
+.post:hover{background:#182133}
+.post .rk{width:21px;height:21px;border-radius:6px;display:grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--tx3);background:#161F2F;border:1px solid #232E43;font-variant-numeric:tabular-nums}
+.post .rk.m1{background:linear-gradient(160deg,#FFE28E,#D89B1E);color:#241703;border-color:#F2C55E}
+.post .rk.m2{background:linear-gradient(160deg,#E8EDF7,#A9B5C9);color:#20293A;border-color:#C4CFE0}
+.post .rk.m3{background:linear-gradient(160deg,#F0C09A,#B97845);color:#2A1707;border-color:#D79E76}
+.post .tt{min-width:0}
+.post .tt b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.005em}
+.post .tt .m{display:flex;gap:6px;align-items:center;font-size:10px;color:var(--tx3);margin-top:3px;flex-wrap:wrap}
+.post .st{text-align:right;font-size:10px;color:var(--tx3);display:flex;flex-direction:column;gap:2px;align-items:flex-end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.post .st b{color:var(--tx2);font-weight:700;font-size:10.5px}
+.kind.tip{background:rgba(96,140,255,.14);color:#9CBBFF;border:1px solid rgba(96,140,255,.3)}
+.kind.rev{background:rgba(245,196,81,.14);color:#FFD98A;border:1px solid rgba(245,196,81,.3)}
+.kind.sell{background:rgba(61,214,140,.12);color:#6FE7AC;border:1px solid rgba(61,214,140,.26)}
+.kind.buy{background:rgba(96,140,255,.14);color:#9CBBFF;border:1px solid rgba(96,140,255,.3)}
+.kind.swap{background:rgba(245,196,81,.14);color:#FFD98A;border:1px solid rgba(245,196,81,.3)}
+.feed{overflow-y:auto;max-height:372px;padding:3px 6px 8px;scrollbar-width:thin}
+.feed::-webkit-scrollbar{width:6px}
+.feed::-webkit-scrollbar-thumb{background:#232C3D;border-radius:9px}
+.fitem{display:flex;gap:8px;padding:9px 7px;border-bottom:1px solid #182131}
+.fitem:last-child{border-bottom:0}
+.fav2{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;flex:0 0 auto;border:1px solid rgba(255,255,255,.14)}
+.fbody{min-width:0;flex:1}
+.fbody .top{display:flex;gap:5px;align-items:center;font-size:10.5px;flex-wrap:wrap}
+.fbody .top b{font-size:11px;color:#D7DFEE;font-weight:700}
+.fbody .top .when{margin-left:auto;color:var(--tx3);font-size:9.5px;white-space:nowrap}
+.fbody .txt{font-size:11.5px;color:#C2CCDF;margin-top:3px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fbody .ch{font-size:9.5px;color:var(--gold);font-weight:700;background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.22);border-radius:5px;padding:1px 5px}
+.stars2{color:var(--gold);font-size:9px;letter-spacing:.3px}
+.feedfoot{display:flex;gap:7px;align-items:center;padding:8px 11px;border-top:1px solid #1B2436;background:#0E1522;font-size:10.5px;color:var(--tx3)}
+.feedfoot .inp{flex:1;height:28px;border-radius:8px;background:#141C2B;border:1px solid #232E43;color:var(--tx3);font-size:10.5px;padding:0 9px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.feedfoot button{height:28px;padding:0 10px;border-radius:8px;font-size:10.5px;font-weight:800;background:linear-gradient(180deg,#F7CE67,#E5AC31);color:#1A1205;flex:0 0 auto}
+.rkmore{padding:9px 14px;border-top:1px solid #1B2436;text-align:center;background:#0E1522}
+.rkmore a{font-size:10.5px;color:var(--tx2);font-weight:700}
+/* signal lamp */
+.sig{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #1B2436;font-size:11.5px}
+.sig:last-of-type{border-bottom:0}
+.sig .lamp{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.sig .lamp.g{background:#3DD68C;box-shadow:0 0 0 3px rgba(61,214,140,.14)}
+.sig .lamp.y{background:#FFA940;box-shadow:0 0 0 3px rgba(255,169,64,.14)}
+.sig .lamp.r{background:#FF4D4F;box-shadow:0 0 0 3px rgba(255,77,79,.16)}
+.sig .nm2{font-weight:700;color:#D7DFEE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.sig .why{font-size:10px;color:var(--tx3);white-space:nowrap;flex:0 0 auto}
+.sigbox .fine{font-size:10px;color:var(--tx3);line-height:1.55;margin-top:9px;border-top:1px solid #1B2436;padding-top:8px}
+/* activity rank */
+.act{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #1B2436;font-size:11.5px}
+.act:last-of-type{border-bottom:0}
+.act .r{width:17px;height:17px;border-radius:5px;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:var(--tx3);background:#161F2F;border:1px solid #232E43;flex:0 0 auto}
+.act .r.m1{background:linear-gradient(160deg,#FFE28E,#D89B1E);color:#241703;border-color:#F2C55E}
+.act .r.m2{background:linear-gradient(160deg,#E8EDF7,#A9B5C9);color:#20293A;border-color:#C4CFE0}
+.act .r.m3{background:linear-gradient(160deg,#F0C09A,#B97845);color:#2A1707;border-color:#D79E76}
+.act .av3{width:20px;height:20px;border-radius:6px;background:#243049;display:grid;place-items:center;font-size:9px;font-weight:800;color:#C9D2E4;flex:0 0 auto;border:1px solid rgba(255,255,255,.1)}
+.act .nm2{flex:1;min-width:0;font-weight:700;color:#D7DFEE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act .bdg{font-size:9px;font-weight:800;border-radius:5px;padding:1px 5px;flex:0 0 auto}
+.act .bdg.b1{background:rgba(245,196,81,.14);color:#FFD98A;border:1px solid rgba(245,196,81,.3)}
+.act .bdg.b2{background:rgba(96,140,255,.14);color:#9CBBFF;border:1px solid rgba(96,140,255,.3)}
+.act .pt{font-size:10px;color:var(--tx3);font-variant-numeric:tabular-nums;flex:0 0 auto}
+/* gallery */
+ggrid{display:block}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:11px}
+.gcard{background:#111827;border:1px solid var(--line);border-radius:11px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.gcard:hover{transform:translateY(-2px);border-color:#36425F}
+.gim{position:relative;aspect-ratio:16/11;display:grid;place-items:center;font-size:34px;overflow:hidden}
+.gim::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,transparent 38%,rgba(0,0,0,.34))}
+.gim .kind{position:absolute;left:7px;top:7px;z-index:2;font-size:9px;padding:2px 6px}
+.gim .lk{position:absolute;right:7px;bottom:7px;z-index:2;font-size:9.5px;font-weight:800;color:#fff;background:rgba(8,12,20,.72);border:1px solid rgba(255,255,255,.16);border-radius:5px;padding:1px 6px}
+.gb{padding:8px 9px 9px}
+.gb b{display:block;font-size:11.5px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:31px}
+.gb .gm{display:flex;gap:6px;align-items:center;font-size:9.5px;color:var(--tx3);margin-top:5px;white-space:nowrap;overflow:hidden}
+.gb .gm .ch{color:var(--gold);font-weight:700;overflow:hidden;text-overflow:ellipsis}
+/* qna */
+.qa{display:flex;align-items:center;gap:9px;padding:9px 12px;border-bottom:1px solid #182131;font-size:11.5px}
+.qa:last-child{border-bottom:0}
+.qa .qm{font-size:9px;font-weight:800;border-radius:5px;padding:2px 6px;flex:0 0 auto;background:#1B2437;border:1px solid #28324A;color:#BFC9DC}
+.qa .qbody{min-width:0;flex:1}
+.qa .qbody b{display:block;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qa .qbody .m{font-size:9.5px;color:var(--tx3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qa .qs{font-size:9px;font-weight:800;border-radius:5px;padding:2px 6px;flex:0 0 auto}
+.qa .qs.done{background:rgba(61,214,140,.12);color:#6FE7AC;border:1px solid rgba(61,214,140,.26)}
+.qa .qs.wait{background:rgba(255,169,64,.12);color:#FFC078;border:1px solid rgba(255,169,64,.26)}
+
+/* ================= ranking ================= */
+.rank-main{display:none}
+body.view-ranking .home-only{display:none}
+body.view-ranking .rank-main{display:block}
+.rk-sec{padding-top:22px}
+.rk-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:12px}
+.rk-title{display:flex;gap:13px;align-items:center}
+.rk-crown{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(150deg,rgba(245,196,81,.22),rgba(245,196,81,.05));border:1px solid rgba(245,196,81,.36);box-shadow:0 8px 24px rgba(245,196,81,.12);flex:0 0 auto}
+.rk-title h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.rk-title p{margin:3px 0 0;font-size:12px;color:var(--tx2)}
+.rk-title p b{color:var(--tx)}
+.rk-meta{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.rkp{height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line2);background:#111827;font-size:11px;color:var(--tx2);display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.rkp.live{color:#FFB3B4;border-color:rgba(255,77,79,.42);background:rgba(255,77,79,.1)}
+.rkp.live .dot{box-shadow:0 0 0 3px rgba(255,77,79,.16);width:6px;height:6px}
+.rkp.ex{color:#FFD98A;border-color:rgba(245,196,81,.32);background:rgba(245,196,81,.08)}
+.rk-note{display:flex;gap:9px;align-items:flex-start;border:1px solid #2A3348;background:linear-gradient(100deg,#0F1624,#121A26);border-radius:11px;padding:9px 12px;font-size:11px;color:var(--tx2);line-height:1.6}
+.rk-note .i{color:var(--gold);font-weight:800;flex:0 0 auto;width:15px;height:15px;border-radius:50%;border:1px solid rgba(245,196,81,.55);display:grid;place-items:center;font-size:10px;line-height:1;margin-top:1px}
+.rk-note b{color:var(--tx)}
+.rk-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0 15px}
+.rtab{position:relative;text-align:left;background:linear-gradient(180deg,#131B29,#0F1523);border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;gap:9px;align-items:center;transition:.16s}
+.rtab:hover{border-color:#33405E}
+.rtab .ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:#1A2336;border:1px solid #28324A;flex:0 0 auto}
+.rtab .tx{min-width:0}
+.rtab .tx b{display:block;font-size:12.5px;font-weight:800;color:var(--tx);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtab .tx span{display:block;font-size:10px;color:var(--tx3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtab.on{background:linear-gradient(180deg,#1C2538,#141C2A);border-color:rgba(245,196,81,.5);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.rtab.on .ico{background:linear-gradient(160deg,#F7D57C,#DFA42A);border-color:transparent}
+.rtab.on .tx b{color:#FFE0A1}
+.rtab.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#F5C451,rgba(245,196,81,0))}
+.rk-panel{display:none}
+.rk-panel.on{display:block}
+.rk-grid{display:grid;grid-template-columns:1fr 286px;gap:14px;align-items:start}
+.rkbox{background:linear-gradient(180deg,#131B29,#0F1523);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rkbox .ph{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid var(--line)}
+.rkbox .ph h3{margin:0;font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.rkbox .ph .r{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--tx3);white-space:nowrap}
+.exbadge{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;color:#FFD98A;background:rgba(245,196,81,.1);border:1px solid rgba(245,196,81,.3);border-radius:5px;padding:2px 6px;letter-spacing:.01em}
+.seg{display:inline-flex;background:#0E1522;border:1px solid var(--line2);border-radius:8px;padding:2px;gap:2px}
+.seg button{height:24px;padding:0 9px;border-radius:6px;font-size:10.5px;color:var(--tx3);font-weight:700}
+.seg button.on{background:#1E2942;color:var(--tx)}
+.rk-th,.rkrow{display:grid;grid-template-columns:50px 1fr 144px 100px 118px;grid-template-areas:"b c v s g";gap:10px;align-items:center}
+.rk-th{padding:8px 15px;font-size:10px;color:var(--tx3);font-weight:700;border-bottom:1px solid #1B2334;background:#0E1522}
+.rk-th span:nth-child(3){text-align:right}
+.rk-th span:nth-child(4){text-align:center}
+.rk-th span:nth-child(5){text-align:right}
+.rkrow{padding:10px 15px;border-bottom:1px solid #182131;position:relative}
+.rkrow:last-child{border-bottom:0}
+.rkrow:hover{background:#141D2C}
+.rkrow.top1{background:linear-gradient(90deg,rgba(245,196,81,.09),rgba(245,196,81,0) 58%)}
+.rkrow.top2{background:linear-gradient(90deg,rgba(198,208,224,.07),rgba(198,208,224,0) 58%)}
+.rkrow.top3{background:linear-gradient(90deg,rgba(200,140,80,.08),rgba(200,140,80,0) 58%)}
+.rkb{grid-area:b;width:27px;height:27px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--tx3);background:#161F2F;border:1px solid #232E43;font-variant-numeric:tabular-nums}
+.rkb.m1{background:linear-gradient(160deg,#FFE28E,#D89B1E);color:#241703;border-color:#F2C55E;box-shadow:0 5px 14px rgba(245,196,81,.25)}
+.rkb.m2{background:linear-gradient(160deg,#E8EDF7,#A9B5C9);color:#20293A;border-color:#C4CFE0}
+.rkb.m3{background:linear-gradient(160deg,#F0C09A,#B97845);color:#2A1707;border-color:#D79E76}
+.rkc{grid-area:c;display:flex;align-items:center;gap:9px;min-width:0}
+.rka{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;flex:0 0 auto;border:1px solid rgba(255,255,255,.13);letter-spacing:-.02em}
+.rkn{min-width:0}
+.rkn b{display:block;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.rkn em{display:block;font-style:normal;font-size:10px;color:var(--tx3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rkv{grid-area:v;text-align:right;font-variant-numeric:tabular-nums}
+.rkv b{font-size:14.5px;font-weight:800;color:#FFD97A;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:5px;line-height:1}
+.rkv .bar{display:block;height:4px;border-radius:9px;background:#1C2537;margin-top:6px;overflow:hidden}
+.rkv .bar span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#D89B1E,#FFD97A)}
+.rks{grid-area:s;text-align:center;font-size:10px;color:var(--tx3);display:flex;flex-direction:column;gap:3px;align-items:center}
+.rklive{display:inline-flex;align-items:center;gap:4px;background:rgba(255,77,79,.14);color:#FF9A9B;border:1px solid rgba(255,77,79,.34);font-size:9px;font-weight:800;padding:2px 6px;border-radius:5px;letter-spacing:.03em}
+.rklive i{width:5px;height:5px;border-radius:50%;background:#FF4D4F;display:block}
+.rkg{grid-area:g;text-align:right}
+.rkgo{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:8px;font-size:10.5px;font-weight:800;color:#1A1205;background:linear-gradient(180deg,#F7CE67,#E5AC31);white-space:nowrap}
+.rkmv{font-size:9.5px;font-weight:800}
+.rkmv.up{color:#5FE0A2}
+.rkmv.dn{color:#FF8C8C}
+.rkmv.nw{color:#79B4FF}
+.rkside{display:flex;flex-direction:column;gap:11px}
+.rkcard{background:linear-gradient(180deg,#141C2C,#101725);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+/* market */
+.mk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
+.mcard{background:#111827;border:1px solid var(--line);border-radius:12px;padding:10px 11px;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.mcard:hover{border-color:#36425F;transform:translateY(-2px)}
+.mcard .tags{display:flex;gap:5px;flex-wrap:wrap}
+.mtag{font-size:9px;font-weight:800;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.mtag.sell{background:rgba(61,214,140,.12);color:#6FE7AC;border:1px solid rgba(61,214,140,.26)}
+.mtag.buy{background:rgba(96,140,255,.14);color:#9CBBFF;border:1px solid rgba(96,140,255,.3)}
+.mtag.swap{background:rgba(245,196,81,.14);color:#FFD98A;border:1px solid rgba(245,196,81,.3)}
+.mtag.ing{background:rgba(255,169,64,.12);color:#FFC078;border:1px solid rgba(255,169,64,.26)}
+.mtag.done{background:#1A2233;color:#8B98B3;border:1px solid #28324A}
+.mcard h5{margin:0;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard .price{font-size:13px;font-weight:800;color:#FFD97A;font-variant-numeric:tabular-nums}
+.mcard .meta2{display:flex;gap:5px;font-size:9.5px;color:var(--tx3);flex-wrap:wrap}
+.mcard .who{display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--tx3);margin-top:1px}
+.msafe{display:flex;gap:8px;align-items:flex-start;margin:0 12px 12px;border:1px solid rgba(255,77,79,.22);background:rgba(255,77,79,.06);border-radius:10px;padding:9px 11px;font-size:10px;color:#D9B9BA;line-height:1.6}
+.msafe b{color:#FFB3B4}
+.msafe-bt{margin-left:auto;flex:0 0 auto;height:26px;padding:0 9px;border-radius:7px;font-size:9.5px;font-weight:800;color:#FFB3B4;border:1px solid rgba(255,77,79,.4);background:rgba(255,77,79,.08);white-space:nowrap}
+/* price */
+.pr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #1B2436;font-size:11px}
+.pr:last-child{border-bottom:0}
+.pr .em3{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;background:#1A2336;border:1px solid #28324A;flex:0 0 auto}
+.pr .nm2{min-width:0;flex:1;display:block;font-weight:700;color:#D7DFEE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr .nm2 em{display:block;font-style:normal;font-size:9px;color:var(--tx3);font-weight:600;margin-top:1px}
+.pr .won{font-size:11px;font-weight:800;color:var(--tx);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chg{font-size:9.5px;font-weight:800;border-radius:5px;padding:1px 5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.chg.up{color:#5FE0A2;background:rgba(61,214,140,.12);border:1px solid rgba(61,214,140,.26)}
+.chg.dn{color:#FF8C8C;background:rgba(255,77,79,.1);border:1px solid rgba(255,77,79,.24)}
+.chg.flat{color:#9AA6BC;background:#1A2233;border:1px solid #28324A}
+/* encyclopedia */
+.enc-main{display:none}
+body.view-encyclopedia .home-only{display:none}
+body.view-encyclopedia .enc-main{display:block}
+.enc-sec{padding-top:22px}
+.enc-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:12px}
+.enc-title{display:flex;gap:12px;align-items:center}
+.enc-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(150deg,rgba(96,140,255,.22),rgba(96,140,255,.05));border:1px solid rgba(96,140,255,.34);flex:0 0 auto}
+.enc-title h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.enc-title p{margin:3px 0 0;font-size:12px;color:var(--tx2)}
+.enc-title p b{color:var(--tx)}
+.enc-tabs{display:flex;gap:8px;margin:0 0 13px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.enc-tabs::-webkit-scrollbar{display:none}
+.etab{flex:0 0 auto;height:33px;padding:0 13px;border-radius:999px;border:1px solid var(--line2);background:#111827;color:var(--tx2);font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.etab .n{font-size:10px;color:var(--tx3);font-weight:700}
+.etab.on{background:linear-gradient(180deg,#F7CE67,#E5AC31);border-color:transparent;color:#191204}
+.etab.on .n{color:#4A3708}
+.enc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.scard{background:linear-gradient(180deg,#141C2C,#101725);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.16s}
+.scard:hover{transform:translateY(-2px);border-color:#33405E}
+.scard .art{position:relative;height:88px;display:grid;place-items:center;font-size:30px;overflow:hidden}
+.scard .art::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px)}
+.scard .art .grade{position:absolute;left:8px;top:8px;z-index:2;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:.02em}
+.grade.secret{background:linear-gradient(160deg,#FFE28E,#D89B1E);color:#241703}
+.grade.ssr{background:linear-gradient(160deg,#E8EDF7,#A9B5C9);color:#20293A}
+.grade.sr{background:linear-gradient(160deg,#F0C09A,#B97845);color:#2A1707}
+.scard .art .own{position:absolute;right:8px;top:8px;z-index:2;display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:6px;border:1px solid #37425C;background:rgba(9,13,22,.7);color:#C6CEE0}
+.scard .art .own.on{background:rgba(61,214,140,.18);border-color:rgba(61,214,140,.4);color:#8CF0BE}
+.scard .b{padding:9px 12px 7px}
+.scard h5{margin:0;font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scard .sub2{font-size:10px;color:var(--tx3);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scard .spec{display:flex;gap:9px;margin-top:7px;font-size:10px;color:var(--tx2);flex-wrap:wrap}
+.scard .spec b{color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
+.scard .price-row{display:flex;align-items:center;gap:7px;margin-top:8px;padding-top:8px;border-top:1px solid #1B2436}
+.scard .price-row .lbl{font-size:9.5px;color:var(--tx3);white-space:nowrap}
+.scard .price-row .p{font-size:14px;font-weight:800;color:#FFD97A;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.scard .price-row .chg{margin-left:auto}
+.scard .cf{padding:8px 12px;border-top:1px solid #1B2436;display:flex;gap:7px;align-items:center;margin-top:auto}
+.ownbtn{flex:1;height:29px;border-radius:8px;font-size:10.5px;font-weight:800;border:1px solid #2B3550;background:#182133;color:var(--tx2)}
+.ownbtn.on{background:rgba(61,214,140,.14);border-color:rgba(61,214,140,.34);color:#8CF0BE}
+.mkbtn{height:29px;padding:0 10px;border-radius:8px;font-size:10.5px;font-weight:800;color:#1A1205;background:linear-gradient(180deg,#F7CE67,#E5AC31);white-space:nowrap}
+.enc-note{font-size:10.5px;color:var(--tx3);margin-top:10px;line-height:1.6}
+.ownbar{height:6px;border-radius:9px;background:#1A2334;overflow:hidden;margin:7px 0 9px}
+.ownbar span{display:block;height:100%;background:linear-gradient(90deg,#3DD68C,#F5C451)}
+.rkcard h4{margin:0 0 9px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px}
+.rkcard h4 .r{margin-left:auto;font-size:9.5px;color:var(--tx3);font-weight:600}
+.kv{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #1B2436;font-size:11.5px;color:var(--tx2)}
+.kv:last-child{border-bottom:0;padding-bottom:0}
+.kv b{margin-left:auto;color:var(--tx);font-weight:800;font-variant-numeric:tabular-nums}
+.gbar{margin-top:8px}
+.gbar .lb{display:flex;font-size:10.5px;color:var(--tx2);margin-bottom:4px}
+.gbar .lb b{margin-left:auto;color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
+.gbar .tr{height:5px;border-radius:9px;background:#1A2334;overflow:hidden}
+.gbar .tr span{display:block;height:100%;background:linear-gradient(90deg,#4C6EF5,#F5C451)}
+.catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.catc{background:linear-gradient(180deg,#141C2C,#101725);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.16s}
+.catc:hover{transform:translateY(-2px);border-color:#33405E}
+.catc .ch{display:flex;align-items:center;gap:9px;padding:10px 12px;border-bottom:1px solid #1B2436;background:linear-gradient(100deg,rgba(245,196,81,.07),rgba(245,196,81,0))}
+.catc .ch .em{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:#1A2336;border:1px solid #28324A;flex:0 0 auto}
+.catc .ch .nm3{min-width:0}
+.catc .ch b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catc .ch span{display:block;font-size:9.5px;color:var(--tx3);margin-top:1px}
+.catc .ch .n{margin-left:auto;font-size:9.5px;color:var(--tx2);border:1px solid var(--line2);border-radius:6px;padding:2px 6px;white-space:nowrap;flex:0 0 auto}
+.catc .cl{padding:4px 6px 7px}
+.catl{display:flex;align-items:center;gap:8px;padding:6px;border-radius:8px;font-size:11.5px}
+.catl:hover{background:#182133}
+.catl .r{width:17px;height:17px;border-radius:5px;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:var(--tx3);background:#161F2F;border:1px solid #232E43;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.catl .r.m1{background:linear-gradient(160deg,#FFE28E,#D89B1E);color:#241703;border-color:#F2C55E}
+.catl .r.m2{background:linear-gradient(160deg,#E8EDF7,#A9B5C9);color:#20293A;border-color:#C4CFE0}
+.catl .r.m3{background:linear-gradient(160deg,#F0C09A,#B97845);color:#2A1707;border-color:#D79E76}
+.catl .nm2{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catl .sub{font-size:9.5px;color:var(--tx3);flex:0 0 auto;font-variant-numeric:tabular-nums}
+.catc .cf{padding:7px 12px 10px;border-top:1px solid #1B2436;margin-top:auto}
+.catc .cf a{font-size:10.5px;color:var(--gold);font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.catnote{font-size:10.5px;color:var(--tx3);margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.revtop{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #1B2436;font-size:11.5px}
+.revtop:last-child{border-bottom:0;padding-bottom:0}
+.revtop .r{width:17px;height:17px;border-radius:5px;display:grid;place-items:center;font-size:9.5px;font-weight:800;background:#161F2F;border:1px solid #232E43;color:var(--tx3);flex:0 0 auto}
+.revtop .r.m1{background:linear-gradient(160deg,#FFE28E,#D89B1E);color:#241703;border-color:#F2C55E}
+.revtop .nm2{min-width:0;flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.revtop .stars2{flex:0 0 auto}
+.revtop .c{margin-left:auto;font-size:9.5px;color:var(--tx3);flex:0 0 auto}
+.rkill{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.rkill div{aspect-ratio:1/1;border-radius:9px;display:grid;place-items:center;font-size:26px;border:1px solid var(--line)}
+
+/* calendar strip */
+.cal{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin-bottom:16px}
+.calcard{background:linear-gradient(180deg,#141C2C,#101725);border:1px solid var(--line);border-radius:12px;padding:9px 10px;position:relative}
+.calcard.today{border-color:rgba(245,196,81,.5);background:linear-gradient(180deg,#1C2538,#141C2A)}
+.calcard .d{font-size:9.5px;color:var(--tx3);font-weight:700;display:flex;align-items:center;gap:5px}
+.calcard .d b{color:var(--gold);font-size:11px}
+.calcard h6{margin:5px 0 0;font-size:11.5px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:31px}
+.calcard .t3{font-size:9px;color:var(--tx3);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calcard .kx{position:absolute;right:8px;top:7px;font-size:11px}
+/* free gacha */
+.gacha{background:radial-gradient(400px 120px at 20% 0%,rgba(245,196,81,.18),transparent 60%),linear-gradient(160deg,#1A2132,#121826);border:1px solid rgba(245,196,81,.35)}
+.gacha .roll{margin-top:9px;width:100%;height:33px;border-radius:9px;background:linear-gradient(180deg,#F7CE67,#E5AC31);color:#1A1205;font-weight:800;font-size:11.5px}
+.gacha .res{margin-top:8px;font-size:11px;color:var(--tx2);line-height:1.5;min-height:16px}
+.gacha .res b{color:#FFD97A}
+.gacha .foot2{display:flex;gap:6px;margin-top:8px}
+/* safe search */
+.safebar{display:flex;align-items:center;gap:9px;border:1px solid rgba(255,77,79,.26);background:linear-gradient(100deg,rgba(255,77,79,.08),rgba(255,77,79,.02));border-radius:11px;padding:9px 12px;margin:0 12px 11px;font-size:11px;color:#E2C4C5;flex-wrap:wrap}
+.safebar .inp2{flex:1;min-width:180px;height:30px;border-radius:8px;background:#121A28;border:1px solid #2C3348;color:var(--tx3);font-size:11px;padding:0 10px;display:flex;align-items:center;gap:6px}
+.safebar button{height:30px;padding:0 11px;border-radius:8px;font-size:10.5px;font-weight:800;color:#FFB3B4;border:1px solid rgba(255,77,79,.4);background:rgba(255,77,79,.08);white-space:nowrap}
+.safebar .cnt2{font-size:9.5px;color:#C79A9C;white-space:nowrap}
+/* tips */
+.tipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}
+.tipc{background:#111827;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+.tipc:hover{transform:translateY(-2px);border-color:#36425F}
+.tipc .cv{aspect-ratio:16/9;display:grid;place-items:center;font-size:30px;position:relative;overflow:hidden}
+.tipc .cv::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,transparent 40%,rgba(0,0,0,.3))}
+.tipc .cv .badge2{position:absolute;left:7px;top:7px;z-index:2;font-size:8.5px;font-weight:800;background:rgba(9,13,22,.78);border:1px solid rgba(255,255,255,.16);color:#DCE4F2;border-radius:5px;padding:1px 6px}
+.tipc .b{padding:9px 10px 10px}
+.tipc h5{margin:0;font-size:11.5px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:31px}
+.tipc .m2{font-size:9.5px;color:var(--tx3);margin-top:5px;display:flex;gap:6px;align-items:center}
+.tiprow{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid #182131;font-size:11.5px}
+.tiprow:last-child{border-bottom:0}
+.tiprow .n{width:18px;height:18px;border-radius:5px;background:#161F2F;border:1px solid #232E43;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:var(--tx3);flex:0 0 auto}
+.tiprow .t2{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tiprow .s2{font-size:9.5px;color:var(--tx3);white-space:nowrap}
+/* offline stores */
+.rank-main,.enc-main,.off-main{display:none}
+body.view-ranking .rank-main{display:block}
+body.view-encyclopedia .enc-main{display:block}
+body.view-offline .off-main{display:block}
+body.view-ranking .enc-main,body.view-ranking .off-main,body.view-encyclopedia .rank-main,body.view-encyclopedia .off-main,body.view-offline .rank-main,body.view-offline .enc-main{display:none}
+body.view-ranking .home-only,body.view-encyclopedia .home-only,body.view-offline .home-only{display:none}
+.off-sec{padding-top:22px}
+.off-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:12px}
+.filters{display:flex;flex-direction:column;gap:8px;margin:12px 0 15px}
+.frow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.frow .lbl2{font-size:10.5px;color:var(--tx3);width:42px;flex:0 0 auto;font-weight:800}
+.fchip{height:28px;padding:0 11px;border-radius:999px;border:1px solid var(--line2);background:#111827;color:var(--tx2);font-size:11px;font-weight:700;white-space:nowrap}
+.fchip:hover{color:var(--tx);border-color:#3B4869}
+.fchip.on{background:linear-gradient(180deg,#F7CE67,#E5AC31);border-color:transparent;color:#191204}
+.stgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stcard{background:linear-gradient(180deg,#141C2C,#101725);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.16s}
+.stcard:hover{transform:translateY(-2px);border-color:#33405E}
+.stcard .top3{display:flex;gap:10px;padding:12px 13px 9px;align-items:flex-start}
+.stcard .av4{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:15px;background:#1A2336;border:1px solid #28324A;flex:0 0 auto}
+.stcard h5{margin:0;font-size:13px;font-weight:800;letter-spacing:-.01em}
+.stcard .loc{font-size:10px;color:var(--tx3);margin-top:2px}
+.stcard .st2{margin-left:auto;font-size:9px;font-weight:800;border-radius:5px;padding:2px 6px;flex:0 0 auto;white-space:nowrap}
+.st2.open{background:rgba(61,214,140,.12);color:#6FE7AC;border:1px solid rgba(61,214,140,.26)}
+.st2.later{background:#1A2233;color:#8B98B3;border:1px solid #28324A}
+.stcard .items2{display:flex;gap:5px;flex-wrap:wrap;padding:0 13px 9px}
+.stcard .items2 span{font-size:9px;color:#BFC9DC;background:#1A2233;border:1px solid #28324A;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.stcard .info{font-size:10.5px;color:var(--tx2);padding:0 13px 10px;line-height:1.55}
+.stcard .acts3{display:flex;gap:7px;padding:9px 12px;border-top:1px solid #1B2436;margin-top:auto}
+.b3{flex:1;height:28px;border-radius:8px;font-size:10.5px;font-weight:800;display:grid;place-items:center}
+.b3.line3{background:#182133;border:1px solid #2B3550;color:var(--tx2)}
+.b3.gold3{background:linear-gradient(180deg,#F7CE67,#E5AC31);color:#1A1205}
+.regbanner{display:flex;align-items:center;gap:14px;border:1px solid #3A3418;border-radius:14px;background:radial-gradient(600px 160px at 12% 0%,rgba(245,196,81,.16),transparent 60%),linear-gradient(100deg,#151C2B,#1B2334 55%,#241F14);padding:15px 20px;margin-top:14px}
+.regbanner h4{margin:0 0 4px;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.regbanner p{margin:0;font-size:11.5px;color:var(--tx2)}
+.regbanner .btn{margin-left:auto;flex:0 0 auto}
+
 /* responsive */
 @media (max-width:1024px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .comm{grid-template-columns:repeat(2,1fr)}
+  .hub3,.hub2,.hub3w{grid-template-columns:1fr}
+  .rk-grid{grid-template-columns:1fr}
+  .rk-tabs{grid-template-columns:repeat(2,1fr)}
+  .catgrid{grid-template-columns:repeat(2,1fr)}
+  .stgrid{grid-template-columns:repeat(2,1fr)}
+  .tipgrid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:768px){
   .wrap{padding:0 16px}
@@ -359,6 +725,63 @@ footer .demo{margin-left:auto;font-size:11px;color:#4C5772;text-align:right;max-
   .gal{grid-template-columns:repeat(4,1fr)}
   .rv .who{width:62px}
   .statrow{gap:12px;font-size:11.5px}
+  /* 랭킹 · 도감 · 매장 */
+  .rk-head,.enc-head,.off-head{flex-direction:column;gap:9px}
+  .rk-title,.enc-title{gap:10px}
+  .rk-crown,.enc-ico{width:40px;height:40px;border-radius:12px;font-size:18px}
+  .rk-title h1,.enc-title h1{font-size:20px!important}
+  .rk-title p,.enc-title p{font-size:11px;line-height:1.5}
+  .rk-meta{margin-left:0;justify-content:flex-start}
+  .rkp{height:25px;font-size:9.5px;padding:0 9px}
+  .rk-note{font-size:10px;padding:8px 10px;line-height:1.55}
+  .rk-tabs{display:flex;overflow-x:auto;gap:7px;margin:12px -16px 13px 0;padding-right:16px;scrollbar-width:none}
+  .rk-tabs::-webkit-scrollbar{display:none}
+  .rtab{flex:0 0 auto;min-width:168px;padding:9px 10px}
+  .rtab .tx span{display:none}
+  .rtab .ico{width:29px;height:29px;font-size:14px}
+  .rk-grid{grid-template-columns:1fr;gap:11px}
+  .rkbox .ph{flex-wrap:wrap;gap:6px;padding:10px 12px}
+  .rkbox .ph .r{margin-left:0;width:100%;flex-wrap:wrap}
+  .rk-th{display:none}
+  .rkrow{grid-template-columns:32px 1fr auto;grid-template-areas:"b c v" "b s g";gap:4px 8px;padding:10px 11px}
+  .rkb{align-self:center}
+  .rks{flex-direction:row;gap:6px;justify-content:flex-start;align-items:center}
+  .rkv .bar{display:none}
+  .rkg{align-self:center}
+  .rkg .rkgo{height:25px;font-size:9.5px;padding:0 8px}
+  .rkn b{font-size:12.5px}
+  .rkn em{font-size:9.5px}
+  .rkv b{font-size:13px}
+  .rkv b svg{width:11px;height:11px}
+  .catgrid{grid-template-columns:1fr!important;padding:10px!important;gap:9px}
+  .catnote{padding:0 10px 10px!important;font-size:9.5px;gap:6px;display:block}
+  .catnote span{display:block;margin-bottom:4px}
+  .cal{grid-template-columns:repeat(2,1fr);gap:8px}
+  .chub-head{margin-top:18px!important}
+  .chub-head h3{font-size:15px}
+  .chub-head .r{margin-left:0;width:100%;flex-wrap:wrap;gap:7px}
+  .hub3,.hub2,.hub3w{grid-template-columns:1fr;gap:11px}
+  .feed{max-height:none}
+  .ggrid{grid-template-columns:repeat(2,1fr);padding:10px;gap:9px}
+  .tipgrid{grid-template-columns:1fr;padding:10px}
+  .mk-grid{grid-template-columns:1fr;padding:10px}
+  .msafe{margin:0 10px 10px;flex-wrap:wrap;font-size:9.5px}
+  .msafe-bt{margin-left:0}
+  .safebar{margin:0 10px 10px;padding:8px 10px;font-size:10px}
+  .safebar .inp2{min-width:0;width:100%;flex:0 0 auto}
+  .stgrid{grid-template-columns:1fr}
+  .regbanner{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px}
+  .regbanner .btn{margin-left:0;width:100%}
+  .filters .frow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+  .frow::-webkit-scrollbar{display:none}
+  .frow .lbl2{position:sticky;left:0;background:var(--bg);z-index:2;padding-right:6px;width:34px}
+  .enc-tabs{margin-right:-16px;padding-right:16px}
+  .etab{height:30px;font-size:11px;padding:0 10px}
+  .enc-grid{grid-template-columns:1fr}
+  .scard .art{aspect-ratio:16/6}
+  .tabbar a{font-size:9px}
+  .tabbar svg{width:19px;height:19px}
+  .tabbar .bd{margin-left:13px}
 }
 </style>
 </head>
@@ -375,6 +798,10 @@ footer .demo{margin-left:auto;font-size:11px;color:#4C5772;text-align:right;max-
     <button data-go="ext">외부링크 고지</button>
     <button data-go="notice">공지 팝업</button>
     <button data-go="community">커뮤니티</button>
+    <button data-go="ranking">🏆 랭킹</button>
+    <button data-go="enc">📖 도감·시세</button>
+    <button data-go="offline">📍 매장</button>
+    <button data-go="hub">🔥 커뮤니티 허브</button>
     <button data-go="detail-mobile">모바일 상세</button>
   </span>
 </div>
@@ -388,7 +815,7 @@ footer .demo{margin-left:auto;font-size:11px;color:#4C5772;text-align:right;max-
     <span class="right">
       <span>등록 채널 <b>183</b> · 장르 13 · 유형 6</span>
       <span class="sep">|</span>
-      <a href="#ext">크롬 확장 설치</a>
+      <a href="#channels">📺 채널 전체</a><span class="sep">|</span><a href="#ext">크롬 확장 설치</a>
     </span>
   </div>
 </div>
@@ -402,10 +829,12 @@ footer .demo{margin-left:auto;font-size:11px;color:#4C5772;text-align:right;max-
       <span class="t">랭퀸누님<span class="s">대리깡 모음</span></span>
     </a>
     <nav class="gnav">
-      <a href="#pc" class="on">홈</a>
-      <a href="#live">지금 라이브</a>
-      <a href="#channels">채널</a>
-      <a href="#community">커뮤니티</a>
+      <a href="#home" data-view="home" class="on">홈</a>
+      <a href="#ranking" data-view="ranking">🏆 랭킹</a>
+      <a href="#live">🔴 지금 라이브</a>
+      <a href="#encyclopedia" data-view="encyclopedia">📖 도감</a>
+      <a href="#offline" data-view="offline">📍 매장</a>
+      <a href="#hub">💬 커뮤니티</a>
     </nav>
     <div class="search">
       <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
@@ -417,7 +846,7 @@ footer .demo{margin-left:auto;font-size:11px;color:#4C5772;text-align:right;max-
   </div>
 </header>
 
-<main>
+<main class="home-only">
   <section class="hero-sec wrap">
     <div class="hero">
       <div class="slide s1 on">
@@ -474,6 +903,179 @@ footer .demo{margin-left:auto;font-size:11px;color:#4C5772;text-align:right;max-
       <div class="right"><a class="linkarrow" href="#live">전체 보기 <svg class="ic" style="width:14px;height:14px" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
     </div>
     <div class="strip" id="strip"></div>
+
+    <!-- ================= 커뮤니티 허브 ================= -->
+    <div class="chub" id="hub">
+      <div class="chub-head" style="margin-bottom:10px">
+        <h3>🗓 발매·이벤트 캘린더 <span class="cnt">이번 주 6건</span></h3>
+        <div class="r"><span class="exbadge">일정 화면 예시</span><a class="linkarrow" href="#">캘린더 전체 <svg class="ic" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="cal">
+        <div class="calcard today"><div class="d"><b>12/18</b> 오늘</div><span class="kx">🧸</span><h6>라부부 클래식 3 재입고</h6><div class="t3">가챠샵 · 서울 3곳</div></div>
+        <div class="calcard"><div class="d"><b>12/19</b> 금</div><span class="kx">🎴</span><h6>포켓몬 신팩 발매</h6><div class="t3">카드샵 · 전국</div></div>
+        <div class="calcard"><div class="d"><b>12/20</b> 토</div><span class="kx">🔴</span><h6>베베픽 200구 오리파</h6><div class="t3">라이브 20:00</div></div>
+        <div class="calcard"><div class="d"><b>12/21</b> 일</div><span class="kx">🎰</span><h6>이치방쿠지 산리오 3</h6><div class="t3">쿠지 취급점</div></div>
+        <div class="calcard"><div class="d"><b>12/22</b> 월</div><span class="kx">🏆</span><h6>원피스 OP-09 브레이크 대회</h6><div class="t3">오프라인 · 수원</div></div>
+        <div class="calcard"><div class="d"><b>12/23</b> 화</div><span class="kx">🎧</span><h6>K-POP 포카 교환회</h6><div class="t3">커뮤니티 · 인천</div></div>
+      </div>
+
+      <div class="chub-head">
+        <h3>🔥 오늘의 커뮤니티 <span class="cnt">글 132 · 후기 47 · 장터 18 · 댓글 921</span></h3>
+        <div class="r">
+          <span class="exbadge">닉네임·글은 화면 예시</span>
+          <a class="linkarrow" href="#ranking" data-view="ranking">🔥 랭킹에서 보기 <svg class="ic" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+
+      <div class="hub3">
+        <!-- 인기글 -->
+        <div class="panel">
+          <div class="ph"><h4>🔥 오늘의 인기글 TOP 5</h4><div class="r"><span>득템·폭망·꿀팁·후기</span><a href="#ranking">전체</a></div></div>
+          <div class="posts">
+            <a class="post" href="#"><span class="rk m1">1</span><span class="tt"><b>200구 오리파 마지막 구에서 힛 — 방송에서 그대로 확인</b><span class="m"><span class="kind gain">득템</span>TCG-LIVE · 카드수집가 · 12분 전</span></span><span class="st"><b>♥ 284</b>💬 63</span></a>
+            <a class="post" href="#"><span class="rk m2">2</span><span class="tt"><b>라인업은 좋았는데 잔여 안내가 늦어 순서를 놓쳤습니다</b><span class="m"><span class="kind fail">폭망</span>춘장덕후 · 박스깡러 · 24분 전</span></span><span class="st"><b>♥ 198</b>💬 41</span></a>
+            <a class="post" href="#"><span class="rk m3">3</span><span class="tt"><b>대리깡 처음 살 때 확인할 3가지 — 잔여 구좌·확률표·배송</b><span class="m"><span class="kind tip">꿀팁</span>카드매니아 TCG · 오리파장인 · 38분 전</span></span><span class="st"><b>♥ 176</b>💬 52</span></a>
+            <a class="post" href="#"><span class="rk">4</span><span class="tt"><b>매일 20시 방송, 진행 순서가 깔끔했어요 (재구매 3회)</b><span class="m"><span class="kind rev">후기</span>포케깡 TCG · 구좌1번 · 51분 전</span></span><span class="st"><b>♥ 142</b>💬 28</span></a>
+            <a class="post" href="#"><span class="rk">5</span><span class="tt"><b>이치방쿠지 A상 나왔습니다. 포장도 꼼꼼했어요</b><span class="m"><span class="kind gain">득템</span>나나코어 - 1호점 · 다꾸하는언니 · 1시간 전</span></span><span class="st"><b>♥ 121</b>💬 19</span></a>
+          </div>
+          <div class="rkmore"><a href="#">인기글 24건 더 보기 →</a></div>
+        </div>
+
+        <!-- 실시간 한줄 후기 -->
+        <div class="panel">
+          <div class="ph"><h4>💬 실시간 한줄 후기</h4><div class="r"><span class="dot"></span>오늘 47건</div></div>
+          <div class="feed">
+            <div class="fitem"><span class="fav2" style="background:linear-gradient(150deg,#2B2440,#1A2A3C)">TC</span><div class="fbody"><div class="top"><span class="ch">TCG-LIVE</span><span class="stars2">★★★★★</span><span class="when">3분 전</span></div><div class="txt">오리파 진행 순서 그대로, 중간 확인도 시켜줬어요.</div></div></div>
+            <div class="fitem"><span class="fav2" style="background:linear-gradient(150deg,#20303A,#2A2138)">베베</span><div class="fbody"><div class="top"><span class="ch">베베픽</span><span class="stars2">★★★★☆</span><span class="when">8분 전</span></div><div class="txt">인형 상태 좋았고 포장 꼼꼼했습니다. 배송도 하루 만에.</div></div></div>
+            <div class="fitem"><span class="fav2" style="background:linear-gradient(150deg,#2C2438,#1C2C33)">포케</span><div class="fbody"><div class="top"><span class="ch">포케깡 TCG</span><span class="stars2">★★★★★</span><span class="when">11분 전</span></div><div class="txt">잔여 구좌를 실시간으로 알려줘서 고르기 편했어요.</div></div></div>
+            <div class="fitem"><span class="fav2" style="background:linear-gradient(150deg,#2A2A3F,#1F2B34)">나나</span><div class="fbody"><div class="top"><span class="ch">나나코어 - 1호점</span><span class="stars2">★★★★☆</span><span class="when">16분 전</span></div><div class="txt">쿠지 라인업대로 나왔어요. 배송은 하루 늦었지만 미리 안내받았습니다.</div></div></div>
+            <div class="fitem"><span class="fav2" style="background:linear-gradient(150deg,#2A2F3B,#332A1C)">셔플</span><div class="fbody"><div class="top"><span class="ch">셔플셀렉션 TCG</span><span class="stars2">★★★★★</span><span class="when">22분 전</span></div><div class="txt">브레이크 팀 나눠서 진행, 결과를 화면에 계속 띄워줬어요.</div></div></div>
+            <div class="fitem"><span class="fav2" style="background:linear-gradient(150deg,#2A2334,#1E2C36)">헬키</span><div class="fbody"><div class="top"><span class="ch">헬키헌터</span><span class="stars2">★★★★☆</span><span class="when">34분 전</span></div><div class="txt">룰렛 결과 바로 보여줘서 믿음 갔습니다.</div></div></div>
+            <div class="fitem"><span class="fav2" style="background:linear-gradient(150deg,#2B2830,#22303A)">돌멩</span><div class="fbody"><div class="top"><span class="ch">돌멩이숲</span><span class="stars2">★★★☆☆</span><span class="when">41분 전</span></div><div class="txt">소통은 좋은데 대기가 길었어요. 그래도 결과는 정확했습니다.</div></div></div>
+          </div>
+          <div class="feedfoot"><span class="inp">채널 후기 한 줄 남기기…</span><button>등록</button></div>
+        </div>
+
+      </div>
+
+      <div class="hub3w">
+          <div class="rkcard sigbox">
+            <h4>🚦 유저 제보 신호등 <span class="r">최근 24시간</span></h4>
+            <div class="sig"><span class="lamp g"></span><span class="nm2">베베픽</span><span class="why">후기 12건 · 이상 없음</span></div>
+            <div class="sig"><span class="lamp g"></span><span class="nm2">TCG-LIVE</span><span class="why">후기 9건 · 지연 0</span></div>
+            <div class="sig"><span class="lamp y"></span><span class="nm2">나나코어 - 1호점</span><span class="why">배송 지연 제보 2</span></div>
+            <div class="sig"><span class="lamp y"></span><span class="nm2">즐겜유저성난파도</span><span class="why">최근 라이브 12/05</span></div>
+            <div class="sig"><span class="lamp r"></span><span class="nm2">비공개 처리 (예시)</span><span class="why">신고 3건 · 확인 중</span></div>
+            <div class="fine">최근 7일 후기·제보만 반영합니다. 확인 전 채널은 이름을 가리고, 주의보는 24시간 뒤 자동 해제됩니다.</div>
+          </div>
+          <div class="rkcard">
+            <h4>🏅 주간 후기왕·인증왕 <span class="r">12/11~12/17</span></h4>
+            <div class="act"><span class="r m1">1</span><span class="av3">카드</span><span class="nm2">카드수집가</span><span class="bdg b1">후기왕</span><span class="pt">1,240P</span></div>
+            <div class="act"><span class="r m2">2</span><span class="av3">구좌</span><span class="nm2">구좌1번</span><span class="bdg b2">인증왕</span><span class="pt">1,110P</span></div>
+            <div class="act"><span class="r m3">3</span><span class="av3">박스</span><span class="nm2">박스깡러</span><span class="bdg b1">후기 38</span><span class="pt">980P</span></div>
+            <div class="act"><span class="r">4</span><span class="av3">다꾸</span><span class="nm2">다꾸하는언니</span><span class="bdg b2">인증 21</span><span class="pt">870P</span></div>
+            <div class="act"><span class="r">5</span><span class="av3">오리</span><span class="nm2">오리파장인</span><span class="bdg b1">후기 17</span><span class="pt">760P</span></div>
+          </div>
+          <div class="rkcard gacha">
+            <h4>🎰 오늘의 뽑기 운 <span class="r">무료 1회</span></h4>
+            <div class="enc-note" style="margin:0">돈 안 쓰는 가상 오리파입니다. 결과는 랜덤이고 실제 상품·결제와 무관합니다.</div>
+            <button class="roll" id="gachaRoll">무료로 오리파 열기</button>
+            <div class="res" id="gachaRes">오늘 3,412명 참여 · S급 0.8%</div>
+            <div class="foot2"><button class="ownbtn" style="height:28px;font-size:10px">커뮤니티에 공유</button><button class="ownbtn" style="height:28px;font-size:10px">당첨 기록</button></div>
+          </div>
+      </div>
+
+      <div class="hub2">
+        <!-- 인증 갤러리 -->
+        <div class="panel">
+          <div class="ph"><h4>📸 오늘의 득템·폭망 인증</h4><div class="r"><span>오늘 34장</span><a href="#">갤러리 전체</a></div></div>
+          <div class="ggrid">
+            <a class="gcard" href="#"><div class="gim" style="background:linear-gradient(140deg,#2A2340,#1B2B3F)"><span class="kind gain">득템</span>✨<span class="lk">♥ 284</span></div><div class="gb"><b>200구 오리파 마지막 구에서 힛</b><div class="gm"><span class="ch">TCG-LIVE</span><span>💬 63</span></div></div></a>
+            <a class="gcard" href="#"><div class="gim" style="background:linear-gradient(140deg,#20303A,#2A2138)"><span class="kind gain">득템</span>🧸<span class="lk">♥ 241</span></div><div class="gb"><b>블라인드박스 12개 중 시크릿 2개</b><div class="gm"><span class="ch">베베픽</span><span>💬 48</span></div></div></a>
+            <a class="gcard" href="#"><div class="gim" style="background:linear-gradient(140deg,#2A2A3F,#1F2B34)"><span class="kind rev">후기</span>📦<span class="lk">♥ 193</span></div><div class="gb"><b>박스 눌림 없이 포장 그대로 도착</b><div class="gm"><span class="ch">나나코어 - 1호점</span><span>💬 21</span></div></div></a>
+            <a class="gcard" href="#"><div class="gim" style="background:linear-gradient(140deg,#3A2A22,#2B2334)"><span class="kind fail">폭망</span>😩<span class="lk">♥ 176</span></div><div class="gb"><b>라인업은 좋았는데 잔여 안내가 늦었어요</b><div class="gm"><span class="ch">춘장덕후</span><span>💬 52</span></div></div></a>
+            <a class="gcard" href="#"><div class="gim" style="background:linear-gradient(140deg,#332A1C,#212B3A)"><span class="kind gain">득템</span>🎰<span class="lk">♥ 168</span></div><div class="gb"><b>이치방쿠지 A상 나왔습니다</b><div class="gm"><span class="ch">어르티- 히든토이 일산</span><span>💬 37</span></div></div></a>
+            <a class="gcard" href="#"><div class="gim" style="background:linear-gradient(140deg,#2A2F3B,#332A1C)"><span class="kind rev">후기</span>🏀<span class="lk">♥ 142</span></div><div class="gb"><b>브레이크 결과를 화면에 계속 띄워줌</b><div class="gm"><span class="ch">셔플셀렉션 TCG</span><span>💬 19</span></div></div></a>
+          </div>
+        </div>
+
+        <!-- 실시간 톡 / Q&A -->
+        <div class="panel">
+          <div class="ph"><h4>💬 실시간 대리깡 톡 · Q&amp;A</h4><div class="r"><span>답변 82% · 평균 6분</span></div></div>
+          <a class="qa" href="#"><span class="qm">정품</span><span class="qbody"><b>여기 일본판 박스 정품 맞나요?</b><span class="m">베베픽 · 답변 3 · 4분 전</span></span><span class="qs done">답변 완료</span></a>
+          <a class="qa" href="#"><span class="qm">잔여</span><span class="qbody"><b>200구 오리파 잔여 구좌 남았나요?</b><span class="m">TCG-LIVE · 답변 5 · 9분 전</span></span><span class="qs done">답변 완료</span></a>
+          <a class="qa" href="#"><span class="qm">배송</span><span class="qbody"><b>오늘 결제하면 언제 출고되나요?</b><span class="m">포케깡 TCG · 답변 2 · 14분 전</span></span><span class="qs done">답변 완료</span></a>
+          <a class="qa" href="#"><span class="qm">진행</span><span class="qbody"><b>방송 보통 몇 시에 켜요?</b><span class="m">어르티- 히든토이 일산 · 답변 1 · 21분 전</span></span><span class="qs done">답변 완료</span></a>
+          <a class="qa" href="#"><span class="qm">환불</span><span class="qbody"><b>결과 확정 뒤 환불 규정이 궁금해요</b><span class="m">질문 · 27분 전</span></span><span class="qs wait">답변 대기</span></a>
+          <a class="qa" href="#"><span class="qm">인증</span><span class="qbody"><b>득템 인증은 어디에 올리나요?</b><span class="m">질문 · 33분 전</span></span><span class="qs wait">답변 대기</span></a>
+          <div class="rkmore"><a href="#">질문 66건 전체 보기 · 질문하기 →</a></div>
+        </div>
+      </div>
+
+      <!-- 꿀팁 · 입문 가이드 -->
+      <div class="chub-head" style="margin:22px 0 12px">
+        <h3>💡 꿀팁 · 입문 가이드 <span class="cnt">에디터 12편 · 유저 꿀팁 41편</span></h3>
+        <div class="r"><a class="linkarrow" href="#">가이드 전체 <svg class="ic" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="hub2" style="margin-top:0">
+        <div class="panel">
+          <div class="ph"><h4>📘 에디터 가이드</h4><div class="r"><span>처음 사기 전에 읽는 3편</span></div></div>
+          <div class="tipgrid">
+            <a class="tipc" href="#"><div class="cv" style="background:linear-gradient(140deg,#2A2340,#1B2B3F)"><span class="badge2">입문</span>🃏</div><div class="b"><h5>오리파·브레이크 입문 용어 5분 정리</h5><div class="m2">조회 4,120 · 저장 318</div></div></a>
+            <a class="tipc" href="#"><div class="cv" style="background:linear-gradient(140deg,#20303A,#2A2138)"><span class="badge2">가품</span>🧸</div><div class="b"><h5>라부부·포카 가품 구별 & 개봉 영상 촬영 팁</h5><div class="m2">조회 3,480 · 저장 402</div></div></a>
+            <a class="tipc" href="#"><div class="cv" style="background:linear-gradient(140deg,#332A1C,#212B3A)"><span class="badge2">타이밍</span>🎰</div><div class="b"><h5>이치방쿠지 라스트원상 노리는 타이밍</h5><div class="m2">조회 2,910 · 저장 256</div></div></a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><h4>🔥 유저 실전 꿀팁</h4><div class="r"><span>추천 많은 순</span></div></div>
+          <a class="tiprow" href="#"><span class="n">1</span><span class="t2">잔여 구좌 확인할 때 방송 채팅에 뭐라고 물어야 하나</span><span class="s2">▲ 142 · 1.2천</span></a>
+          <a class="tiprow" href="#"><span class="n">2</span><span class="t2">200구 오리파 살 때 확률표 읽는 법 (초보용)</span><span class="s2">▲ 128 · 980</span></a>
+          <a class="tiprow" href="#"><span class="n">3</span><span class="t2">득템 인증 사진 잘 나오게 찍는 조명 3가지</span><span class="s2">▲ 96 · 745</span></a>
+          <a class="tiprow" href="#"><span class="n">4</span><span class="t2">배송 늦을 때 채널에 요구할 수 있는 것 / 없는 것</span><span class="s2">▲ 88 · 1.1천</span></a>
+          <a class="tiprow" href="#"><span class="n">5</span><span class="t2">장터 교환할 때 안전하게 하는 순서 (더치트·직거래)</span><span class="s2">▲ 74 · 620</span></a>
+          <div class="rkmore"><a href="#">꿀팁 41편 전체 보기 →</a></div>
+        </div>
+      </div>
+
+      <!-- 거래·교환 장터 -->
+      <div class="chub-head" style="margin:22px 0 12px">
+        <h3>🤝 거래·교환 장터 <span class="cnt">오늘 18건 · 교환 7 · 판매 8 · 구매 3</span></h3>
+        <div class="r"><span class="exbadge">게시글은 화면 예시</span><a class="linkarrow" href="#">장터 전체 <svg class="ic" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="hub2" style="margin-top:0">
+        <div class="panel">
+        <div class="safebar">
+          <span>🚨</span>
+          <span class="cnt2">사기·가품 주의보</span>
+          <span class="inp2">닉네임 · 채널명 · 계좌번호로 제보 이력 조회</span>
+          <span class="cnt2">최근 제보 7건</span>
+          <button>조회</button>
+        </div>
+        <div class="mk-grid">
+          <a class="mcard" href="#"><div class="tags"><span class="mtag swap">교환</span><span class="mtag ing">거래중</span></div><h5>포켓몬 151 리자몽 ex ↔ 원피스 OP-08</h5><div class="price">1:1 교환</div><div class="meta2"><span>서울 강남</span><span>·</span><span>직거래</span></div><div class="who"><span class="av3">구좌</span>구좌1번 · 22분 전</div></a>
+          <a class="mcard" href="#"><div class="tags"><span class="mtag sell">팝니다</span><span class="mtag ing">거래중</span></div><h5>라부부 클래식 시크릿 (미개봉)</h5><div class="price">85,000원</div><div class="meta2"><span>경기 성남</span><span>·</span><span>택배 가능</span></div><div class="who"><span class="av3">다꾸</span>다꾸하는언니 · 40분 전</div></a>
+          <a class="mcard" href="#"><div class="tags"><span class="mtag buy">삽니다</span><span class="mtag done">완료</span></div><h5>이치방쿠지 산리오 A상 구합니다</h5><div class="price">30,000원</div><div class="meta2"><span>부산</span><span>·</span><span>택배</span></div><div class="who"><span class="av3">박스</span>박스깡러 · 1시간 전</div></a>
+          <a class="mcard" href="#"><div class="tags"><span class="mtag swap">교환</span><span class="mtag ing">거래중</span></div><h5>K-POP 포카 3장 ↔ 4세대 포카</h5><div class="price">3:3 교환</div><div class="meta2"><span>대전</span><span>·</span><span>택배</span></div><div class="who"><span class="av3">카드</span>카드수집가 · 2시간 전</div></a>
+        </div>
+        <div class="msafe">
+          <span>⚠️</span>
+          <span><b>회원 간 개인 거래 게시판입니다.</b> 랭퀸누님은 직접 결제·중개·거래 책임을 지지 않으며, 상품·배송·환불의 책임은 거래 당사자에게 있습니다. 거래 전 <b>더치트 조회</b>와 계좌 예금주 확인을 권장합니다.</span>
+          <button class="msafe-bt">사기 의심 신고</button>
+        </div>
+        </div>
+        <div class="panel">
+          <div class="ph"><h4>📈 오늘의 시세 급등 TOP 5</h4><div class="r"><span>12/18 05시</span><a href="#encyclopedia" data-view="encyclopedia">도감·시세</a></div></div>
+          <div style="padding:4px 13px 12px">
+            <div class="pr"><span class="em3">🎧</span><span class="nm2">콘서트 한정 포카<em>K-POP 포카 · 1/8</em></span><span class="won">14,500</span><span class="chg up">▲ 23%</span></div>
+            <div class="pr"><span class="em3">🧸</span><span class="nm2">라부부 클래식 시크릿<em>아트토이 · 1/72</em></span><span class="won">92,000</span><span class="chg up">▲ 21%</span></div>
+            <div class="pr"><span class="em3">🎴</span><span class="nm2">이브이 AR<em>포켓몬 151 · 1/24</em></span><span class="won">12,800</span><span class="chg up">▲ 18%</span></div>
+            <div class="pr"><span class="em3">🎰</span><span class="nm2">산리오 A상<em>이치방쿠지 · 1/80</em></span><span class="won">42,000</span><span class="chg up">▲ 15%</span></div>
+            <div class="pr"><span class="em3">🔥</span><span class="nm2">리자몽 ex SAR<em>포켓몬 151 · 1/96</em></span><span class="won">128,000</span><span class="chg up">▲ 12%</span></div>
+            <div class="enc-note">시세는 최근 7일 장터 거래·후기 기반 참고값(예시)입니다. 장터에 팔 때 참고하되, 랭퀸누님은 가격을 보증하지 않습니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="shead" id="channels">
       <h3>채널 둘러보기 <span class="cnt" id="resCnt">183개 · 라이브 123</span></h3>
@@ -539,6 +1141,268 @@ footer .demo{margin-left:auto;font-size:11px;color:#4C5772;text-align:right;max-
   </section>
 </main>
 
+<!-- ================= 🏆 랭킹 ================= -->
+<main class="rank-main">
+  <section class="wrap rk-sec">
+    <div class="rk-head">
+      <div class="rk-title">
+        <span class="rk-crown">🏆</span>
+        <div>
+          <h1>랭킹</h1>
+          <p>라이브 접속자 · 조회수 · 장르별 · 인기글·후기·장터까지 <b>한 화면</b>에서</p>
+        </div>
+      </div>
+      <div class="rk-meta">
+        <span class="rkp live"><span class="dot"></span>지금 라이브 123개</span>
+        <span class="rkp">마지막 갱신 05:30 · 5분마다</span>
+        <span class="rkp ex">순위 수치는 화면 예시</span>
+      </div>
+    </div>
+    <div class="rk-note"><span class="i">i</span><span><b>채널명·구독자·장르·라이브 여부는 2026-12-17 실측(183채널)</b>입니다. 동시 접속자·조회수·후기·장터 수치는 유튜브 공개 값이 아니라 <b>화면 예시</b>이며, 집계를 붙이면 5분마다 갱신됩니다.</span></div>
+
+    <div class="rk-tabs">
+      <button class="rtab on" data-rtab="live"><span class="ico">🔴</span><span class="tx"><b>실시간 라이브 접속자</b><span>동시 시청자 TOP 12</span></span></button>
+      <button class="rtab" data-rtab="views"><span class="ico">👁</span><span class="tx"><b>조회수 랭킹</b><span>최근 7일 조회수 TOP 12</span></span></button>
+      <button class="rtab" data-rtab="cat"><span class="ico">🗂</span><span class="tx"><b>카테고리별 랭킹 모음</b><span>장르 11개 · 1~3위</span></span></button>
+      <button class="rtab" data-rtab="hot"><span class="ico">🔥</span><span class="tx"><b>인기글·후기·꿀팁</b><span>인기글 · 후기 · 장터 · 꿀팁</span></span></button>
+    </div>
+
+    <!-- ① 라이브 접속자 -->
+    <div class="rk-panel on" id="rp-live">
+      <div class="rk-grid">
+        <div class="rkbox">
+          <div class="ph"><h3><span class="dot"></span>실시간 라이브 접속자 랭킹</h3><div class="r"><span class="exbadge">동시 접속자 예시</span><span>05:30 기준</span></div></div>
+          <div class="rk-th"><span>순위</span><span>채널</span><span>동시 접속자</span><span>상태</span><span>바로 가기</span></div>
+          <div id="liveRows"></div>
+          <div class="rkmore"><a href="#">라이브 123개 전체 보기 →</a></div>
+        </div>
+        <div class="rkside">
+          <div class="rkcard">
+            <h4>📊 실시간 요약 <span class="r">상위 12개</span></h4>
+            <div class="kv"><span>동시 접속자 합계</span><b id="sumViewers">–</b></div>
+            <div class="kv"><span>평균 시청자</span><b id="avgViewers">–</b></div>
+            <div class="kv"><span>최다 동시 접속</span><b>1,284 · 베베픽</b></div>
+            <div class="kv"><span>라이브 확인 채널</span><b>123개</b></div>
+            <div class="kv"><span>장르</span><b>13개</b></div>
+          </div>
+          <div class="rkcard">
+            <h4>🗂 장르별 라이브 채널 <span class="r">12/17 실측</span></h4>
+            <div class="gbar"><div class="lb"><span>아트토이</span><b>40</b></div><div class="tr"><span style="width:100%"></span></div></div>
+            <div class="gbar"><div class="lb"><span>TCG-포켓몬</span><b>32</b></div><div class="tr"><span style="width:80%"></span></div></div>
+            <div class="gbar"><div class="lb"><span>이치방쿠지</span><b>11</b></div><div class="tr"><span style="width:28%"></span></div></div>
+            <div class="gbar"><div class="lb"><span>TCG-기타</span><b>9</b></div><div class="tr"><span style="width:23%"></span></div></div>
+            <div class="gbar"><div class="lb"><span>이색뽑기</span><b>9</b></div><div class="tr"><span style="width:23%"></span></div></div>
+          </div>
+          <div class="rkcard">
+            <h4>ℹ 집계 방식</h4>
+            <div class="enc-note" style="margin:0">유튜브는 동시 시청자 수를 공개 API로 주지 않습니다. 방송 페이지의 시청자 표시를 5분마다 수집해 붙일 예정이고, 그 전까지 이 화면의 숫자는 예시입니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② 조회수 -->
+    <div class="rk-panel" id="rp-views">
+      <div class="rk-grid">
+        <div class="rkbox">
+          <div class="ph"><h3>👁 조회수 랭킹</h3><div class="r"><span class="seg"><button class="on">최근 7일</button><button>30일</button><button>전체 누적</button></span><span class="exbadge">조회수 예시</span></div></div>
+          <div class="rk-th"><span>순위</span><span>채널</span><span>최근 7일 조회수</span><span>구독자</span><span>전주 대비</span></div>
+          <div id="viewRows"></div>
+          <div class="rkmore"><a href="#">183채널 전체 순위 보기 →</a></div>
+        </div>
+        <div class="rkside">
+          <div class="rkcard">
+            <h4>📈 조회수 요약 <span class="r">상위 12개</span></h4>
+            <div class="kv"><span>7일 조회수 합계</span><b>718,000</b></div>
+            <div class="kv"><span>채널 평균</span><b>59,800</b></div>
+            <div class="kv"><span>구독자 대비 배수</span><b>0.9배</b></div>
+            <div class="kv"><span>구독자 1만 이상</span><b>11채널</b></div>
+          </div>
+          <div class="rkcard">
+            <h4>💡 이 순위 보는 법</h4>
+            <div class="enc-note" style="margin:0">구독자가 많아도 방송을 안 하면 조회수가 빠집니다. <b>전주 대비</b>는 같은 기간끼리 비교해 라이브를 다시 켠 채널이 어디인지 보여 줍니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ 카테고리 -->
+    <div class="rk-panel" id="rp-cat">
+      <div class="rkbox" style="padding:0">
+        <div class="ph"><h3>🗂 카테고리별 랭킹 모음</h3><div class="r"><span>구독자순 1~3위 · 12/17 실측</span><a href="#" style="color:var(--gold);font-weight:700">장르 13개 전체</a></div></div>
+        <div class="catgrid" id="catGrid" style="padding:13px"></div>
+        <div class="catnote" style="padding:0 14px 12px"><span>※ 1~3위는 2026-12-17 실측 구독자순입니다. 조회수·동시 접속자 집계가 붙으면 장르별 주간 조회수 순으로 표시됩니다.</span><span>레고프라모델 · 패션럭키백은 채널 1개라 순위를 두지 않습니다.</span></div>
+      </div>
+    </div>
+
+    <!-- ④ 인기글·후기·장터 -->
+    <div class="rk-panel" id="rp-hot">
+      <div class="rk-grid">
+        <div class="rkbox">
+          <div class="ph"><h3>🔥 인기글 · 후기 · 장터 랭킹</h3><div class="r"><span class="seg" id="hotSeg"><button class="on" data-hot="post">인기글</button><button data-hot="rev">채널 후기</button><button data-hot="mkt">장터</button><button data-hot="tip">꿀팁</button></span><span class="exbadge">반응 수치 예시</span></div></div>
+          <div class="rk-th" id="hotTh"><span>순위</span><span>제목</span><span>반응</span><span>채널</span><span>시간</span></div>
+          <div id="hotRows"></div>
+          <div class="rkmore"><a href="#">오늘 글 132건 전체 보기 →</a></div>
+        </div>
+        <div class="rkside">
+          <div class="rkcard">
+            <h4>⭐ 채널 후기 랭킹 <span class="r">후기 많은 순</span></h4>
+            <div class="revtop"><span class="r m1">1</span><span class="nm2">베베픽</span><span class="stars2">★★★★★</span><span class="c">4.8 · 214</span></div>
+            <div class="revtop"><span class="r m2">2</span><span class="nm2">TCG-LIVE</span><span class="stars2">★★★★★</span><span class="c">4.7 · 186</span></div>
+            <div class="revtop"><span class="r m3">3</span><span class="nm2">포케깡 TCG</span><span class="stars2">★★★★☆</span><span class="c">4.7 · 142</span></div>
+            <div class="revtop"><span class="r">4</span><span class="nm2">나나코어 - 1호점</span><span class="stars2">★★★★☆</span><span class="c">4.5 · 118</span></div>
+            <div class="revtop"><span class="r">5</span><span class="nm2">셔플셀렉션 TCG</span><span class="stars2">★★★★☆</span><span class="c">4.4 · 96</span></div>
+          </div>
+          <div class="rkcard">
+            <h4>🏅 주간 활동왕 <span class="r">12/11~12/17</span></h4>
+            <div class="act"><span class="r m1">1</span><span class="av3">카드</span><span class="nm2">카드수집가</span><span class="bdg b1">후기왕</span><span class="pt">1,240P</span></div>
+            <div class="act"><span class="r m2">2</span><span class="av3">구좌</span><span class="nm2">구좌1번</span><span class="bdg b2">인증왕</span><span class="pt">1,110P</span></div>
+            <div class="act"><span class="r m3">3</span><span class="av3">박스</span><span class="nm2">박스깡러</span><span class="bdg b1">후기 38</span><span class="pt">980P</span></div>
+            <div class="act"><span class="r">4</span><span class="av3">다꾸</span><span class="nm2">다꾸하는언니</span><span class="bdg b2">인증 21</span><span class="pt">870P</span></div>
+            <div class="act"><span class="r">5</span><span class="av3">오리</span><span class="nm2">오리파장인</span><span class="bdg b1">후기 17</span><span class="pt">760P</span></div>
+          </div>
+          <div class="rkcard">
+            <h4>🤝 장터 · 시세 <span class="r">오늘 18건</span></h4>
+            <div class="kv"><span>교환</span><b>7건</b></div>
+            <div class="kv"><span>팝니다</span><b>8건</b></div>
+            <div class="kv"><span>삽니다</span><b>3건</b></div>
+            <div class="enc-note" style="margin-top:8px">회원 간 거래입니다. 랭퀸누님은 결제·중개 책임을 지지 않으며, 거래 전 <b>더치트 조회</b>를 권장합니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 📖 도감·시세 ================= -->
+<main class="enc-main">
+  <section class="wrap enc-sec">
+    <div class="enc-head">
+      <div class="enc-title">
+        <span class="enc-ico">📖</span>
+        <div>
+          <h1>도감 · 시세</h1>
+          <p>시리즈 라인업 · 봉입률 · 공식 정가에 <b>참고 평균 시세</b>까지 — 가진 카드는 체크해 두세요</p>
+        </div>
+      </div>
+      <div class="rk-meta">
+        <span class="rkp">시세 12/18 05시 기준</span>
+        <span class="rkp ex">라인업·시세 화면 예시</span>
+      </div>
+    </div>
+    <div class="rk-note"><span class="i">i</span><span>장르·시리즈 이름은 실제 발매 기준이고, <b>라인업·봉입률·정가·시세는 화면 예시</b>입니다. 시세는 최근 7일 장터 거래와 후기를 모은 참고값이며 랭퀸누님이 가격을 보증하지 않습니다.</span></div>
+    <div class="enc-tabs">
+      <button class="etab on" data-enc="pkm">🎴 포켓몬 TCG <span class="n">38</span></button>
+      <button class="etab" data-enc="op">⚓ 원피스 TCG <span class="n">22</span></button>
+      <button class="etab" data-enc="toy">🧸 아트토이·라부부 <span class="n">54</span></button>
+      <button class="etab" data-enc="kuji">🎰 이치방쿠지 <span class="n">31</span></button>
+      <button class="etab" data-enc="kpop">🎧 K-POP 포카 <span class="n">23</span></button>
+    </div>
+    <div class="rk-grid">
+      <div>
+        <div class="enc-grid" id="encGrid"></div>
+        <div class="enc-note">※ 봉입률은 박스·팩 1개 기준 공개 확률, 정가는 발매사 권장 소비자가, 시세는 최근 7일 장터 거래·후기 기반 참고값(예시)입니다. 보유 체크는 로그인 계정에 저장됩니다.</div>
+      </div>
+      <div class="rkside">
+        <div class="rkcard">
+          <h4>📈 오늘의 시세 급등 TOP 5 <span class="r">12/18 05시</span></h4>
+          <div class="pr"><span class="em3">🎧</span><span class="nm2">콘서트 한정 포카<em>K-POP 포카 · 랜덤 1/8</em></span><span class="won">14,500</span><span class="chg up">▲ 23%</span></div>
+          <div class="pr"><span class="em3">🧸</span><span class="nm2">라부부 클래식 시크릿<em>아트토이 · 1/72</em></span><span class="won">92,000</span><span class="chg up">▲ 21%</span></div>
+          <div class="pr"><span class="em3">🎴</span><span class="nm2">이브이 AR<em>포켓몬 151 · 1/24</em></span><span class="won">12,800</span><span class="chg up">▲ 18%</span></div>
+          <div class="pr"><span class="em3">🎰</span><span class="nm2">산리오 A상<em>이치방쿠지 · 1/80</em></span><span class="won">42,000</span><span class="chg up">▲ 15%</span></div>
+          <div class="pr"><span class="em3">🔥</span><span class="nm2">리자몽 ex SAR<em>포켓몬 151 · 1/96</em></span><span class="won">128,000</span><span class="chg up">▲ 12%</span></div>
+          <div class="enc-note" style="margin-top:9px">급등은 7일 전 참고 시세 대비입니다. 거래가 없던 종은 순위에서 뺍니다.</div>
+        </div>
+        <div class="rkcard">
+          <h4>📚 내 도감 <span class="r" id="ownHead">보유 0 / 20종</span></h4>
+          <div class="ownbar"><span id="ownBar" style="width:0%"></span></div>
+          <div class="kv"><span>포켓몬 TCG</span><b id="ownPkm">0 / 4</b></div>
+          <div class="kv"><span>원피스 TCG</span><b id="ownOp">0 / 4</b></div>
+          <div class="kv"><span>아트토이·라부부</span><b id="ownToy">0 / 4</b></div>
+          <div class="kv"><span>이치방쿠지</span><b id="ownKuji">0 / 4</b></div>
+          <div class="kv"><span>K-POP 포카</span><b id="ownKpop">0 / 4</b></div>
+        </div>
+        <div class="rkcard">
+          <h4>🤝 시세 · 장터 안내</h4>
+          <div class="enc-note" style="margin:0">도감의 시세를 보고 <b>장터에 바로 글을 쓸 수 있습니다</b>. 회원 간 개인 거래 게시판이며 랭퀸누님은 결제·중개·거래 책임을 지지 않습니다. 거래 전 더치트 조회를 권장합니다.</div>
+          <div style="display:flex;gap:7px;margin-top:10px"><button class="mkbtn" style="flex:1">장터에 팔기</button><button class="ownbtn">사기 의심 신고</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 📍 오프라인 매장 ================= -->
+<main class="off-main">
+  <section class="wrap off-sec">
+    <div class="off-head">
+      <div class="enc-title">
+        <span class="enc-ico" style="background:linear-gradient(150deg,rgba(61,214,140,.2),rgba(61,214,140,.04));border-color:rgba(61,214,140,.32)">📍</span>
+        <div>
+          <h1 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15">오프라인 매장</h1>
+          <p style="margin:3px 0 0;font-size:12px;color:var(--tx2)">카드샵 · 가챠샵 · 아트토이 · 이치방쿠지 취급점을 <b>지역·업종</b>으로 찾습니다</p>
+        </div>
+      </div>
+      <div class="rk-meta">
+        <span class="rkp">등록 매장 1,284곳</span>
+        <span class="rkp ex">매장 정보 화면 예시</span>
+      </div>
+    </div>
+    <div class="rk-note"><span class="i">i</span><span>매장명·주소는 <b>화면 예시</b>입니다. 실제 목록은 공개 정보와 유저 제보로 채우고, 영업시간은 마지막 제보 시각을 함께 표시합니다.</span></div>
+
+    <div class="filters">
+      <div class="frow"><span class="lbl2">지역</span><button class="fchip on">전체</button><button class="fchip">서울</button><button class="fchip">경기·인천</button><button class="fchip">부산</button><button class="fchip">대구</button><button class="fchip">대전·충청</button><button class="fchip">광주·전라</button><button class="fchip">강원·제주</button></div>
+      <div class="frow"><span class="lbl2">업종</span><button class="fchip on">전체</button><button class="fchip">카드샵</button><button class="fchip">가챠샵</button><button class="fchip">피규어·아트토이</button><button class="fchip">이치방쿠지</button><button class="fchip">포카·문구</button></div>
+    </div>
+
+    <div class="stgrid">
+      <article class="stcard">
+        <div class="top3"><span class="av4">🎴</span><div><h5>카드랩 강남</h5><div class="loc">서울 강남 · 강남역 3번 출구 도보 2분</div></div><span class="st2 open">영업중</span></div>
+        <div class="items2"><span>카드샵</span><span>포켓몬</span><span>원피스</span><span>오리파 상담</span></div>
+        <div class="info">평일 12:00~22:00 · 일 12:00~20:00<br>싱글·박스 매입/판매, 주말 브레이크 대회</div>
+        <div class="acts3"><button class="b3 line3">지도 보기</button><button class="b3 gold3">매장 상세</button></div>
+      </article>
+      <article class="stcard">
+        <div class="top3"><span class="av4">🧸</span><div><h5>토이박스 홍대</h5><div class="loc">서울 마포 · 홍대입구역 1번 출구</div></div><span class="st2 open">영업중</span></div>
+        <div class="items2"><span>가챠샵</span><span>아트토이</span><span>라부부</span><span>팝마트</span></div>
+        <div class="info">매일 11:00~23:00<br>라부부·팝마트 정품 입고, 블라인드박스 교환 데스크</div>
+        <div class="acts3"><button class="b3 line3">지도 보기</button><button class="b3 gold3">매장 상세</button></div>
+      </article>
+      <article class="stcard">
+        <div class="top3"><span class="av4">🎰</span><div><h5>쿠지하우스 서면</h5><div class="loc">부산 부산진 · 서면역 7번 출구</div></div><span class="st2 open">영업중</span></div>
+        <div class="items2"><span>이치방쿠지</span><span>가챠샵</span></div>
+        <div class="info">12:00~22:00 · 화 휴무<br>이치방쿠지 상시 10종, 라스트원상 현황판 운영</div>
+        <div class="acts3"><button class="b3 line3">지도 보기</button><button class="b3 gold3">매장 상세</button></div>
+      </article>
+      <article class="stcard">
+        <div class="top3"><span class="av4">⚓</span><div><h5>원피스카드 수원</h5><div class="loc">경기 수원 · 수원역 AK플라자 5층</div></div><span class="st2 open">영업중</span></div>
+        <div class="items2"><span>카드샵</span><span>원피스</span><span>브레이크</span></div>
+        <div class="info">11:00~21:00<br>OP-08·09 박스 상시, 토요일 19시 브레이크 대회</div>
+        <div class="acts3"><button class="b3 line3">지도 보기</button><button class="b3 gold3">매장 상세</button></div>
+      </article>
+      <article class="stcard">
+        <div class="top3"><span class="av4">🤖</span><div><h5>피규어팩토리 대구</h5><div class="loc">대구 중구 · 반월당역 도보 5분</div></div><span class="st2 later">영업 전</span></div>
+        <div class="items2"><span>피규어·아트토이</span><span>건프라</span><span>중고</span></div>
+        <div class="info">12:00~21:00 · 월 휴무<br>건프라·피규어 신품/중고, 아트토이 위탁 판매</div>
+        <div class="acts3"><button class="b3 line3">지도 보기</button><button class="b3 gold3">매장 상세</button></div>
+      </article>
+      <article class="stcard">
+        <div class="top3"><span class="av4">🎧</span><div><h5>포토카드랩 인천</h5><div class="loc">인천 남동 · 인천시청역 도보 3분</div></div><span class="st2 open">영업중</span></div>
+        <div class="items2"><span>포카·문구</span><span>K-POP</span><span>슬리브</span></div>
+        <div class="info">13:00~21:00<br>포카 교환 데스크, 슬리브·탑로더·바인더</div>
+        <div class="acts3"><button class="b3 line3">지도 보기</button><button class="b3 gold3">매장 상세</button></div>
+      </article>
+    </div>
+
+    <div class="regbanner">
+      <div class="ic-holder"><svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.8"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></div>
+      <div><h4>내 매장 무료 등록 · 입점 문의</h4><p>상호·주소·취급 품목·영업시간만 올리면 목록과 지도에 노출됩니다. 등록비·광고비 없음, 결제·판매 중개는 하지 않습니다.</p></div>
+      <button class="btn gold">무료 등록 문의</button>
+    </div>
+    <div class="enc-note">※ 매장 정보는 유저 제보로 갱신되며, 랭퀸누님은 매장의 상품·가격·영업 상태를 보증하지 않습니다. 방문 전 전화 확인을 권장합니다.</div>
+  </section>
+</main>
+
 <footer>
   <div class="in">
     <div class="disc">
@@ -554,11 +1418,12 @@ footer .demo{margin-left:auto;font-size:11px;color:#4C5772;text-align:right;max-
 </footer>
 
 <nav class="tabbar">
-  <a class="on" href="#pc"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>홈</a>
+  <a class="on" href="#home" data-view="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>홈</a>
+  <a href="#ranking" data-view="ranking"><svg class="ic" viewBox="0 0 24 24"><path d="M8 20h8M12 16v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4.5v2A3.5 3.5 0 0 0 7 10.5M17 5h2.5v2A3.5 3.5 0 0 1 17 10.5"/></svg>랭킹</a>
   <a href="#live"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4.2"/></svg><span class="bd">123</span>라이브</a>
-  <a href="#channels"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>채널</a>
-  <a href="#community"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.4-4.2A8 8 0 1 1 21 12z"/></svg>커뮤니티</a>
-  <a href="#my"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c1.4-3.8 4-5.6 7-5.6s5.6 1.8 7 5.6"/></svg>마이</a>
+  <a href="#encyclopedia" data-view="encyclopedia"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 3.5h5V20H6a2 2 0 0 0-2 2V5.5z"/><path d="M20 5.5a2 2 0 0 0-2-2h-5V20h5a2 2 0 0 1 2 2V5.5z"/></svg>도감</a>
+  <a href="#offline" data-view="offline"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>매장</a>
+  <a href="#hub"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.4-4.2A8 8 0 1 1 21 12z"/></svg>커뮤니티</a>
 </nav>
 
 <!-- ======= 채널 상세 ======= -->
@@ -909,6 +1774,281 @@ $("#sort").addEventListener("change",e=>{
 });
 $("#goStep2").onclick=()=>{$("#joinStep1").style.display="none";$("#joinStep2").style.display="block";};
 
+/* ================= 랭킹 · 도감 ================= */
+const RKLIVE=[
+ {n:"베베픽",av:"베베",c:["#20303A","#2A2138"],cat:"아트토이",type:"뽑기·가챠",v:1284,mv:"",st:"05:02"},
+ {n:"TCG-LIVE",av:"TC",c:["#2B2440","#1A2A3C"],cat:"TCG-원피스",type:"오리파",v:962,mv:"u1",st:"04:40"},
+ {n:"베베픽플러스",av:"베+",c:["#22303F","#2A2138"],cat:"아트토이",type:"뽑기·가챠",v:874,mv:"d1",st:"05:10"},
+ {n:"포케깡 TCG",av:"포케",c:["#2C2438","#1C2C33"],cat:"TCG-원피스",type:"오리파",v:611,mv:"u2",st:"04:58"},
+ {n:"나나코어 - 1호점",av:"나나",c:["#2A2A3F","#1F2B34"],cat:"아트토이",type:"쿠지",v:508,mv:"",st:"03:55"},
+ {n:"어르티- 히든토이 일산",av:"어르",c:["#2A3038","#2B2334"],cat:"이치방쿠지",type:"쿠지",v:463,mv:"new",st:"05:16"},
+ {n:"랭킹형",av:"랭킹",c:["#2B2830","#22303A"],cat:"TCG-기타",type:"오리파",v:402,mv:"u3",st:"05:04"},
+ {n:"크라운토이즈 [LIVE]",av:"크라",c:["#33263A","#1F2A38"],cat:"아트토이",type:"쿠지",v:355,mv:"d2",st:"02:30"},
+ {n:"셔플셀렉션 TCG",av:"셔플",c:["#2A2F3B","#332A1C"],cat:"스포츠카드",type:"언박싱·개봉",v:318,mv:"",st:"05:20"},
+ {n:"포케캐치 TCG",av:"캐치",c:["#2A2340","#232A1B"],cat:"TCG-포켓몬",type:"오리파",v:287,mv:"u1",st:"04:12"},
+ {n:"다있쏘",av:"다있",c:["#2A2A3F","#2A2138"],cat:"아트토이",type:"랜덤박스",v:254,mv:"d3",st:"05:25"},
+ {n:"러브비비",av:"러브",c:["#332A1C","#212B3A"],cat:"이치방쿠지",type:"랜덤박스",v:226,mv:"new",st:"01:40"}
+];
+const RKVIEWS=[
+ {n:"다꾸녀신",av:"다꾸",c:["#33263A","#1F2A38"],cat:"애니굿즈",type:"랜덤박스",vw:184300,subs:"30.1만",mv:"u8"},
+ {n:"춘장덕후",av:"춘장",c:["#3A2A22","#2B2334"],cat:"TCG-기타",type:"언박싱·개봉",vw:96400,subs:"7.2만",mv:"u12"},
+ {n:"즐겜유저성난파도",av:"성난",c:["#22303F","#33251F"],cat:"이치방쿠지",type:"뽑기·가챠",vw:78900,subs:"4.2만",mv:"d3"},
+ {n:"베베픽",av:"베베",c:["#20303A","#2A2138"],cat:"아트토이",type:"뽑기·가챠",vw:71200,subs:"3.6만",mv:"u6"},
+ {n:"미루",av:"미루",c:["#2B2337","#1E2B33"],cat:"K-POP",type:"언박싱·개봉",vw:52800,subs:"3.6만",mv:""},
+ {n:"돌멩이숲",av:"돌멩",c:["#2B2830","#22303A"],cat:"이치방쿠지",type:"쿠지",vw:44100,subs:"2.9만",mv:"u2"},
+ {n:"인기유튜버 강하린",av:"하린",c:["#33263A","#1F2A38"],cat:"이치방쿠지",type:"뽑기·가챠",vw:39700,subs:"2.2만",mv:"d1"},
+ {n:"달제소",av:"달제",c:["#2A2A3F","#1F2B34"],cat:"이치방쿠지",type:"쿠지",vw:33500,subs:"2만",mv:"new"},
+ {n:"베베픽플러스",av:"베+",c:["#22303F","#2A2138"],cat:"아트토이",type:"뽑기·가챠",vw:31900,subs:"1.8만",mv:"u8"},
+ {n:"오로치CH",av:"오로",c:["#2A2334","#1E2C36"],cat:"TCG-기타",type:"언박싱·개봉",vw:28600,subs:"1.7만",mv:"d2"},
+ {n:"REA",av:"REA",c:["#2B2337","#1E2B33"],cat:"K-POP",type:"랜덤박스",vw:24300,subs:"1.6만",mv:"u5"},
+ {n:"데이브레이크",av:"데이",c:["#2A2F3B","#332A1C"],cat:"스포츠카드",type:"브레이크",vw:21800,subs:"1.4만",mv:""}
+];
+const RKCAT=[
+ {cat:"아트토이",em:"🧸",n:50,live:40,ch:[["베베픽","3.6만"],["베베픽플러스","1.8만"],["나나코어 - 1호점","1.4만"]]},
+ {cat:"TCG-포켓몬",em:"🎴",n:35,live:32,ch:[["사네","5.5천"],["카드매니아 TCG","4.5천"],["포케캐치 TCG","3.1천"]]},
+ {cat:"애니굿즈",em:"🎀",n:28,live:8,ch:[["다꾸녀신","30.1만"],["파피 P a P i","3천"],["모숍 모모","1.3천"]]},
+ {cat:"이치방쿠지",em:"🎰",n:18,live:11,ch:[["즐겜유저성난파도","4.2만"],["돌멩이숲","2.9만"],["인기유튜버 강하린","2.2만"]]},
+ {cat:"TCG-기타",em:"🃏",n:12,live:9,ch:[["춘장덕후","7.2만"],["오로치CH","1.7만"],["트레이너스TRAINERS","6천"]]},
+ {cat:"이색뽑기",em:"🎯",n:11,live:9,ch:[["헬키헌터","2.7천"],["베베별","1.2천"],["두두언니","950"]]},
+ {cat:"스포츠카드",em:"🏀",n:8,live:5,ch:[["데이브레이크 / Daybreak","1.4만"],["핫컬렉","7.5천"],["셔플셀렉션 TCG","2.9천"]]},
+ {cat:"K-POP",em:"🎧",n:6,live:1,ch:[["미루","3.6만"],["REA","1.6만"],["나꾸 nakku","6.3천"]]},
+ {cat:"스쿱자연물",em:"💎",n:6,live:4,ch:[["빛고운돌","845"],["백작부인 보물창고","625"],["위시스톤","249"]]},
+ {cat:"TCG-원피스",em:"⚓",n:4,live:4,ch:[["TCG-LIVE","1.4만"],["포케깡 TCG","7.7천"],["한량TCG","100"]]},
+ {cat:"뷰티문구",em:"💄",n:3,live:0,ch:[["포엠문구","9.4천"],["나니문구점","1.5천"],["베베","483"]]}
+];
+const HOT={
+ post:[
+  {k:"득템",kc:"gain",t:"200구 오리파 마지막 구에서 힛 — 방송에서 그대로 확인",r:"♥ 284",s:"TCG-LIVE",w:"12분 전"},
+  {k:"폭망",kc:"fail",t:"라인업은 좋았는데 잔여 안내가 늦어 순서를 놓쳤습니다",r:"♥ 198",s:"춘장덕후",w:"24분 전"},
+  {k:"꿀팁",kc:"tip",t:"대리깡 처음 살 때 확인할 3가지 — 잔여 구좌·확률표·배송",r:"♥ 176",s:"카드매니아 TCG",w:"38분 전"},
+  {k:"후기",kc:"rev",t:"매일 20시 방송, 진행 순서가 깔끔했어요 (재구매 3회)",r:"♥ 142",s:"포케깡 TCG",w:"51분 전"},
+  {k:"득템",kc:"gain",t:"이치방쿠지 A상 나왔습니다. 포장도 꼼꼼했어요",r:"♥ 121",s:"나나코어 - 1호점",w:"1시간 전"},
+  {k:"후기",kc:"rev",t:"브레이크 팀 나눠 진행돼서 화면 보기 편했어요",r:"♥ 96",s:"셔플셀렉션 TCG",w:"1시간 전"},
+  {k:"꿀팁",kc:"tip",t:"이치방쿠지 A상 확률표 읽는 법 (초보용)",r:"♥ 88",s:"오리파장인",w:"2시간 전"},
+  {k:"교환",kc:"swap",t:"포켓몬 151 리자몽 ex ↔ 원피스 OP-08 하실 분",r:"♥ 84",s:"구좌1번",w:"2시간 전"},
+  {k:"폭망",kc:"fail",t:"배송이 3일 늦었는데 공지가 없었어요",r:"♥ 79",s:"다꾸하는언니",w:"3시간 전"},
+  {k:"후기",kc:"rev",t:"돌멩이숲 소통은 좋아요, 대기는 길어요",r:"♥ 71",s:"박스깡러",w:"3시간 전"}
+ ],
+ rev:[
+  {k:"★★★★★",kc:"rev",t:"오리파 진행 순서 그대로, 중간 확인도 시켜줬어요",r:"5.0",s:"TCG-LIVE",w:"3분 전"},
+  {k:"★★★★★",kc:"rev",t:"잔여 구좌를 실시간으로 알려줘서 고르기 편했어요",r:"5.0",s:"포케깡 TCG",w:"11분 전"},
+  {k:"★★★★★",kc:"rev",t:"브레이크 결과를 화면에 계속 띄워줬습니다",r:"5.0",s:"셔플셀렉션 TCG",w:"22분 전"},
+  {k:"★★★★☆",kc:"rev",t:"인형 상태 좋고 포장 꼼꼼. 배송 하루 만에",r:"4.5",s:"베베픽",w:"26분 전"},
+  {k:"★★★★☆",kc:"rev",t:"쿠지 라인업대로 나왔습니다. 배송은 하루 늦었지만 안내받음",r:"4.5",s:"나나코어 - 1호점",w:"41분 전"},
+  {k:"★★★★☆",kc:"rev",t:"룰렛 결과 바로 보여줘서 믿음 갔습니다",r:"4.5",s:"헬키헌터",w:"52분 전"},
+  {k:"★★★☆☆",kc:"rev",t:"소통은 좋은데 대기가 길었어요",r:"3.5",s:"돌멩이숲",w:"1시간 전"},
+  {k:"★★★★☆",kc:"rev",t:"문의 답이 빨랐고 환불 규정도 명확했어요",r:"4.0",s:"카드매니아 TCG",w:"2시간 전"}
+ ],
+ mkt:[
+  {k:"교환",kc:"swap",t:"포켓몬 151 리자몽 ex ↔ 원피스 OP-08",r:"320",s:"구좌1번",w:"22분 전"},
+  {k:"팝니다",kc:"sell",t:"라부부 클래식 시크릿 (미개봉)",r:"284",s:"다꾸하는언니",w:"40분 전"},
+  {k:"삽니다",kc:"buy",t:"이치방쿠지 산리오 A상 구합니다",r:"211",s:"박스깡러",w:"1시간 전"},
+  {k:"교환",kc:"swap",t:"K-POP 포카 3장 ↔ 4세대 포카",r:"186",s:"카드수집가",w:"2시간 전"},
+  {k:"팝니다",kc:"sell",t:"포켓몬 151 미개봉 박스 (한국판)",r:"164",s:"오리파장인",w:"2시간 전"},
+  {k:"교환",kc:"swap",t:"원피스 OP-09 SR 중복 ↔ 필요한 SR",r:"142",s:"찬이아빠",w:"3시간 전"}
+ ],
+ tip:[
+  {k:"입문",kc:"tip",t:"오리파·브레이크 입문 용어 5분 정리",r:"▲ 318",s:"에디터",w:"12/17"},
+  {k:"가품",kc:"tip",t:"라부부·포카 가품 구별 & 개봉 영상 촬영 팁",r:"▲ 402",s:"에디터",w:"12/16"},
+  {k:"타이밍",kc:"tip",t:"이치방쿠지 라스트원상 노리는 타이밍",r:"▲ 256",s:"에디터",w:"12/16"},
+  {k:"실전",kc:"tip",t:"잔여 구좌 확인할 때 채팅에 뭐라고 물어야 하나",r:"▲ 142",s:"오리파장인",w:"12/17"},
+  {k:"실전",kc:"tip",t:"200구 오리파 살 때 확률표 읽는 법 (초보용)",r:"▲ 128",s:"카드수집가",w:"12/17"},
+  {k:"배송",kc:"tip",t:"배송 늦을 때 채널에 요구할 수 있는 것 / 없는 것",r:"▲ 88",s:"박스깡러",w:"12/16"},
+  {k:"장터",kc:"tip",t:"장터 교환할 때 안전하게 하는 순서 (더치트·직거래)",r:"▲ 74",s:"구좌1번",w:"12/15"}
+ ]
+};
+const mvHTML=mv=>mv==="new"?'<span class="rkmv nw">NEW</span>':mv?`<span class="rkmv ${mv[0]==="u"?"up":"dn"}">${mv[0]==="u"?"▲":"▼"} ${mv.slice(1)}</span>`:'<span class="rkmv" style="color:var(--tx3)">–</span>';
+const eyeSVG='<svg viewBox="0 0 24 24" style="width:13px;height:13px;fill:none;stroke:#E0A82E;stroke-width:1.9"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>';
+function renderRank(){
+  const maxL=RKLIVE[0].v;
+  $("#liveRows").innerHTML=RKLIVE.map((r,i)=>{
+    const m=i===0?" m1":i===1?" m2":i===2?" m3":"";
+    return `<div class="rkrow${i<3?" top"+(i+1):""}">
+      <span class="rkb${m}">${i+1}</span>
+      <span class="rkc"><span class="rka" style="background:linear-gradient(150deg,${r.c[0]},${r.c[1]})">${r.av}</span><span class="rkn"><b>${r.n}</b><em>${r.cat} · ${r.type}</em></span></span>
+      <span class="rkv"><b>${eyeSVG}${r.v.toLocaleString()}</b><span class="bar"><span style="width:${Math.round(r.v/maxL*100)}%"></span></span></span>
+      <span class="rks"><span class="rklive"><i></i>LIVE</span><span>${r.st} 시작 ${mvHTML(r.mv)}</span></span>
+      <span class="rkg"><span class="rkgo">보러 가기</span></span>
+    </div>`;
+  }).join("");
+  const sum=RKLIVE.reduce((a,b)=>a+b.v,0);
+  $("#sumViewers").textContent=sum.toLocaleString();
+  $("#avgViewers").textContent=Math.round(sum/RKLIVE.length).toLocaleString();
+
+  const maxV=RKVIEWS[0].vw;
+  $("#viewRows").innerHTML=RKVIEWS.map((r,i)=>{
+    const m=i===0?" m1":i===1?" m2":i===2?" m3":"";
+    return `<div class="rkrow${i<3?" top"+(i+1):""}">
+      <span class="rkb${m}">${i+1}</span>
+      <span class="rkc"><span class="rka" style="background:linear-gradient(150deg,${r.c[0]},${r.c[1]})">${r.av}</span><span class="rkn"><b>${r.n}</b><em>${r.cat} · ${r.type}</em></span></span>
+      <span class="rkv"><b>${eyeSVG}${r.vw.toLocaleString()}</b><span class="bar"><span style="width:${Math.round(r.vw/maxV*100)}%"></span></span></span>
+      <span class="rks"><span style="font-size:12px;color:var(--tx2);font-weight:700">${r.subs}</span><span>구독자</span></span>
+      <span class="rkg">${mvHTML(r.mv)}</span>
+    </div>`;
+  }).join("");
+
+  $("#catGrid").innerHTML=RKCAT.map(g=>`
+    <article class="catc">
+      <div class="ch"><span class="em">${g.em}</span><span class="nm3"><b>${g.cat}</b><span>채널 ${g.n} · 라이브 ${g.live}</span></span><span class="n">${g.live?"LIVE "+g.live:"라이브 없음"}</span></div>
+      <div class="cl">${g.ch.map((c,i)=>`<a class="catl" href="#"><span class="r m${i+1}">${i+1}</span><span class="nm2">${c[0]}</span><span class="sub">${c[1]}</span></a>`).join("")}</div>
+      <div class="cf"><a href="#">${g.n}개 전체 보기 →</a></div>
+    </article>`).join("");
+  renderHot("post");
+}
+const HOTTH={post:["순위","제목","반응","채널","시간"],rev:["순위","한줄 후기","별점","채널","시간"],mkt:["순위","품목","조회","판매자","시간"],tip:["순위","꿀팁","추천","작성","날짜"]};
+function renderHot(k){
+  $("#hotTh").innerHTML=HOTTH[k].map(h=>`<span>${h}</span>`).join("");
+  $("#hotRows").innerHTML=HOT[k].map((r,i)=>{
+    const m=i===0?" m1":i===1?" m2":i===2?" m3":"";
+    return `<div class="rkrow${i<3?" top"+(i+1):""}">
+      <span class="rkb${m}">${i+1}</span>
+      <span class="rkc"><span class="kind ${r.kc}" style="flex:0 0 auto">${r.k}</span><span class="rkn"><b>${r.t}</b></span></span>
+      <span class="rkv"><b style="font-size:12.5px">${r.r}</b></span>
+      <span class="rks"><span style="font-size:10.5px;color:var(--tx2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${r.s}</span></span>
+      <span class="rkg" style="font-size:10px;color:var(--tx3)">${r.w}</span>
+    </div>`;
+  }).join("");
+}
+function rtab(name){
+  $$(".rtab").forEach(b=>b.classList.toggle("on",b.dataset.rtab===name));
+  $$(".rk-panel").forEach(p=>p.classList.toggle("on",p.id==="rp-"+name));
+}
+$$(".rtab").forEach(b=>b.onclick=()=>rtab(b.dataset.rtab));
+$$("#hotSeg button").forEach(b=>b.onclick=()=>{$$("#hotSeg button").forEach(x=>x.classList.toggle("on",x===b));renderHot(b.dataset.hot);});
+
+/* ---------- 도감 ---------- */
+const ENC={
+ pkm:{items:[
+  {n:"리자몽 ex SAR",g:"SAR",gc:"secret",set:"포켓몬 151",rate:"1/96",price:"5,000원/팩",mkt:"128,000원",chg:"up",pct:"12%",own:true,em:"🔥",c:["#3A1F1F","#2A1A2E"]},
+  {n:"뮤츠 ex SAR",g:"SAR",gc:"secret",set:"테라스탈 페스타 ex",rate:"1/96",price:"5,000원/팩",mkt:"74,000원",chg:"up",pct:"6%",own:false,em:"🧬",c:["#2A2340","#1B2B3F"]},
+  {n:"피카츄 ex SR",g:"SR",gc:"ssr",set:"배틀 파트너즈",rate:"1/48",price:"5,000원/팩",mkt:"21,500원",chg:"dn",pct:"3%",own:true,em:"⚡",c:["#33291C","#212B3A"]},
+  {n:"이브이 AR",g:"AR",gc:"sr",set:"스텔라 미라클",rate:"1/24",price:"5,000원/팩",mkt:"12,800원",chg:"up",pct:"18%",own:false,em:"✨",c:["#2B2830","#22303A"]},
+  {n:"개굴닌자 ex SAR",g:"SAR",gc:"secret",set:"테라스탈 페스타 ex",rate:"1/96",price:"5,000원/팩",mkt:"66,000원",chg:"dn",pct:"4%",own:false,em:"💧",c:["#1F2C3A","#1A2A3C"]},
+  {n:"루카리오 ex SR",g:"SR",gc:"ssr",set:"스텔라 미라클",rate:"1/48",price:"5,000원/팩",mkt:"18,900원",chg:"up",pct:"7%",own:true,em:"🐾",c:["#2A2F3B","#2B2334"]}
+ ]},
+ op:{items:[
+  {n:"몽키 D. 루피",g:"시크릿",gc:"secret",set:"OP-09 새로운 황제",rate:"1/144",price:"5,500원/팩",mkt:"96,000원",chg:"up",pct:"9%",own:false,em:"🏴‍☠️",c:["#2A2340","#1A2A3C"]},
+  {n:"보아 행콕",g:"시크릿",gc:"secret",set:"OP-06 쌍둥이 강자",rate:"1/144",price:"5,500원/팩",mkt:"82,000원",chg:"up",pct:"12%",own:true,em:"🌹",c:["#33263A","#1F2A38"]},
+  {n:"샹크스",g:"SR",gc:"ssr",set:"OP-08 두 명의 전설",rate:"1/48",price:"5,500원/팩",mkt:"38,000원",chg:"dn",pct:"5%",own:false,em:"⚔️",c:["#2A2F3B","#332A1C"]},
+  {n:"나미",g:"SR",gc:"ssr",set:"OP-07 500년의 미래",rate:"1/48",price:"5,500원/팩",mkt:"44,500원",chg:"up",pct:"4%",own:true,em:"🍊",c:["#2B2830","#22303A"]},
+  {n:"포트거스 D. 에이스",g:"SR",gc:"ssr",set:"OP-09 새로운 황제",rate:"1/48",price:"5,500원/팩",mkt:"29,800원",chg:"up",pct:"3%",own:false,em:"🔥",c:["#3A2A22","#2B2334"]},
+  {n:"트라팔가 로",g:"시크릿",gc:"secret",set:"OP-08 두 명의 전설",rate:"1/144",price:"5,500원/팩",mkt:"61,000원",chg:"dn",pct:"3%",own:false,em:"🧭",c:["#22303F","#1A2A3C"]}
+ ]},
+ toy:{items:[
+  {n:"라부부 클래식 시크릿",g:"시크릿",gc:"secret",set:"라부부 클래식 3",rate:"1/72",price:"16,900원",mkt:"92,000원",chg:"up",pct:"21%",own:false,em:"🧸",c:["#33263A","#1F2A38"]},
+  {n:"라부부 하와이 히든",g:"히든",gc:"secret",set:"라부부 하와이",rate:"1/144",price:"19,800원",mkt:"148,000원",chg:"up",pct:"7%",own:false,em:"🌺",c:["#20303A","#2A2138"]},
+  {n:"스컬판다 시크릿",g:"시크릿",gc:"secret",set:"스컬판다 시리즈 4",rate:"1/144",price:"15,000원",mkt:"68,000원",chg:"dn",pct:"4%",own:true,em:"🐼",c:["#2A2A3F","#1F2B34"]},
+  {n:"라부부 클래식 노멀",g:"노멀",gc:"sr",set:"라부부 클래식 3",rate:"1/12",price:"16,900원",mkt:"19,500원",chg:"up",pct:"2%",own:true,em:"🎀",c:["#2B2830","#22303A"]},
+  {n:"라부부 비치 시크릿",g:"시크릿",gc:"secret",set:"라부부 비치",rate:"1/72",price:"17,900원",mkt:"74,000원",chg:"up",pct:"9%",own:false,em:"🏖",c:["#20303A","#2A2138"]},
+  {n:"팝마트 디무 시크릿",g:"시크릿",gc:"secret",set:"디무 시리즈 2",rate:"1/144",price:"15,500원",mkt:"58,000원",chg:"dn",pct:"1%",own:false,em:"🐣",c:["#33263A","#1F2A38"]}
+ ]},
+ kuji:{items:[
+  {n:"산리오 A상",g:"A상",gc:"secret",set:"산리오 캐릭터즈 3",rate:"1/80",price:"8,000원/회",mkt:"42,000원",chg:"up",pct:"15%",own:false,em:"🎀",c:["#33263A","#1F2A38"]},
+  {n:"드래곤볼 라스트원상",g:"라스트원",gc:"secret",set:"드래곤볼 SPIRITS",rate:"1/100",price:"9,500원/회",mkt:"88,000원",chg:"up",pct:"11%",own:false,em:"🐉",c:["#3A2A22","#2B2334"]},
+  {n:"포켓몬 미라이 A상",g:"A상",gc:"ssr",set:"포켓몬 ~미라이~",rate:"1/80",price:"8,500원/회",mkt:"36,000원",chg:"dn",pct:"6%",own:true,em:"🌊",c:["#2A2340","#1A2A3C"]},
+  {n:"원피스 앙코르 B상",g:"B상",gc:"sr",set:"원피스 앙코르",rate:"1/60",price:"8,000원/회",mkt:"15,500원",chg:"dn",pct:"2%",own:false,em:"⚓",c:["#2A2F3B","#332A1C"]},
+  {n:"짱구는 못말려 A상",g:"A상",gc:"ssr",set:"짱구 쿠지",rate:"1/80",price:"7,500원/회",mkt:"28,000원",chg:"up",pct:"5%",own:false,em:"🍫",c:["#33291C","#212B3A"]},
+  {n:"산리오 라스트원상",g:"라스트원",gc:"secret",set:"산리오 캐릭터즈 3",rate:"1/100",price:"8,000원/회",mkt:"63,000원",chg:"up",pct:"13%",own:false,em:"👑",c:["#3A2A30","#2B2334"]}
+ ]},
+ kpop:{items:[
+  {n:"콘서트 한정 포카",g:"한정",gc:"secret",set:"콘서트 MD 랜덤",rate:"1/8",price:"6,000원",mkt:"14,500원",chg:"up",pct:"23%",own:true,em:"🎤",c:["#2B2337","#1E2B33"]},
+  {n:"시즌그리팅 포카 세트",g:"세트",gc:"ssr",set:"2027 시즌그리팅",rate:"1/1",price:"38,000원",mkt:"52,000원",chg:"up",pct:"8%",own:false,em:"📅",c:["#33263A","#1F2A38"]},
+  {n:"앨범 포카 Vol.3",g:"노멀",gc:"sr",set:"정규 3집",rate:"1/6",price:"18,000원",mkt:"7,900원",chg:"dn",pct:"3%",own:true,em:"💿",c:["#2A2A3F","#1F2B34"]},
+  {n:"팬사인회 응모 포카",g:"비매",gc:"sr",set:"이벤트 한정",rate:"비매",price:"응모 전용",mkt:"31,000원",chg:"up",pct:"5%",own:false,em:"✍️",c:["#2B2830","#22303A"]},
+  {n:"팬미팅 랜덤 포카",g:"랜덤",gc:"sr",set:"팬미팅 MD",rate:"1/10",price:"5,000원",mkt:"9,800원",chg:"dn",pct:"2%",own:true,em:"💌",c:["#33263A","#1F2A38"]},
+  {n:"데뷔 기념 포카",g:"한정",gc:"ssr",set:"데뷔 앨범 한정",rate:"1/5",price:"15,000원",mkt:"22,000원",chg:"up",pct:"18%",own:false,em:"🌟",c:["#2A2A3F","#1F2B34"]}
+ ]}
+};
+let encKey="pkm";
+function renderEnc(){
+  const list=ENC[encKey].items;
+  $("#encGrid").innerHTML=list.map((it,i)=>`
+    <article class="scard">
+      <div class="art" style="background:linear-gradient(140deg,${it.c[0]},${it.c[1]})">
+        <span class="grade ${it.gc}">${it.g}</span>
+        <span class="own ${it.own?"on":""}">${it.own?"✓ 보유":"미보유"}</span>
+        ${it.em}
+      </div>
+      <div class="b">
+        <h5>${it.n}</h5>
+        <div class="sub2">${it.set}</div>
+        <div class="spec"><span>봉입률 <b>${it.rate}</b></span><span>정가 <b>${it.price}</b></span></div>
+        <div class="price-row"><span class="lbl">참고 시세</span><span class="p">${it.mkt}</span><span class="chg ${it.chg}">${it.chg==="up"?"▲ +":"▼ -"}${it.pct}</span></div>
+      </div>
+      <div class="cf"><button class="ownbtn ${it.own?"on":""}" data-own="${i}">${it.own?"✓ 보유중":"+ 보유 체크"}</button><button class="mkbtn">장터에 올리기</button></div>
+    </article>`).join("");
+  updateOwn();
+}
+function updateOwn(){
+  let tot=0,own=0;
+  const ids={pkm:"ownPkm",op:"ownOp",toy:"ownToy",kuji:"ownKuji",kpop:"ownKpop"};
+  for(const k in ENC){
+    const o=ENC[k].items.filter(x=>x.own).length;
+    tot+=ENC[k].items.length; own+=o;
+    const el=$("#"+ids[k]); if(el) el.textContent=o+" / "+ENC[k].items.length;
+  }
+  $("#ownHead").textContent=`보유 ${own} / ${tot}종`;
+  $("#ownBar").style.width=Math.round(own/tot*100)+"%";
+}
+$$("[data-enc]").forEach(b=>b.onclick=()=>{encKey=b.dataset.enc;$$("[data-enc]").forEach(x=>x.classList.toggle("on",x===b));renderEnc();});
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-own]");
+  if(!o) return;
+  const it=ENC[encKey].items[+o.dataset.own];
+  it.own=!it.own;
+  renderEnc();
+});
+
+/* ---------- 뷰 전환 ---------- */
+function showView(v){
+  document.body.classList.remove("view-ranking","view-encyclopedia","view-offline");
+  if(v!=="home") document.body.classList.add("view-"+v);
+  $$(".gnav a").forEach(a=>a.classList.toggle("on",a.dataset.view===v||(v==="home"&&a.dataset.view==="home")));
+  $$(".tabbar a").forEach(a=>a.classList.toggle("on",a.dataset.view===v||(v==="home"&&a.dataset.view==="home")));
+  window.scrollTo(0,0);
+}
+$$(".gnav a").forEach(a=>a.addEventListener("click",e=>{
+  e.preventDefault();
+  const v=a.dataset.view;
+  if(v){ showView(v); return; }
+  showView("home");
+  const id=a.getAttribute("href");
+  setTimeout(()=>{ const el=$(id); if(el) el.scrollIntoView({block:"start"}); },40);
+}));
+$$(".tabbar a").forEach(a=>a.addEventListener("click",e=>{
+  e.preventDefault();
+  const v=a.dataset.view;
+  if(v){ showView(v); return; }
+  showView("home");
+  const id=a.getAttribute("href");
+  setTimeout(()=>{ const el=$(id); if(el) el.scrollIntoView({block:"start"}); },40);
+}));
+$$("[data-view]").forEach(el=>{
+  if(el.closest(".gnav")||el.closest(".tabbar")) return;
+  el.addEventListener("click",e=>{ e.preventDefault(); showView(el.dataset.view); });
+});
+
+renderRank(); renderEnc();
+
+/* 무료 가상 깡 */
+(function(){
+  const btn=$("#gachaRoll"), res=$("#gachaRes");
+  if(!btn) return;
+  const pool=[
+    {w:2,t:"🎉 <b>S급 · 시크릿</b> 적중! 오늘 운 좋은 날입니다."},
+    {w:8,t:"✨ <b>A급 · SR</b> 적중! 나쁘지 않아요."},
+    {w:30,t:"🙂 <b>B급 · 노멀</b> — 평범한 하루입니다."},
+    {w:60,t:"😅 <b>꽝</b> — 오늘은 여기까지. 내일 다시."}
+  ];
+  const total=pool.reduce((a,b)=>a+b.w,0);
+  btn.onclick=()=>{
+    let r=Math.random()*total, pick=pool[0];
+    for(const p of pool){ if(r<p.w){pick=p;break;} r-=p.w; }
+    res.innerHTML=pick.t+' <span style="color:var(--tx3);font-size:9.5px">· 방금 · 가상 결과</span>';
+    btn.textContent="한 번 더 (내일 충전)";
+  };
+})();
+
 /* banner rotate */
 let si=0;
 setInterval(()=>{
@@ -922,6 +2062,10 @@ setInterval(()=>{
 $$(".demobar [data-go]").forEach(b=>b.onclick=()=>{
   const v=b.dataset.go;
   if(v==="join"||v==="login"||v==="ext"||v==="notice") return open("m-"+v);
+  if(v==="ranking"){ showView("ranking"); rtab("live"); return; }
+  if(v==="enc"){ showView("encyclopedia"); return; }
+  if(v==="offline"){ showView("offline"); return; }
+  if(v==="hub"){ showView("home"); setTimeout(()=>{const el=$("#hub"); if(el) el.scrollIntoView({block:"start"});},40); return; }
   if(v==="detail") return openDetail(1);
   if(v==="detail-mobile"){ document.body.style.maxWidth=""; window.scrollTo(0,0); return openDetail(2); }
   window.scrollTo(0,0);
@@ -932,6 +2076,8 @@ $$(".demobar [data-go]").forEach(b=>b.onclick=()=>{
   if(p.get("clean")==="1") document.body.classList.add("clean");
   const modal=p.get("modal"); if(modal){ if(modal==="detail") openDetail(+ (p.get("id")||1)); else open("m-"+modal); }
   if(p.get("dom")) $("#extDom").textContent=p.get("dom");
+  if(p.get("view")){ showView(p.get("view")); if(p.get("view")==="ranking") rtab(p.get("rtab")||"live"); }
+  if(p.get("scroll")){ const el=$("#"+p.get("scroll")); if(el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - (p.get("off")?+p.get("off"):64)); }
 })();
 
 renderStrip(); render();
