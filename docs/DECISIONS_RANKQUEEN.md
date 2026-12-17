@@ -88,6 +88,7 @@
   - `docs/design/rankqueen-portal-spec.md`
   - `docs/design/rankqueen-extension-spec.md`
   - `docs/design/storyboard.md`
+  - `docs/design/rankqueen-css-guide.md` (**CSS 디자인 토큰 · 폰트 · 반응형(PC/모바일) · 컴포넌트 구현 명세**)
   - `docs/design/rankqueen-community-ops.md` (**회원등급 Lv.1~5 · 장터 안전 · 당근식 광고 · 온라인 샵 운영 설계**)
   - `docs/design/portal-mockup.html` (**최신 v2 · 밝은 팝 톤 · 7대 메뉴 · ON AIR·채널소개 포함 · 2026-12-18**)
   - `docs/design/screenshots/rankqueen_v2_*.png` (v2 캡처 10장: 홈·매장지도·온라인 샵·커뮤니티·랭킹·라이브·도감 PC + 모바일)
