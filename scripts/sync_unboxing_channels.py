@@ -117,6 +117,12 @@ def main():
     rows = [to_row(c) for c in doc["channels"]]
     print(f"원본 {DATA_FILE}: {len(rows)}개 채널 (meta.total={doc['meta'].get('total')})")
 
+    if args.dry_run:
+        print("dry-run: 보낼 행", len(rows))
+        print("예시 행:", json.dumps(rows[0], ensure_ascii=False)[:400])
+        print("컬럼:", sorted(rows[0].keys()))
+        return 0
+
     exists, err = table_state(url, key)
     if not exists:
         print(f"\n[!] public.{TABLE} 테이블이 없습니다 (404 PGRST205).")
@@ -127,9 +133,6 @@ def main():
     print(f"테이블 확인 OK · 현재 행 {count_rows(url, key)}개")
 
     if args.check:
-        return 0
-    if args.dry_run:
-        print("dry-run: 보낼 행", len(rows), "예:", json.dumps(rows[0], ensure_ascii=False)[:300])
         return 0
 
     sent = 0
