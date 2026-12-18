@@ -270,6 +270,17 @@ LONG_SEEDS = {
                     ["custom keyboard build", "mechanical keyboard sound test", "keycap review"]),
     "🤿 스쿠버 다이빙·수중": (["스쿠버다이빙", "프리다이빙", "다이빙 사고 분석"],
                         ["scuba diving", "freediving underwater", "cave diving story"]),
+    # ---- 2026-12-19 추가: 분야 113 → 118 ----
+    "🥊 복싱·격투 기술": (["복싱 기술 분석", "복싱 스텝 교정", "주짓수 기술"],
+                    ["boxing technique breakdown", "boxing footwork", "bjj technique"]),
+    "📔 다꾸·저널링": (["다이어리 꾸미기", "다꾸", "불렛저널"],
+                ["journaling ideas", "junk journal", "bullet journal setup"]),
+    "🫧 유리공예·블로잉": (["유리 공예", "유리 부는", "글라스 아트"],
+                    ["glass blowing", "glass art", "glassmaking process"]),
+    "🧸 프라모델·건프라": (["프라모델 제작", "건프라 조립", "프라모델 리뷰"],
+                    ["gunpla build", "model kit build", "gundam model review"]),
+    "🏊 수영·영법": (["수영 강습", "자유형 강좌", "평영 발차기"],
+               ["swimming technique", "freestyle swimming tips", "how to swim faster"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -504,6 +515,16 @@ SHORTS_SEEDS_BY_CAT = {
                     ["keyboard asmr #shorts", "custom keyboard #shorts", "keycaps #shorts"]),
     "🤿 스쿠버 다이빙·수중": (["스쿠버다이빙 #shorts", "프리다이빙 #shorts", "수중 촬영 #shorts"],
                         ["scuba diving #shorts", "freediving #shorts", "underwater #shorts"]),
+    "🥊 복싱·격투 기술": (["복싱 기술 #shorts", "복싱 스텝 #shorts", "주짓수 기술 #shorts"],
+                    ["boxing technique #shorts", "boxing training #shorts", "bjj technique #shorts"]),
+    "📔 다꾸·저널링": (["다꾸 #shorts", "다이어리 꾸미기 #shorts", "저널링 #shorts"],
+                ["journaling #shorts", "junk journal #shorts", "bullet journal #shorts"]),
+    "🫧 유리공예·블로잉": (["유리 공예 #shorts", "글라스 아트 #shorts", "유리 부는 #shorts"],
+                    ["glass blowing #shorts", "glass art #shorts", "glassmaking #shorts"]),
+    "🧸 프라모델·건프라": (["건프라 #shorts", "프라모델 #shorts", "건담 조립 #shorts"],
+                    ["gunpla #shorts", "gundam build #shorts", "model kit #shorts"]),
+    "🏊 수영·영법": (["수영 강습 #shorts", "자유형 #shorts", "접영 #shorts"],
+               ["swimming tips #shorts", "freestyle swimming #shorts", "swimming technique #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
