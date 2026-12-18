@@ -4,7 +4,7 @@
 🎁 대리깡·랜덤박스 채널 목록 → Supabase `public.unboxing_channels` 적재.
 
 원본은 저장소의 `data/unboxing_channels.json` 이다(사이트 탭이 읽는 파일과 같은 것).
-2026-12-18 한국 채널 전수 수집 + 자동 분류 결과를 그대로 올린다.
+2026-12-18 한국 채널 전수 수집 + 자동 분류 → 2026-12-19 오분류 제거·품목 보완 정제 결과를 그대로 올린다.
 
 규칙
 - 멱등 upsert (`on_conflict=cid`). 같은 cid 는 덮어쓰고, 새 채널은 새로 들어간다.
@@ -87,7 +87,7 @@ def count_rows(url, key):
     return cr.split("/")[-1] if "/" in cr else "?"
 
 
-def to_row(c):
+def to_row(c, surveyed="2026-12-18"):
     row = {}
     for k in COLS:
         v = c.get(k)
@@ -100,7 +100,7 @@ def to_row(c):
         if k == "live":
             v = bool(v)
         row[RENAME.get(k, k)] = v
-    row["surveyed"] = "2026-12-18"
+    row["surveyed"] = surveyed
     row["updated_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     return row
 
@@ -114,7 +114,8 @@ def main():
 
     url, key = load_config()
     doc = json.load(open(DATA_FILE, encoding="utf-8"))
-    rows = [to_row(c) for c in doc["channels"]]
+    surveyed = doc["meta"].get("surveyed", "2026-12-18")
+    rows = [to_row(c, surveyed) for c in doc["channels"]]
     print(f"원본 {DATA_FILE}: {len(rows)}개 채널 (meta.total={doc['meta'].get('total')})")
 
     if args.dry_run:
