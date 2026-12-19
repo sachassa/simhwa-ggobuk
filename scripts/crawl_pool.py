@@ -281,6 +281,17 @@ LONG_SEEDS = {
                     ["gunpla build", "model kit build", "gundam model review"]),
     "🏊 수영·영법": (["수영 강습", "자유형 강좌", "평영 발차기"],
                ["swimming technique", "freestyle swimming tips", "how to swim faster"]),
+    # ---- 2026-12-20 추가: 분야 118 → 123 ----
+    "🎧 ASMR·수면 소리": (["ASMR 수면 소리", "ASMR 키보드 소리", "ASMR 꿀잠"],
+                     ["asmr sleep sounds", "asmr no talking", "asmr satisfying triggers"]),
+    "🦷 치과·구강 관리": (["치과 잇몸 관리", "치아 건강 양치법", "치약 추천"],
+                    ["dental health explained", "gum disease treatment", "teeth whitening dentist"]),
+    "🧊 큐브·스피드큐빙": (["루빅스 큐브 공식", "큐브 맞추는 법", "스피드큐빙"],
+                      ["rubiks cube solve", "speedcubing", "cube unboxing review"]),
+    "🦜 앵무새·새 키우기": (["앵무새 키우기", "앵무새 훈련", "반려새 일상"],
+                      ["parrot care", "parrot training", "pet bird tips"]),
+    "🃏 포커·홀덤 전략": (["포커 전략", "텍사스 홀덤 강의", "포커 핸드 분석"],
+                    ["poker strategy", "texas holdem explained", "poker hand analysis"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -525,6 +536,16 @@ SHORTS_SEEDS_BY_CAT = {
                     ["gunpla #shorts", "gundam build #shorts", "model kit #shorts"]),
     "🏊 수영·영법": (["수영 강습 #shorts", "자유형 #shorts", "접영 #shorts"],
                ["swimming tips #shorts", "freestyle swimming #shorts", "swimming technique #shorts"]),
+    "🎧 ASMR·수면 소리": (["ASMR #shorts", "수면 ASMR #shorts", "ASMR 소리 #shorts"],
+                     ["asmr #shorts", "asmr sleep #shorts", "satisfying asmr #shorts"]),
+    "🦷 치과·구강 관리": (["치과 #shorts", "잇몸 관리 #shorts", "치아 건강 #shorts"],
+                    ["dental care #shorts", "teeth facts #shorts", "dentist animation #shorts"]),
+    "🧊 큐브·스피드큐빙": (["큐브 맞추기 #shorts", "루빅스큐브 #shorts", "스피드큐빙 #shorts"],
+                      ["rubiks cube #shorts", "speedcube #shorts", "cube solve #shorts"]),
+    "🦜 앵무새·새 키우기": (["앵무새 #shorts", "반려새 #shorts", "앵무새 훈련 #shorts"],
+                      ["parrot #shorts", "pet bird #shorts", "parrot care #shorts"]),
+    "🃏 포커·홀덤 전략": (["포커 전략 #shorts", "홀덤 #shorts", "포커 핸드 #shorts"],
+                    ["poker tips #shorts", "poker strategy #shorts", "texas holdem #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
