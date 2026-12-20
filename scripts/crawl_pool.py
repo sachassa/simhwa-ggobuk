@@ -292,6 +292,16 @@ LONG_SEEDS = {
                       ["parrot care", "parrot training", "pet bird tips"]),
     "🃏 포커·홀덤 전략": (["포커 전략", "텍사스 홀덤 강의", "포커 핸드 분석"],
                     ["poker strategy", "texas holdem explained", "poker hand analysis"]),
+    "🖋️ 캘리그라피·만년필": (["만년필 캘리그라피", "만년필 잉크 리뷰", "딥펜 손글씨"],
+                       ["fountain pen calligraphy", "handwriting ink review", "dip pen calligraphy"]),
+    "🧶 터프팅·러그 제작": (["터프팅 러그 만들기", "터프팅건 공방", "커스텀 러그 제작"],
+                      ["tufting rug making", "custom rug tufting", "tufting gun"]),
+    "🪨 원석·광물 채굴·연마": (["원석 채굴 쪼개기", "크리스탈 원석 연마", "자수정 지오드"],
+                        ["geode cracking crystal", "gemstone cutting polishing", "rockhounding crystals"]),
+    "📚 제본·북바인딩": (["수제 제본 북바인딩", "책 복원 제본", "가죽 책 만들기"],
+                    ["bookbinding handmade", "book restoration", "leather bookbinding"]),
+    "💮 실링왁스·스탬프 공예": (["실링왁스 스탬프", "왁스실링 아트", "수제 도장 각인"],
+                         ["wax seal stamp", "wax sealing art", "custom stamp carving"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -546,6 +556,16 @@ SHORTS_SEEDS_BY_CAT = {
                       ["parrot #shorts", "pet bird #shorts", "parrot care #shorts"]),
     "🃏 포커·홀덤 전략": (["포커 전략 #shorts", "홀덤 #shorts", "포커 핸드 #shorts"],
                     ["poker tips #shorts", "poker strategy #shorts", "texas holdem #shorts"]),
+    "🖋️ 캘리그라피·만년필": (["만년필 캘리그라피 #shorts", "손글씨 #shorts", "딥펜 #shorts"],
+                       ["calligraphy #shorts", "fountain pen #shorts", "handwriting #shorts"]),
+    "🧶 터프팅·러그 제작": (["터프팅 #shorts", "러그 만들기 #shorts", "터프팅건 #shorts"],
+                      ["tufting #shorts", "rug making #shorts", "custom rug #shorts"]),
+    "🪨 원석·광물 채굴·연마": (["원석 채굴 #shorts", "지오드 #shorts", "크리스탈 연마 #shorts"],
+                        ["geode #shorts", "crystal cracking #shorts", "gemstone #shorts"]),
+    "📚 제본·북바인딩": (["북바인딩 #shorts", "수제 제본 #shorts", "책 복원 #shorts"],
+                    ["bookbinding #shorts", "book restoration #shorts", "handmade book #shorts"]),
+    "💮 실링왁스·스탬프 공예": (["실링왁스 #shorts", "스탬프 #shorts", "도장 각인 #shorts"],
+                         ["wax seal #shorts", "wax stamp #shorts", "sealing wax #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
