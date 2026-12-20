@@ -4822,10 +4822,19 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
   var SEL = 'vid,cat,mult,title,form,track,channel_id,pub:card_json->api->snippet->>publishedAt,chid:card_json->api->snippet->>channelId,chn:card_json->api->snippet->>channelTitle,vc:card_json->api->statistics->>viewCount,dur:card_json->api->contentDetails->>duration,cj:card_json->channel->snippet->>publishedAt,sc:card_json->channel->statistics->>subscriberCount,cv:card_json->channel->statistics->>videoCount,chtot:card_json->channel->statistics->>viewCount,cc:card_json->analysis->>cat_content,vm:card_json->analysis->>views_mult,cm:card_json->>mult,sh:card_json->analysis->>ch_view_share,aa:card_json->>analyzed_at,why:card_json->analysis->why';
   function fetchAll(){
     var out = [];
-    function page(from){
+    function fetchPage(from, tries){
       return fetch(SB_URL+'/rest/v1/videos?select='+SEL+'&card_json->>pass_status=eq.pass&order=vid.asc', {
         headers: {apikey: SB_KEY, Authorization: 'Bearer '+SB_KEY, Range: from+'-'+(from+999), 'Range-Unit': 'items'}, cache: 'no-store'
-      }).then(function(r){ if(!r.ok && r.status!==206) throw new Error('HTTP '+r.status); return r.json(); }).then(function(rows){
+      }).then(function(r){
+        if(!r.ok && r.status!==206) throw new Error('HTTP '+r.status);
+        return r.json();
+      }).catch(function(e){
+        if(tries > 0) return new Promise(function(res){ setTimeout(res, (4-tries)*500); }).then(function(){ return fetchPage(from, tries-1); });
+        throw e;
+      });
+    }
+    function page(from){
+      return fetchPage(from, 2).then(function(rows){
         out = out.concat(rows); return rows.length === 1000 ? page(from+1000) : out;
       });
     }
@@ -4986,7 +4995,16 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
       var cats = dayCats(), all = items(), cnt = {};
       all.forEach(function(x){ cnt[x.cat] = (cnt[x.cat]||0)+1; });
       var tn = document.getElementById(badgeId); if(tn) tn.textContent = all.length;
-      if(!L.ok){ pane.innerHTML = '<div class="sec"><div class="empty show">불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div></div>'; return; }
+      if(!L.ok){
+        var fb = (typeof DATA!=='undefined' && DATA) ? (pane.id==='newch' ? DATA.new_groups : DATA.groups) : null;
+        if(fb && fb.length && typeof groupsHtml==='function'){
+          var fbN = fb.reduce(function(s,g){ return s+(g.count||0); }, 0);
+          if(tn) tn.textContent = fbN;
+          pane.innerHTML = '<div class="sec">'+groupsHtml(fb)+'</div>';
+          return;
+        }
+        pane.innerHTML = '<div class="sec"><div class="empty show">불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</div></div>'; return;
+      }
       if(cats.indexOf(st.cat) < 0) st.cat = cats[0] || '';
       var hint = false; try{ hint = !localStorage.getItem('simhwaSwipeSeen'); }catch(e){}
       var xid = pane.id+'-expand';
@@ -5233,7 +5251,8 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
   function formBg(f){ return f==='판매·대행형' ? 'warn' : 'blue'; }
 
   function cardHtml(c){
-    var search = [c.name, c.name_prev, c.handle, c.cid, c.cat, c.catfull, c.country_name, c.type, c.form, (c.items||[]).join(' '), c.desc, c.title].join(' ');
+    var cItems = Array.isArray(c.items) ? c.items : (c.items ? [c.items] : []);
+    var search = [c.name, c.name_prev, c.handle, c.cid, c.cat, c.catfull, c.country_name, c.type, c.form, cItems.join(' '), c.desc, c.title].join(' ');
     var liveBg = c.live
       ? '<span class="bg tl hot" data-tip="채널 ‘라이브’ 탭 실측 — 지금 라이브 중이거나 최근 90일 안 라이브 방송 기록이 있음">🔴 라이브</span>'
       : '<span class="bg tl no" data-tip="채널 ‘라이브’ 탭에서 90일 안 라이브 기록이 확인되지 않음 — 업로드만 확인">업로드만</span>';
@@ -5251,7 +5270,7 @@ if('serviceWorker' in navigator && location.protocol === 'https:'){
     var contact = links
       ? '<div class="rbsrc"><span class="rbl">판매·문의</span>' + links + '</div>'
       : (c.cnote ? '<div class="rbsrc"><span class="rbl">판매·문의</span><span class="rbnone">'+esc(c.cnote)+'</span></div>' : '');
-    var items = (c.items||[]).map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('');
+    var items = cItems.map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('');
     var nextBadge = c.next_live ? '<span class="bg blue" data-tip="예정된 라이브">다음 라이브 '+esc(md(c.next_live))+'</span>' : '';
     var handleTxt = c.handle || (c.cid ? 'ID '+String(c.cid).slice(0,8) : '');
     return '<article class="gcard js-item" data-ch="'+esc(c.name)+'" data-cat="'+esc(c.cat)+'" data-type="'+esc(c.type)+'" data-country="'+esc(c.country)+'" data-live="'+(c.live?'1':'0')+'" data-search="'+esc(search)+'">'
