@@ -3,14 +3,14 @@
     "surveyed": "2026-12-20",
     "scope": "KR",
     "scope_label": "한국 채널 전용",
-    "total": 1654,
+    "total": 1653,
     "live": 562,
-    "upload_only": 1092,
-    "kr": 1654,
+    "upload_only": 1091,
+    "kr": 1653,
     "abroad": 0,
     "videos_sum": 131832,
     "subs_sum": 8174554,
-    "subs_median": 136,
+    "subs_median": 137,
     "genres_total": 14,
     "genres_shown": 13,
     "categories": [
@@ -81,9 +81,9 @@
       {
         "name": "레고프라모델",
         "full": "레고·브릭·건프라 프라모델 럭키박스",
-        "n": 21,
+        "n": 20,
         "live": 3,
-        "kr": 21,
+        "kr": 20,
         "abroad": 0
       },
       {
@@ -125,10 +125,10 @@
       "브레이크": 39,
       "오리파": 85,
       "쿠지": 220,
-      "랜덤박스": 181
+      "랜덤박스": 180
     },
     "forms": {
-      "개봉·콘텐츠형": 1380,
+      "개봉·콘텐츠형": 1379,
       "판매·대행형": 274
     },
     "prev_total": 183,
@@ -145,8 +145,8 @@
     "cleanup_note": "2026-12-19 최종 정제: 명백한 비대리깡·비언박싱 오분류(괴담/미해결 미스터리, 음악 밴드·아이돌 팬채널, 모바일·PC 게임 가챠/강화, 단순 일상·키즈·랜덤박스 사칭) 제거, 품목 누락 보완, 일부 장르·유형·형태 보정.",
     "expertise_cleaned": "2026-12-21",
     "expertise_checked": 1706,
-    "expertise_removed": 52,
-    "expertise_removed_nonprofessional": 50,
+    "expertise_removed": 53,
+    "expertise_removed_nonprofessional": 51,
     "expertise_removed_foreign": 1,
     "expertise_removed_empty": 1,
     "expertise_removed_deleted": 0,
@@ -42998,38 +42998,6 @@
       "title": "레드벨벳 소장용 랜덤박스 판매",
       "vid": "DfXT8DCfkIY",
       "created": "2020-10-04",
-      "tier": "B",
-      "live_now": false
-    },
-    {
-      "name": "랜덤 박스",
-      "name_prev": "",
-      "handle": "",
-      "url": "https://www.youtube.com/channel/UCvA4seQbXJ3h39_HIu_oeUg",
-      "cid": "UCvA4seQbXJ3h39_HIu_oeUg",
-      "cat": "레고프라모델",
-      "catfull": "레고·브릭·건프라 프라모델 럭키박스",
-      "country": "KR",
-      "country_name": "국내",
-      "subs": null,
-      "subs_t": "—",
-      "videos": 0,
-      "type": "랜덤박스",
-      "form": "개봉·콘텐츠형",
-      "live": false,
-      "last_live": "2017-12-20",
-      "last_upload": "2017-10-06",
-      "live90": 0,
-      "next_live": null,
-      "items": [
-        "레고·미니피규어"
-      ],
-      "links": [],
-      "cnote": "",
-      "desc": "",
-      "title": "랜덤 박스님의 실시간 스트리밍",
-      "vid": "9pLadUs-Ho8",
-      "created": "",
       "tier": "B",
       "live_now": false
     },
