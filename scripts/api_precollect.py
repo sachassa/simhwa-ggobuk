@@ -56,6 +56,9 @@ KEYS_FILE = os.path.join(CONFIG_DIR, "youtube_api_keys.json")
 SUPA_FILE = os.path.join(CONFIG_DIR, "supabase.json")
 POOL_FILE = os.path.join(REPO_ROOT, "data", "crawled_pool.json")
 CURSOR_FILE = os.path.join(REPO_ROOT, "data", ".api_cursor.json")
+# 2026-12-21: Supabase videos 에서 지운 오래된 탈락(reject) 영상의 vid 만 남겨 둔 방지 목록.
+# videos 테이블에 없어도 이 목록에 있으면 다시 실측·재분석하지 않는다(탈락 사유가 같으므로).
+REJECTED_BLOCK_FILE = os.path.join(REPO_ROOT, "data", "rejected_vids.json")
 
 API_ROOT = "https://www.googleapis.com/youtube/v3"
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -448,6 +451,11 @@ def main():
 
     # 이미 실측된 영상은 건너뛴다 (API 원본을 다시 사지 않는다)
     existing = supa.existing_vids([c["vid"] for c in candidates]) if supa else set()
+    block = load_json(REJECTED_BLOCK_FILE, {}) or {}
+    if isinstance(block, list):
+        existing |= set(x for x in block if isinstance(x, str))
+    else:
+        existing |= set(x for x in (block.get("vids") or []) if isinstance(x, str))
     candidates = [c for c in candidates if c["vid"] not in existing][:MAX_VERIFY_IDS]
 
     # ---- videos.list 실측 ----
