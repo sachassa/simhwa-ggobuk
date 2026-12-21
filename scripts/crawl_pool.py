@@ -302,6 +302,16 @@ LONG_SEEDS = {
                     ["bookbinding handmade", "book restoration", "leather bookbinding"]),
     "💮 실링왁스·스탬프 공예": (["실링왁스 스탬프", "왁스실링 아트", "수제 도장 각인"],
                          ["wax seal stamp", "wax sealing art", "custom stamp carving"]),
+    "🐠 수족관·아쿠아스케이프": (["아쿠아스케이프 세팅", "수초어항 레이아웃", "미니 어항 만들기"],
+                          ["aquascape planted tank build", "nano aquarium setup", "nature aquarium layout"]),
+    "🔬 현미경·초근접 관찰": (["현미경 확대 관찰", "초근접 매크로 촬영", "세균 현미경 영상"],
+                         ["under the microscope", "microscope zoom", "macro photography world"]),
+    "🪆 테라리움·이끼 아트": (["테라리움 만들기", "밀폐 이끼 테라리움", "비바리움 세팅"],
+                         ["closed terrarium build", "moss terrarium diy", "ecosystem jar timelapse"]),
+    "📜 종이접기·오리가미": (["종이접기 드래곤", "고난도 종이접기", "오리가미 타임랩스"],
+                        ["complex origami timelapse", "origami dragon tutorial", "paper folding art"]),
+    "🖨️ 판화·리노컷 공예": (["리노컷 판화 제작", "목판화 조각 과정", "실크스크린 수제 제작"],
+                        ["linocut printmaking", "woodblock carving process", "screen printing diy"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -566,6 +576,16 @@ SHORTS_SEEDS_BY_CAT = {
                     ["bookbinding #shorts", "book restoration #shorts", "handmade book #shorts"]),
     "💮 실링왁스·스탬프 공예": (["실링왁스 #shorts", "스탬프 #shorts", "도장 각인 #shorts"],
                          ["wax seal #shorts", "wax stamp #shorts", "sealing wax #shorts"]),
+    "🐠 수족관·아쿠아스케이프": (["아쿠아스케이프 #shorts", "수초어항 #shorts", "어항 세팅 #shorts"],
+                          ["aquascape #shorts", "planted tank #shorts", "nano aquarium #shorts"]),
+    "🔬 현미경·초근접 관찰": (["현미경 #shorts", "확대 관찰 #shorts", "매크로 #shorts"],
+                         ["microscope #shorts", "under the microscope #shorts", "macro zoom #shorts"]),
+    "🪆 테라리움·이끼 아트": (["테라리움 #shorts", "이끼 테라리움 #shorts", "비바리움 #shorts"],
+                         ["terrarium #shorts", "moss terrarium #shorts", "ecosystem jar #shorts"]),
+    "📜 종이접기·오리가미": (["종이접기 #shorts", "오리가미 #shorts", "종이공예 #shorts"],
+                        ["origami #shorts", "paper folding #shorts", "origami timelapse #shorts"]),
+    "🖨️ 판화·리노컷 공예": (["리노컷 #shorts", "판화 #shorts", "실크스크린 #shorts"],
+                        ["linocut #shorts", "printmaking #shorts", "woodblock print #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
