@@ -1,15 +1,15 @@
 {
   "meta": {
-    "surveyed": "2026-12-20",
+    "surveyed": "2026-12-22",
     "scope": "KR",
     "scope_label": "한국 채널 전용",
-    "total": 1653,
+    "total": 1657,
     "live": 562,
-    "upload_only": 1091,
-    "kr": 1653,
+    "upload_only": 1095,
+    "kr": 1657,
     "abroad": 0,
-    "videos_sum": 131832,
-    "subs_sum": 8174554,
+    "videos_sum": 132144,
+    "subs_sum": 8178073,
     "subs_median": 137,
     "genres_total": 14,
     "genres_shown": 13,
@@ -17,9 +17,9 @@
       {
         "name": "TCG-포켓몬",
         "full": "포켓몬 카드 대리깡·박스깡·오리파",
-        "n": 276,
+        "n": 278,
         "live": 128,
-        "kr": 276,
+        "kr": 278,
         "abroad": 0
       },
       {
@@ -49,9 +49,9 @@
       {
         "name": "아트토이",
         "full": "아트토이·블라인드박스·인형 랜덤박스",
-        "n": 174,
+        "n": 175,
         "live": 66,
-        "kr": 174,
+        "kr": 175,
         "abroad": 0
       },
       {
@@ -97,9 +97,9 @@
       {
         "name": "뷰티문구",
         "full": "뷰티·향수·문구 미스터리 스쿱",
-        "n": 43,
+        "n": 44,
         "live": 4,
-        "kr": 43,
+        "kr": 44,
         "abroad": 0
       },
       {
@@ -120,16 +120,16 @@
       }
     ],
     "types": {
-      "언박싱·개봉": 652,
+      "언박싱·개봉": 655,
       "뽑기·가챠": 477,
       "브레이크": 39,
       "오리파": 85,
       "쿠지": 220,
-      "랜덤박스": 180
+      "랜덤박스": 181
     },
     "forms": {
-      "개봉·콘텐츠형": 1379,
-      "판매·대행형": 274
+      "개봉·콘텐츠형": 1382,
+      "판매·대행형": 275
     },
     "prev_total": 183,
     "candidates_total": 7293,
@@ -57490,6 +57490,78 @@
       "title": "EP.43 이토준지 컬렉팅 카드 1박스 깠더니...?",
       "vid": "3R-VLg4dpqI",
       "created": "2026-05-19",
+      "tier": "C",
+      "live_now": false
+    },
+    {
+      "name": "삔로그",
+      "name_prev": "",
+      "handle": "@yoyout36",
+      "url": "https://www.youtube.com/channel/UC5UNfBbmbiW-f9cPH6IcwSQ",
+      "cid": "UC5UNfBbmbiW-f9cPH6IcwSQ",
+      "cat": "뷰티문구",
+      "catfull": "뷰티·향수·문구·잡화 미스터리 스쿱",
+      "country": "KR",
+      "country_name": "국내",
+      "subs": 66,
+      "subs_t": "66",
+      "videos": 33,
+      "type": "랜덤박스",
+      "form": "판매·대행형",
+      "live": false,
+      "last_live": "",
+      "last_upload": "2026-08-07",
+      "live90": 0,
+      "next_live": null,
+      "items": [
+        "랜덤스쿱",
+        "잡화스쿱",
+        "산리오 굿즈",
+        "헤어악세서리"
+      ],
+      "links": [
+        "https://naver.me/x6Jemn1q"
+      ],
+      "cnote": "한국 랜덤스쿱·잡화스쿱 전문 판매 채널 (2026-12-22 발굴 · 최근 15편 중 13편 87% 스쿱 검증)",
+      "desc": "#랜덤스쿱 #핑크덕후 #산리오덕후\n 네이버스토어 \"삔로그\" 검색후 구매가능합니다🩷\nhttps://naver.me/x6Jemn1q   (구매사이트)",
+      "title": "서🩷민님 2스쿱 재주문 감사드려요~~삔로그입니다!!!#랜덤스쿱 #헤어악세서리 #산리오덕후 #잡화스쿱",
+      "vid": "bFt_WhZ6M10",
+      "created": "2014-07-17",
+      "tier": "C",
+      "live_now": false
+    },
+    {
+      "name": "달콤한주짱이[JU]",
+      "name_prev": "",
+      "handle": "@sweet_juzzange",
+      "url": "https://www.youtube.com/channel/UCV1wmHIPHMltREMrzPLQXqw",
+      "cid": "UCV1wmHIPHMltREMrzPLQXqw",
+      "cat": "아트토이",
+      "catfull": "아트토이·블라인드박스·인형 랜덤박스",
+      "country": "KR",
+      "country_name": "국내",
+      "subs": 833,
+      "subs_t": "833",
+      "videos": 116,
+      "type": "언박싱·개봉",
+      "form": "개봉·콘텐츠형",
+      "live": false,
+      "last_live": "",
+      "last_upload": "2024-10-31",
+      "live90": 0,
+      "next_live": null,
+      "items": [
+        "팝마트",
+        "블라인드박스",
+        "가챠",
+        "산리오 랜덤카드"
+      ],
+      "links": [],
+      "cnote": "한국 팝마트·가챠·산리오 랜덤박스 개봉 전문 채널 (2026-12-22 발굴 · 전문성 70%+ 검증)",
+      "desc": "귀엽고 예쁜 것들을 사랑하고 맛있는 것을 좋아하는,\n베짱이처럼 즐겁게 살아가는 주짱이ヽ(✿ﾟ▽ﾟ)ノ\n",
+      "title": "꼬마마법사레미(おジャ魔女どれみ) 부츠가챠 2탄 개봉!",
+      "vid": "",
+      "created": "2021-08-04",
       "tier": "C",
       "live_now": false
     }
