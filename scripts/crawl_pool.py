@@ -312,6 +312,16 @@ LONG_SEEDS = {
                         ["complex origami timelapse", "origami dragon tutorial", "paper folding art"]),
     "🖨️ 판화·리노컷 공예": (["리노컷 판화 제작", "목판화 조각 과정", "실크스크린 수제 제작"],
                         ["linocut printmaking", "woodblock carving process", "screen printing diy"]),
+    "🏎️ F1·모터스포츠 분석": (["F1 분석", "포뮬러1 해설", "F1 전략"],
+                        ["F1 analysis", "Formula 1 explained", "F1 race breakdown"]),
+    "👟 스니커즈·신발 복원": (["스니커즈 리뷰", "신발 복원", "운동화 세척"],
+                         ["sneaker restoration", "shoe cleaning asmr", "sneaker collection"]),
+    "🧴 향수·프래그런스": (["향수 리뷰", "향수 추천", "향수 계열"],
+                       ["perfume review", "fragrance collection", "cologne review"]),
+    "⚽ 축구 전술·분석": (["축구 전술 분석", "축구 전술", "축구 전술 해설"],
+                       ["football tactics analysis", "soccer tactics explained", "tactical analysis football"]),
+    "🪢 매듭공예·마크라메": (["마크라메", "매듭공예", "만능 매듭"],
+                         ["macrame tutorial", "macrame knot", "knot tying craft"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -586,6 +596,16 @@ SHORTS_SEEDS_BY_CAT = {
                         ["origami #shorts", "paper folding #shorts", "origami timelapse #shorts"]),
     "🖨️ 판화·리노컷 공예": (["리노컷 #shorts", "판화 #shorts", "실크스크린 #shorts"],
                         ["linocut #shorts", "printmaking #shorts", "woodblock print #shorts"]),
+    "🏎️ F1·모터스포츠 분석": (["F1 레이싱 #shorts", "포뮬러1 #shorts", "F1 해설 #shorts"],
+                        ["F1 #shorts", "Formula 1 #shorts", "F1 explained #shorts"]),
+    "👟 스니커즈·신발 복원": (["스니커즈 #shorts", "신발 복원 #shorts", "운동화 세척 #shorts"],
+                         ["sneaker restoration #shorts", "shoe cleaning #shorts", "sneaker #shorts"]),
+    "🧴 향수·프래그런스": (["향수 #shorts", "향수 추천 #shorts", "향수 리뷰 #shorts"],
+                       ["perfume review #shorts", "fragrance #shorts", "cologne #shorts"]),
+    "⚽ 축구 전술·분석": (["축구 전술 #shorts", "축구 분석 #shorts", "축구 전술 해설 #shorts"],
+                       ["football tactics #shorts", "soccer tactics #shorts", "football analysis #shorts"]),
+    "🪢 매듭공예·마크라메": (["마크라메 #shorts", "매듭 #shorts", "매듭법 #shorts"],
+                         ["macrame #shorts", "knot tying #shorts", "macrame tutorial #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
