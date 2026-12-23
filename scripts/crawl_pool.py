@@ -322,6 +322,16 @@ LONG_SEEDS = {
                        ["football tactics analysis", "soccer tactics explained", "tactical analysis football"]),
     "🪢 매듭공예·마크라메": (["마크라메", "매듭공예", "만능 매듭"],
                          ["macrame tutorial", "macrame knot", "knot tying craft"]),
+    "🪓 부쉬크래프트·쉘터": (["부쉬크래프트", "생존 쉘터 만들기", "야생 오두막 짓기"],
+                        ["bushcraft shelter", "wilderness survival shelter", "log cabin bushcraft"]),
+    "🍄 버섯·균사 재배": (["버섯 키우기", "표고버섯 재배", "버섯 재배"],
+                       ["mushroom cultivation", "growing mushrooms", "mushroom farming"]),
+    "🪴 분재·펜징": (["분재", "분재 키우기", "소나무 분재"],
+                  ["bonsai tree", "bonsai care", "bonsai pruning"]),
+    "🏇 경마·승마": (["경마 분석", "경마 예상", "승마"],
+                 ["horse racing analysis", "equestrian", "horse riding"]),
+    "🥾 등산·백패킹": (["등산 코스", "백패킹", "등산 장비"],
+                  ["hiking trail", "backpacking", "ultralight backpacking"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -606,6 +616,16 @@ SHORTS_SEEDS_BY_CAT = {
                        ["football tactics #shorts", "soccer tactics #shorts", "football analysis #shorts"]),
     "🪢 매듭공예·마크라메": (["마크라메 #shorts", "매듭 #shorts", "매듭법 #shorts"],
                          ["macrame #shorts", "knot tying #shorts", "macrame tutorial #shorts"]),
+    "🪓 부쉬크래프트·쉘터": (["부쉬크래프트 #shorts", "생존 기술 #shorts", "야생 쉘터 #shorts"],
+                        ["bushcraft #shorts", "survival skills #shorts", "shelter build #shorts"]),
+    "🍄 버섯·균사 재배": (["버섯 키우기 #shorts", "버섯 재배 #shorts", "표고버섯 #shorts"],
+                       ["mushroom farming #shorts", "growing mushrooms #shorts", "mushroom #shorts"]),
+    "🪴 분재·펜징": (["분재 #shorts", "분재 손질 #shorts", "석부작 #shorts"],
+                  ["bonsai #shorts", "bonsai tree #shorts", "bonsai pruning #shorts"]),
+    "🏇 경마·승마": (["경마 #shorts", "승마 #shorts", "경마 분석 #shorts"],
+                 ["horse racing #shorts", "equestrian #shorts", "horse riding #shorts"]),
+    "🥾 등산·백패킹": (["등산 #shorts", "백패킹 #shorts", "등산 코스 #shorts"],
+                  ["hiking #shorts", "backpacking #shorts", "hiking trail #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
