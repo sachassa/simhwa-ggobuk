@@ -332,6 +332,16 @@ LONG_SEEDS = {
                  ["horse racing analysis", "equestrian", "horse riding"]),
     "🥾 등산·백패킹": (["등산 코스", "백패킹", "등산 장비"],
                   ["hiking trail", "backpacking", "ultralight backpacking"]),
+    "🎤 보컬·발성": (["보컬 레슨", "발성 연습", "노래 잘하는 법"],
+                 ["vocal technique", "singing lessons", "how to sing better"]),
+    "🐣 양계·병아리 부화": (["병아리 부화", "양계장 병아리", "닭 키우기"],
+                    ["egg incubator", "chick hatching", "backyard chickens"]),
+    "🚐 캠핑카·밴 개조": (["캠핑카 제작", "카라반 개조", "캠핑카 리모델링"],
+                    ["van conversion build", "camper van build", "campervan conversion"]),
+    "💆 마사지·지압": (["마사지 방법", "지압법", "셀프 마사지"],
+                  ["massage techniques", "self massage", "cupping therapy"]),
+    "🪑 가구 리폼·업사이클": (["가구 리폼", "가구 업사이클", "장롱 리폼"],
+                       ["furniture flip", "furniture makeover", "furniture upcycle"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -626,6 +636,16 @@ SHORTS_SEEDS_BY_CAT = {
                  ["horse racing #shorts", "equestrian #shorts", "horse riding #shorts"]),
     "🥾 등산·백패킹": (["등산 #shorts", "백패킹 #shorts", "등산 코스 #shorts"],
                   ["hiking #shorts", "backpacking #shorts", "hiking trail #shorts"]),
+    "🎤 보컬·발성": (["보컬 레슨 #shorts", "발성 연습 #shorts", "노래 잘하는 법 #shorts"],
+                 ["vocal technique #shorts", "singing lessons #shorts", "how to sing #shorts"]),
+    "🐣 양계·병아리 부화": (["병아리 부화 #shorts", "병아리 #shorts", "닭 키우기 #shorts"],
+                    ["chick hatching #shorts", "egg incubator #shorts", "backyard chickens #shorts"]),
+    "🚐 캠핑카·밴 개조": (["캠핑카 개조 #shorts", "캠핑카 #shorts", "카라반 #shorts"],
+                    ["van conversion #shorts", "camper van build #shorts", "campervan #shorts"]),
+    "💆 마사지·지압": (["마사지 방법 #shorts", "지압 #shorts", "셀프 마사지 #shorts"],
+                  ["massage techniques #shorts", "self massage #shorts", "massage #shorts"]),
+    "🪑 가구 리폼·업사이클": (["가구 리폼 #shorts", "가구 업사이클 #shorts", "셀프 리폼 #shorts"],
+                       ["furniture flip #shorts", "furniture makeover #shorts", "furniture upcycle #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
