@@ -342,6 +342,16 @@ LONG_SEEDS = {
                   ["massage techniques", "self massage", "cupping therapy"]),
     "🪑 가구 리폼·업사이클": (["가구 리폼", "가구 업사이클", "장롱 리폼"],
                        ["furniture flip", "furniture makeover", "furniture upcycle"]),
+    "🎮 인디게임 개발": (["인디게임 개발", "유니티 게임 만들기", "게임 개발 일지"],
+                    ["indie game devlog", "unity game tutorial", "godot tutorial"]),
+    "🗣️ 어원·언어학": (["단어 어원", "우리말 어원", "한자 어원"],
+                   ["etymology explained", "word origins", "english word origins"]),
+    "📈 주식·투자 차트 분석": (["주식 차트 분석", "주식 차트 강의", "주식 초보 공부"],
+                       ["stock chart analysis", "how to read stock charts", "technical analysis tutorial"]),
+    "🐄 낙농·목장": (["낙농가 일상", "젖소 농장", "젖소 이야기"],
+                 ["dairy farm", "cow milking", "dairy farming"]),
+    "🇯🇵 일본어 공부": (["일본어 회화", "일본어 독학", "일본어 단어"],
+                   ["learn Japanese", "japanese phrases", "japanese listening practice"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -646,6 +656,16 @@ SHORTS_SEEDS_BY_CAT = {
                   ["massage techniques #shorts", "self massage #shorts", "massage #shorts"]),
     "🪑 가구 리폼·업사이클": (["가구 리폼 #shorts", "가구 업사이클 #shorts", "셀프 리폼 #shorts"],
                        ["furniture flip #shorts", "furniture makeover #shorts", "furniture upcycle #shorts"]),
+    "🎮 인디게임 개발": (["인디게임 개발 #shorts", "게임 개발 일지 #shorts", "유니티 게임 #shorts"],
+                    ["indie game devlog #shorts", "gamedev #shorts", "game dev #shorts"]),
+    "🗣️ 어원·언어학": (["단어 어원 #shorts", "우리말 어원 #shorts", "어원 상식 #shorts"],
+                   ["word origin #shorts", "etymology #shorts", "etymology facts #shorts"]),
+    "📈 주식·투자 차트 분석": (["주식 차트 #shorts", "주식 초보 #shorts", "차트 패턴 #shorts"],
+                       ["stock chart #shorts", "candlestick #shorts", "trading #shorts"]),
+    "🐄 낙농·목장": (["젖소 #shorts", "낙농가 #shorts", "목장 #shorts"],
+                 ["dairy farm #shorts", "cow milking #shorts", "cows #shorts"]),
+    "🇯🇵 일본어 공부": (["일본어 회화 #shorts", "일본어 단어 #shorts", "일본어 독학 #shorts"],
+                   ["learn japanese #shorts", "japanese phrases #shorts", "japanese lesson #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
