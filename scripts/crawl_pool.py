@@ -352,6 +352,16 @@ LONG_SEEDS = {
                  ["dairy farm", "cow milking", "dairy farming"]),
     "🇯🇵 일본어 공부": (["일본어 회화", "일본어 독학", "일본어 단어"],
                    ["learn Japanese", "japanese phrases", "japanese listening practice"]),
+    "🌉 교량·댐·토목 구조": (["교량 건설", "댐 건설", "터널 공사"],
+                     ["bridge construction", "dam engineering", "tunnel boring machine"]),
+    "⚙️ 기계·엔진 작동 원리": (["엔진 작동 원리", "기계 원리 3D", "변속기 원리"],
+                      ["how engines work", "mechanical engineering animation", "how a transmission works"]),
+    "🧠 뇌과학·인지과학": (["뇌과학", "뇌 구조", "인지 편향"],
+                    ["neuroscience explained", "how the brain works", "cognitive bias"]),
+    "🔩 반도체·칩 공정": (["반도체 원리", "반도체 공정", "반도체 8대 공정"],
+                    ["how semiconductors work", "chip manufacturing explained", "how chips are made"]),
+    "🇨🇳 중국어 공부": (["중국어 회화", "중국어 독학", "중국어 배우기"],
+                   ["learn Chinese", "chinese phrases", "mandarin lessons"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -666,6 +676,16 @@ SHORTS_SEEDS_BY_CAT = {
                  ["dairy farm #shorts", "cow milking #shorts", "cows #shorts"]),
     "🇯🇵 일본어 공부": (["일본어 회화 #shorts", "일본어 단어 #shorts", "일본어 독학 #shorts"],
                    ["learn japanese #shorts", "japanese phrases #shorts", "japanese lesson #shorts"]),
+    "🌉 교량·댐·토목 구조": (["교량 건설 #shorts", "댐 건설 #shorts", "터널 굴착기 #shorts"],
+                     ["bridge construction #shorts", "dam engineering #shorts", "tunnel boring machine #shorts"]),
+    "⚙️ 기계·엔진 작동 원리": (["엔진 원리 #shorts", "기계 원리 #shorts", "엔진 구조 #shorts"],
+                      ["how engine works #shorts", "engine animation #shorts", "gear mechanism #shorts"]),
+    "🧠 뇌과학·인지과학": (["뇌과학 #shorts", "뇌 구조 #shorts", "뇌 이야기 #shorts"],
+                    ["brain science #shorts", "neuroscience #shorts", "cognitive bias #shorts"]),
+    "🔩 반도체·칩 공정": (["반도체 #shorts", "반도체 공정 #shorts", "칩 원리 #shorts"],
+                    ["semiconductor #shorts", "how chips are made #shorts", "microchip #shorts"]),
+    "🇨🇳 중국어 공부": (["중국어 회화 #shorts", "중국어 단어 #shorts", "중국어 기초 #shorts"],
+                   ["learn chinese #shorts", "mandarin #shorts", "chinese phrases #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
