@@ -362,6 +362,16 @@ LONG_SEEDS = {
                     ["how semiconductors work", "chip manufacturing explained", "how chips are made"]),
     "🇨🇳 중국어 공부": (["중국어 회화", "중국어 독학", "중국어 배우기"],
                    ["learn Chinese", "chinese phrases", "mandarin lessons"]),
+    "🧬 유전자·진화 과학": (["진화론", "유전자 DNA", "인류 진화"],
+                    ["evolution explained", "genetics explained", "how life began"]),
+    "🚀 로켓·항공우주 공학": (["로켓 발사", "우주선 원리", "로켓 엔진"],
+                     ["rocket engineering", "how rockets work", "rocket engine explained"]),
+    "🚗 초보 운전·주차": (["초보 운전", "주차 꿀팁", "운전 잘하는 법"],
+                   ["driving tips for beginners", "parking tips", "parallel parking"]),
+    "⚔️ 전쟁사·전투 분석": (["전쟁사", "전투 분석", "세계 전쟁사"],
+                    ["battle tactics explained", "military history animated", "war history explained"]),
+    "💊 영양제·보충제 성분": (["영양제 추천", "비타민 영양제", "영양제 성분"],
+                      ["supplement ingredients", "creatine explained", "vitamin supplements"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -686,6 +696,16 @@ SHORTS_SEEDS_BY_CAT = {
                     ["semiconductor #shorts", "how chips are made #shorts", "microchip #shorts"]),
     "🇨🇳 중국어 공부": (["중국어 회화 #shorts", "중국어 단어 #shorts", "중국어 기초 #shorts"],
                    ["learn chinese #shorts", "mandarin #shorts", "chinese phrases #shorts"]),
+    "🧬 유전자·진화 과학": (["진화 상식 #shorts", "유전자 #shorts", "인류 진화 #shorts"],
+                    ["evolution #shorts", "genetics #shorts", "DNA #shorts"]),
+    "🚀 로켓·항공우주 공학": (["로켓 발사 #shorts", "우주선 #shorts", "로켓 엔진 #shorts"],
+                     ["rocket #shorts", "rocket engine #shorts", "spacecraft #shorts"]),
+    "🚗 초보 운전·주차": (["초보 운전 #shorts", "주차 팁 #shorts", "운전 꿀팁 #shorts"],
+                   ["driving tips #shorts", "parking #shorts", "parallel parking #shorts"]),
+    "⚔️ 전쟁사·전투 분석": (["전쟁사 #shorts", "전투 #shorts", "역사 전투 #shorts"],
+                    ["battle history #shorts", "war history #shorts", "military history #shorts"]),
+    "💊 영양제·보충제 성분": (["영양제 #shorts", "비타민 #shorts", "오메가3 #shorts"],
+                      ["supplements #shorts", "creatine #shorts", "vitamins #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
