@@ -372,6 +372,16 @@ LONG_SEEDS = {
                     ["battle tactics explained", "military history animated", "war history explained"]),
     "💊 영양제·보충제 성분": (["영양제 추천", "비타민 영양제", "영양제 성분"],
                       ["supplement ingredients", "creatine explained", "vitamin supplements"]),
+    "💡 발명·특허 이야기": (["발명품", "발명 이야기", "위대한 발명"],
+                    ["invention history", "how inventions work", "inventions that changed the world"]),
+    "☢️ 원자력·핵 발전 원리": (["원자력", "원자력 발전 원리", "원자력 발전소 원리"],
+                     ["how nuclear power works", "nuclear reactor explained", "how a nuclear power plant works"]),
+    "🧯 소방·화재 안전": (["소방 안전 교육", "화재 대피", "소화기 사용법"],
+                   ["fire safety tips", "fire evacuation", "fire safety"]),
+    "🧼 수제 비누·배쓰밤": (["비누 만들기", "배쓰밤 만들기", "천연 비누 만들기"],
+                     ["soap making", "soap making DIY", "bath bomb making"]),
+    "🇰🇷 한국어 공부": (["한국어 배우기", "한국어 공부", "한국어 기초"],
+                   ["learn korean", "korean phrases", "korean alphabet"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -706,6 +716,16 @@ SHORTS_SEEDS_BY_CAT = {
                     ["battle history #shorts", "war history #shorts", "military history #shorts"]),
     "💊 영양제·보충제 성분": (["영양제 #shorts", "비타민 #shorts", "오메가3 #shorts"],
                       ["supplements #shorts", "creatine #shorts", "vitamins #shorts"]),
+    "💡 발명·특허 이야기": (["발명품 #shorts", "발명 #shorts", "위대한 발명 #shorts"],
+                    ["invention #shorts", "inventions #shorts", "history of inventions #shorts"]),
+    "☢️ 원자력·핵 발전 원리": (["원자력 #shorts", "핵발전소 #shorts", "원자로 #shorts"],
+                     ["nuclear power #shorts", "nuclear reactor #shorts", "nuclear plant #shorts"]),
+    "🧯 소방·화재 안전": (["화재 대피 #shorts", "소방 안전 #shorts", "소화기 #shorts"],
+                   ["fire safety #shorts", "fire evacuation #shorts", "how to survive fire #shorts"]),
+    "🧼 수제 비누·배쓰밤": (["비누 만들기 #shorts", "배쓰밤 #shorts", "비누 #shorts"],
+                     ["soap making #shorts", "bath bomb #shorts", "soap #shorts"]),
+    "🇰🇷 한국어 공부": (["한국어 배우기 #shorts", "한국어 #shorts", "한국말 #shorts"],
+                   ["learn korean #shorts", "korean phrases #shorts", "korean alphabet #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
