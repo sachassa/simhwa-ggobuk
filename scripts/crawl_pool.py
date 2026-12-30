@@ -392,6 +392,16 @@ LONG_SEEDS = {
                    ["table tennis tips", "table tennis serve", "table tennis tutorial"]),
     "🥁 드럼·타악기 강좌": (["드럼 강좌", "드럼 연주", "드럼 커버"],
                      ["drum tutorial", "drum cover", "drum lesson"]),
+    "🎹 피아노 강좌·연주": (["피아노 강좌", "피아노 독학", "피아노 연주"],
+                     ["piano tutorial", "piano cover", "how to play piano"]),
+    "🏀 농구 기술·전술 분석": (["농구 레슨", "농구 드리블", "농구 슈팅"],
+                      ["basketball drills", "basketball shooting tips", "basketball handles"]),
+    "🚑 응급처치·심폐소생술": (["응급처치", "심폐소생술", "하임리히법"],
+                      ["first aid", "CPR tutorial", "choking first aid"]),
+    "⛸️ 피겨 스케이팅·기술": (["피겨 스케이팅", "피겨 점프", "피겨 기술"],
+                      ["figure skating", "figure skating jumps", "figure skating analysis"]),
+    "⚾ 야구 기술·전술 분석": (["야구 레슨", "야구 투구", "야구 타격"],
+                      ["baseball tips", "hitting mechanics", "pitching mechanics"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -746,6 +756,16 @@ SHORTS_SEEDS_BY_CAT = {
                    ["table tennis #shorts", "table tennis serve #shorts", "ping pong #shorts"]),
     "🥁 드럼·타악기 강좌": (["드럼 #shorts", "드럼 연주 #shorts", "드럼 커버 #shorts"],
                      ["drum cover #shorts", "drum tutorial #shorts", "drummer #shorts"]),
+    "🎹 피아노 강좌·연주": (["피아노 #shorts", "피아노 연주 #shorts", "피아노 독학 #shorts"],
+                     ["piano #shorts", "piano tutorial #shorts", "piano cover #shorts"]),
+    "🏀 농구 기술·전술 분석": (["농구 드리블 #shorts", "농구 레슨 #shorts", "농구 #shorts"],
+                      ["basketball drills #shorts", "basketball #shorts", "basketball shooting #shorts"]),
+    "🚑 응급처치·심폐소생술": (["응급처치 #shorts", "심폐소생술 #shorts", "하임리히법 #shorts"],
+                      ["first aid #shorts", "cpr #shorts", "choking #shorts"]),
+    "⛸️ 피겨 스케이팅·기술": (["피겨 스케이팅 #shorts", "피겨 #shorts", "피겨 점프 #shorts"],
+                      ["figure skating #shorts", "figure skating jumps #shorts", "figure skating edit #shorts"]),
+    "⚾ 야구 기술·전술 분석": (["야구 레슨 #shorts", "야구 투구 #shorts", "야구 타격 #shorts"],
+                      ["baseball tips #shorts", "baseball #shorts", "hitting mechanics #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
