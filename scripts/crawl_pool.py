@@ -402,6 +402,16 @@ LONG_SEEDS = {
                       ["figure skating", "figure skating jumps", "figure skating analysis"]),
     "⚾ 야구 기술·전술 분석": (["야구 레슨", "야구 투구", "야구 타격"],
                       ["baseball tips", "hitting mechanics", "pitching mechanics"]),
+    "🤸 맨몸운동·캘리스테닉스": (["맨몸운동", "철봉 운동", "푸시업 자세"],
+                        ["calisthenics", "pull up training", "bodyweight workout"]),
+    "🔪 주방·칼질": (["칼질 잘하는 법", "칼 갈기", "주방 칼 추천"],
+                 ["knife skills", "knife sharpening", "chef knife"]),
+    "🤖 로봇·로보틱스": (["로봇 기술", "휴머노이드 로봇", "로봇 공학"],
+                    ["robotics engineering", "humanoid robot", "robot build"]),
+    "💤 수면 과학": (["수면 과학", "잠의 원리", "수면 부족 증상"],
+                 ["sleep science", "why we sleep", "sleep deprivation effects"]),
+    "🛰️ 인공위성·위성사진": (["인공위성", "정찰위성", "위성 사진 분석"],
+                      ["satellite imagery", "spy satellite", "satellite analysis"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -766,6 +776,16 @@ SHORTS_SEEDS_BY_CAT = {
                       ["figure skating #shorts", "figure skating jumps #shorts", "figure skating edit #shorts"]),
     "⚾ 야구 기술·전술 분석": (["야구 레슨 #shorts", "야구 투구 #shorts", "야구 타격 #shorts"],
                       ["baseball tips #shorts", "baseball #shorts", "hitting mechanics #shorts"]),
+    "🤸 맨몸운동·캘리스테닉스": (["맨몸운동 #shorts", "철봉 #shorts", "푸시업 #shorts"],
+                        ["calisthenics #shorts", "pull up #shorts", "street workout #shorts"]),
+    "🔪 주방·칼질": (["칼질 #shorts", "칼 갈기 #shorts", "주방 칼 #shorts"],
+                 ["knife skills #shorts", "knife sharpening #shorts", "chef knife #shorts"]),
+    "🤖 로봇·로보틱스": (["로봇 #shorts", "휴머노이드 로봇 #shorts", "로봇 기술 #shorts"],
+                    ["humanoid robot #shorts", "robotics #shorts", "robot build #shorts"]),
+    "💤 수면 과학": (["수면 과학 #shorts", "잠 잘 자는 법 #shorts", "수면 부족 #shorts"],
+                 ["sleep science #shorts", "why we sleep #shorts", "sleep facts #shorts"]),
+    "🛰️ 인공위성·위성사진": (["인공위성 #shorts", "정찰위성 #shorts", "위성 사진 #shorts"],
+                      ["satellite imagery #shorts", "spy satellite #shorts", "satellite #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
