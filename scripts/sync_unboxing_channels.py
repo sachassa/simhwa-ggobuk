@@ -21,6 +21,7 @@
 """
 import argparse
 import datetime
+import gzip
 import json
 import os
 import sys
@@ -56,11 +57,14 @@ def req(url, key, path, method="GET", body=None, prefer=None):
     r.add_header("apikey", key)
     r.add_header("Authorization", "Bearer " + key)
     r.add_header("Content-Type", "application/json")
+    r.add_header("Accept-Encoding", "gzip")
     if prefer:
         r.add_header("Prefer", prefer)
     try:
         with urllib.request.urlopen(r, timeout=TIMEOUT) as resp:
             raw = resp.read()
+            if "gzip" in (resp.headers.get("Content-Encoding") or "").lower():
+                raw = gzip.decompress(raw)
             return resp.status, (json.loads(raw) if raw else None)
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode("utf-8", "ignore")

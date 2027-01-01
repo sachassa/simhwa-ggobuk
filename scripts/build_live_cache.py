@@ -16,9 +16,16 @@
   · 접속 키: 환경변수 SUPABASE_URL · SUPABASE_SECRET_KEY (깃허브 액션 시크릿) 우선,
     없으면 저장소 밖 config/supabase.json.
 
+  · 2027-01-02 Egress 추가 절감: 응답은 gzip으로 받고(Accept-Encoding: gzip),
+    --incremental 는 지난 실행의 원본 행(data/.live_cache_src.json, 로컬 상태)을 재사용해
+    pass 영상 목록(vid만)과 바뀐 행만 내려받는다. 새 pass 영상·삭제·수정은 목록 차이와
+    updated_at 으로 잡고, 하루(24시간)마다 한 번은 전체를 다시 받아 어긋남을 보정한다.
+    (상태 파일은 .gitignore 대상 로컬 파일이라 저장소에 올라가지 않는다.)
+
 사용
-  python3 scripts/build_live_cache.py            # data/live_cache.json 갱신
-  python3 scripts/build_live_cache.py --check    # 쓰지 않고 요약만 stdout
+  python3 scripts/build_live_cache.py               # data/live_cache.json 갱신(전체 조회)
+  python3 scripts/build_live_cache.py --incremental # 바뀐 행만 받아 갱신(첫 실행은 전체)
+  python3 scripts/build_live_cache.py --check       # 쓰지 않고 요약만 stdout
 """
 import argparse
 import datetime
@@ -28,6 +35,7 @@ import math
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 try:
@@ -62,6 +70,10 @@ SEL = (
 )
 WHY_KEEP = ("reason", "hook", "form", "title_pattern", "comments")
 PAGE = 1000
+# 증분 모드 로컬 상태(저장소에 올리지 않는다 — .gitignore 의 data/.live_cache_src.json)
+STATE_FILE = os.path.join(REPO_ROOT, "data", ".live_cache_src.json")
+STATE_VERSION = 1
+FULL_REFRESH_HOURS = 24
 
 
 # ---- JS(index.html) 와 같은 규칙의 유틸 -------------------------------------
@@ -129,29 +141,166 @@ def load_credentials():
     return cfg["url"].rstrip("/"), (cfg.get("secret_key") or cfg.get("service_key") or "")
 
 
-def fetch_pass_rows(url, key):
+def _headers(key, extra=None):
+    h = {
+        "apikey": key,
+        "Authorization": "Bearer " + key,
+        "Accept-Encoding": "gzip",
+        "Accept": "application/json",
+    }
+    if extra:
+        h.update(extra)
+    return h
+
+
+def _read_json(req):
+    with urllib.request.urlopen(req, timeout=60) as res:
+        raw = res.read()
+        if "gzip" in (res.headers.get("Content-Encoding") or "").lower():
+            import gzip
+            raw = gzip.decompress(raw)
+    return json.loads(raw.decode("utf-8"))
+
+
+def _select_rows(url, key, query, select=SEL, paginated=True):
+    """videos 에서 select 결과를 Range 페이지로 받는다 (gzip)."""
     rows = []
     start = 0
     while True:
-        path = f"{url}/rest/v1/videos?select={SEL}&card_json->>pass_status=eq.pass&order=vid.asc"
-        req = urllib.request.Request(path, headers={
-            "apikey": key,
-            "Authorization": "Bearer " + key,
-            "Accept-Encoding": "gzip",
-            "Range": f"{start}-{start + PAGE - 1}",
-            "Range-Unit": "items",
-        })
-        with urllib.request.urlopen(req, timeout=60) as res:
-            raw = res.read()
-            if res.headers.get("Content-Encoding") == "gzip":
-                import gzip
-                raw = gzip.decompress(raw)
-        page = json.loads(raw.decode("utf-8"))
+        path = f"{url}/rest/v1/videos?select={select}&{query}&order=vid.asc"
+        extra = {"Range": f"{start}-{start + PAGE - 1}", "Range-Unit": "items"} if paginated else None
+        page = _read_json(urllib.request.Request(path, headers=_headers(key, extra)))
         rows += page
-        if len(page) < PAGE:
+        if not paginated or len(page) < PAGE:
             break
         start += PAGE
     return rows
+
+
+def fetch_pass_rows(url, key, updated_since=None):
+    q = "card_json->>pass_status=eq.pass"
+    if updated_since:
+        q += "&updated_at=gt." + urllib.parse.quote(str(updated_since), safe="")
+    return _select_rows(url, key, q)
+
+
+def fetch_pass_vids(url, key):
+    """pass 영상 vid 목록만 (증분 모드에서 새 영상·삭제를 찾는 용도, 수십 KB)."""
+    rows = _select_rows(url, key, "card_json->>pass_status=eq.pass", select="vid")
+    return [r["vid"] for r in rows if isinstance(r, dict) and r.get("vid")]
+
+
+def fetch_rows_by_vids(url, key, vids):
+    """지정한 vid 들의 pass 행만 (신규 pass 영상 실측용)."""
+    rows = []
+    for i in range(0, len(vids), 120):
+        chunk = vids[i:i + 120]
+        q = "card_json->>pass_status=eq.pass&vid=in.(" + ",".join(chunk) + ")"
+        rows += _select_rows(url, key, q, paginated=False)
+    return rows
+
+
+def fetch_pass_watermark(url, key):
+    """pass 행 중 가장 최근 updated_at (한 행만 내려받는다)."""
+    path = (f"{url}/rest/v1/videos?select=updated_at&card_json->>pass_status=eq.pass"
+            "&order=updated_at.desc&limit=1")
+    rows = _read_json(urllib.request.Request(path, headers=_headers(key)))
+    return rows[0]["updated_at"] if rows and rows[0].get("updated_at") else None
+
+
+# ---- 증분 모드 상태 --------------------------------------------------------
+def load_state(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            st = json.load(f)
+        if isinstance(st, dict) and st.get("version") == STATE_VERSION and isinstance(st.get("rows"), list):
+            return st
+    except Exception:
+        pass
+    return None
+
+
+def save_state(path, state):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, path)
+
+
+def _parse_dt(s):
+    try:
+        dt = datetime.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        return dt.astimezone(datetime.timezone.utc)
+    except Exception:
+        return None
+
+
+def _max_updated_at(rows, fallback=None):
+    """(더 이상 SEL에 updated_at을 싣지 않으므로) fallback/워터마크만 비교한다."""
+    best = _parse_dt(fallback) if fallback else None
+    for r in rows:
+        dt = _parse_dt(r.get("ua")) if r.get("ua") else None
+        if dt is not None and (best is None or dt > best):
+            best = dt
+    if best is None:
+        return fallback
+    return best.isoformat()
+
+
+def fetch_rows_for_build(url, key, args, state):
+    """전체 또는 증분으로 build() 입력 행과 갱신된 상태를 돌려준다."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    if args.incremental and not args.full and state:
+        fetched_at = _parse_dt(state.get("full_fetched_at"))
+        fresh = (args.full_refresh_hours <= 0 or fetched_at is None
+                 or (now - fetched_at).total_seconds() <= args.full_refresh_hours * 3600)
+    else:
+        fresh = False
+
+    if args.incremental and not args.full and state and fresh:
+        cached = {r.get("vid"): r for r in state["rows"] if isinstance(r, dict) and r.get("vid")}
+        server_vids = fetch_pass_vids(url, key)
+        server_set = set(server_vids)
+        new_vids = [v for v in server_vids if v not in cached]
+        removed = [v for v in cached if v not in server_set]
+        changed = fetch_pass_rows(url, key, updated_since=state.get("watermark")) if state.get("watermark") else []
+        fresh_rows = fetch_rows_by_vids(url, key, new_vids) if new_vids else []
+        watermark = fetch_pass_watermark(url, key) or state.get("watermark")
+        merged = dict(cached)
+        for v in removed:
+            merged.pop(v, None)
+        for r in fresh_rows:
+            merged[r["vid"]] = r
+        for r in changed:
+            merged[r["vid"]] = r
+        missing = [v for v in server_vids if v not in merged]
+        if not missing and len(merged) == len(server_vids):
+            rows = [merged[v] for v in server_vids]
+            new_state = {
+                "version": STATE_VERSION,
+                "full_fetched_at": state["full_fetched_at"],
+                "watermark": watermark,
+                "rows": rows,
+            }
+            return rows, new_state, {
+                "mode": "incremental", "pass_rows": len(server_vids), "new_vids": len(new_vids),
+                "removed": len(removed), "changed_fetched": len(changed), "new_fetched": len(fresh_rows),
+            }
+        # 목록과 병합 결과가 어긋나면 조용히 전체 조회로 되돌린다
+        print(f"[warn] 증분 병합 불일치(missing {len(missing)}, merged {len(merged)} vs server {len(server_vids)}) — 전체 조회로 전환", file=sys.stderr)
+
+    rows = fetch_pass_rows(url, key)
+    watermark = fetch_pass_watermark(url, key)
+    new_state = {
+        "version": STATE_VERSION,
+        "full_fetched_at": now.isoformat(),
+        "watermark": watermark,
+        "rows": rows,
+    }
+    return rows, new_state, {"mode": "full", "pass_rows": len(rows)}
 
 
 # ---- index.html build() / scoreOf() / pipeline() 이식 -----------------------
@@ -336,10 +485,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="파일을 쓰지 않고 요약만 출력")
     ap.add_argument("--out", default=OUT_FILE)
+    ap.add_argument("--incremental", action="store_true",
+                    help="로컬 상태(data/.live_cache_src.json)를 재사용해 목록·바뀐 행만 받는다(24시간마다 전체 재조회)")
+    ap.add_argument("--full", action="store_true", help="--incremental 이어도 전체 조회")
+    ap.add_argument("--state", default=STATE_FILE, help="증분 상태 파일 경로")
+    ap.add_argument("--full-refresh-hours", type=float, default=FULL_REFRESH_HOURS,
+                    help="증분 모드에서 전체 재조회 주기(시간, 0=안 함)")
     args = ap.parse_args()
 
     url, key = load_credentials()
-    rows = fetch_pass_rows(url, key)
+    state = load_state(args.state)
+    rows, new_state, sync = fetch_rows_for_build(url, key, args, state)
     data = build(rows)
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     if not args.check:
@@ -348,11 +504,12 @@ def main():
         with open(tmp, "w", encoding="utf-8") as f:
             f.write(blob)
         os.replace(tmp, args.out)
+        save_state(args.state, new_state)
         try:
             beat("live_cache", detail={
                 "source_rows": data["source_rows"], "pool": data["pool_count"],
                 "items1": data["items1_count"], "items2": data["items2_count"],
-                "bytes": len(blob.encode("utf-8")),
+                "bytes": len(blob.encode("utf-8")), "mode": sync.get("mode"),
             })
         except Exception:
             pass
@@ -361,6 +518,7 @@ def main():
         "pool": data["pool_count"], "items1": data["items1_count"], "items2": data["items2_count"],
         "bytes": len(blob.encode("utf-8")), "out": None if args.check else args.out,
         "days_latest": (list(data["days"].keys()) or [""])[-1],
+        "sync": sync,
     }, ensure_ascii=False))
     return 0
 

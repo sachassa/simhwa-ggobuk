@@ -35,6 +35,7 @@ YouTube API 사전 수집 (2시간 주기 · API 쿼터 로테이션)
 """
 import argparse
 import datetime
+import gzip
 import json
 import os
 import re
@@ -182,8 +183,12 @@ class ApiClient:
             query["key"] = self.keys[idx]
             url = f"{API_ROOT}/{endpoint}?" + urllib.parse.urlencode(query, safe=",|")
             try:
-                with urllib.request.urlopen(url, timeout=20) as res:
-                    data = json.loads(res.read().decode("utf-8"))
+                req = urllib.request.Request(url, headers={"Accept-Encoding": "gzip"})
+                with urllib.request.urlopen(req, timeout=20) as res:
+                    raw = res.read()
+                    if "gzip" in (res.headers.get("Content-Encoding") or "").lower():
+                        raw = gzip.decompress(raw)
+                    data = json.loads(raw.decode("utf-8"))
                 self._add_usage(idx, cost, bucket)
                 return data
             except urllib.error.HTTPError as e:
@@ -242,6 +247,7 @@ class Supa:
             "apikey": self.key,
             "Authorization": f"Bearer {self.key}",
             "Content-Type": "application/json",
+            "Accept-Encoding": "gzip",
         }
         if prefer:
             headers["Prefer"] = prefer
@@ -249,6 +255,8 @@ class Supa:
         req = urllib.request.Request(self.url + "/rest/v1/" + path, data=data, method=method, headers=headers)
         with urllib.request.urlopen(req, timeout=timeout) as res:
             raw = res.read()
+            if "gzip" in (res.headers.get("Content-Encoding") or "").lower():
+                raw = gzip.decompress(raw)
         return json.loads(raw) if raw else None
 
     def count_rows(self, table, col="*"):
@@ -258,6 +266,7 @@ class Supa:
             "Authorization": f"Bearer {self.key}",
             "Prefer": "count=exact",
             "Range": "0-0",
+            "Accept-Encoding": "gzip",
         }
         req = urllib.request.Request(f"{self.url}/rest/v1/{table}?select={col}", headers=headers)
         try:

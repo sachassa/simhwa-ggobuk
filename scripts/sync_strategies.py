@@ -27,6 +27,7 @@
 """
 import argparse
 import datetime
+import gzip
 import json
 import os
 import re
@@ -212,7 +213,8 @@ def sb_conf():
 def rest(method, path, body=None, prefer=None, url=None, key=None):
     if not url or not key:
         url, key = sb_conf()
-    headers = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+    headers = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json",
+               "Accept-Encoding": "gzip"}
     if prefer:
         headers["Prefer"] = prefer
     data = None if body is None else json.dumps(body, ensure_ascii=False).encode("utf-8")
@@ -220,6 +222,8 @@ def rest(method, path, body=None, prefer=None, url=None, key=None):
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             raw = r.read()
+            if "gzip" in (r.headers.get("Content-Encoding") or "").lower():
+                raw = gzip.decompress(raw)
             return json.loads(raw) if raw.strip() else []
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", "replace")[:600]

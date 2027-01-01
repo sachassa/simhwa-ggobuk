@@ -21,6 +21,7 @@
   python3 scripts/db_heartbeat.py crawl_pool --detail '{"n": 1}'   # 수동 점검 기록
 """
 import datetime
+import gzip
 import json
 import os
 import sys
@@ -93,9 +94,13 @@ def show():
         raise SystemExit("SUPABASE_URL / SUPABASE_SECRET_KEY 가 없다(config/supabase.json 확인).")
     req = urllib.request.Request(
         f"{url}/rest/v1/{TABLE}?select=id,source,last_updated_at,detail&order=last_updated_at.desc",
-        headers={"apikey": key, "Authorization": f"Bearer {key}"},
+        headers={"apikey": key, "Authorization": f"Bearer {key}", "Accept-Encoding": "gzip"},
     )
-    rows = json.loads(urllib.request.urlopen(req, timeout=TIMEOUT).read().decode("utf-8"))
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as res:
+        raw = res.read()
+        if "gzip" in (res.headers.get("Content-Encoding") or "").lower():
+            raw = gzip.decompress(raw)
+    rows = json.loads(raw.decode("utf-8"))
     if not rows:
         print(f"{TABLE}: (비어 있음)")
         return

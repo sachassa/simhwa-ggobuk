@@ -26,6 +26,7 @@ Supabase `daily_rankings` 테이블에 upsert 하고, 전일 대비 순위 변�
 import argparse
 import csv
 import glob
+import gzip
 import json
 import os
 import re
@@ -68,14 +69,18 @@ def sb_conf():
 
 
 def sb_request(url, key, path, method="GET", body=None, prefer=None, timeout=60):
-    headers = {"apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json"}
+    headers = {"apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json",
+               "Accept-Encoding": "gzip"}
     if prefer:
         headers["Prefer"] = prefer
     data = json.dumps(body, ensure_ascii=False).encode() if body is not None else None
     req = urllib.request.Request(url + path, data=data, method=method, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            raw = r.read().decode() or "null"
+            raw_bytes = r.read()
+            if "gzip" in (r.headers.get("Content-Encoding") or "").lower():
+                raw_bytes = gzip.decompress(raw_bytes)
+            raw = raw_bytes.decode() or "null"
             return r.status, json.loads(raw) if raw.strip().startswith(("[", "{")) else raw
     except urllib.error.HTTPError as e:
         body = e.read().decode(errors="replace")[:400]

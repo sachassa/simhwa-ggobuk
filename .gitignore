@@ -1,5 +1,8 @@
 # API 사전 수집 로테이션 커서 (회차마다 바뀌는 로컬 상태 — 저장소에 올리지 않는다)
 data/.api_cursor.json
+# live cache 증분 상태(로컬 전용 · 매 실행 통째로 다시 쓰므로 저장소에 올리지 않는다)
+data/.live_cache_src.json
+data/.live_cache_src.json.tmp
 data/.api_cursor.json.tmp
 
 # 파이썬 캐시
