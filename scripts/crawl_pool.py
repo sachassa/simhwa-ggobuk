@@ -412,6 +412,16 @@ LONG_SEEDS = {
                  ["sleep science", "why we sleep", "sleep deprivation effects"]),
     "🛰️ 인공위성·위성사진": (["인공위성", "정찰위성", "위성 사진 분석"],
                       ["satellite imagery", "spy satellite", "satellite analysis"]),
+    "🎬 영상 편집·프리미어": (["영상 편집 강좌", "프리미어 프로 강좌", "캡컷 편집"],
+                     ["video editing tutorial", "premiere pro tutorial", "capcut tutorial"]),
+    "🎸 기타 강좌·연주": (["기타 강좌", "통기타 레슨", "기타 연주"],
+                     ["guitar lesson", "guitar tutorial", "fingerstyle guitar"]),
+    "🏠 부동산·청약": (["아파트 청약", "부동산 전망", "부동산 경매"],
+                  ["real estate explained", "home buying tips", "real estate investing"]),
+    "💇 헤어·셀프 스타일": (["셀프 커트", "셀프 염색", "헤어 스타일링"],
+                     ["hair tutorial", "haircut tutorial", "hair styling tips"]),
+    "🍞 베이킹·제과": (["베이킹 레시피", "홈베이킹", "제과제빵"],
+                 ["baking recipe", "bread baking", "cake recipe"]),
 }
 
 # 쇼츠 시드: 분야 -> (국내 3, 해외 3). "#shorts"가 붙은 검색어 + 이번 주·4분 미만 필터(SP_SHORTS)
@@ -786,6 +796,16 @@ SHORTS_SEEDS_BY_CAT = {
                  ["sleep science #shorts", "why we sleep #shorts", "sleep facts #shorts"]),
     "🛰️ 인공위성·위성사진": (["인공위성 #shorts", "정찰위성 #shorts", "위성 사진 #shorts"],
                       ["satellite imagery #shorts", "spy satellite #shorts", "satellite #shorts"]),
+    "🎬 영상 편집·프리미어": (["영상 편집 #shorts", "캡컷 #shorts", "프리미어 프로 #shorts"],
+                     ["video editing #shorts", "capcut tutorial #shorts", "premiere pro #shorts"]),
+    "🎸 기타 강좌·연주": (["기타 연주 #shorts", "통기타 #shorts", "기타 강좌 #shorts"],
+                     ["guitar tutorial #shorts", "guitar cover #shorts", "guitar lesson #shorts"]),
+    "🏠 부동산·청약": (["청약 #shorts", "부동산 #shorts", "아파트 청약 #shorts"],
+                  ["real estate #shorts", "home buying #shorts", "real estate tips #shorts"]),
+    "💇 헤어·셀프 스타일": (["셀프 커트 #shorts", "헤어 스타일 #shorts", "셀프 염색 #shorts"],
+                     ["hair tutorial #shorts", "haircut #shorts", "hairstyle #shorts"]),
+    "🍞 베이킹·제과": (["베이킹 #shorts", "제과제빵 #shorts", "홈베이킹 #shorts"],
+                 ["baking #shorts", "bread recipe #shorts", "cake recipe #shorts"]),
 }
 
 # 이전 이름과 호환(api_precollect.py가 SEED_QUERIES를 불러 쓴다) — (분야, 검색어) 목록
